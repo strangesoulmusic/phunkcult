@@ -17,11 +17,11 @@
     <link rel="shortcut icon" href="./assets/eyes.png" type="image/png" />
     <link rel="apple-touch-icon" href="./assets/eyes.png" />
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  <style>.phunk-audio-link{position:fixed;top:61px;left:24px;display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.08em;text-decoration:none;white-space:nowrap}.phunk-audio-link:hover,.phunk-audio-link:focus-visible{color:var(--text)}.phunk-audio-link:focus-visible{outline:2px solid var(--accent);outline-offset:4px}@media(max-width:640px){.phunk-audio-link{position:absolute;top:47px;left:12px}.site-header{padding-top:76px}}</style>
+  
+<style>.plugin-side-tab{position:fixed;z-index:31;left:0;top:calc(50% - 78px);width:52px;height:58px;display:grid;place-items:center;background:var(--accent);color:#07110b;border-radius:0 10px 10px 0;box-shadow:3px 5px 18px rgba(0,0,0,.4);text-decoration:none;transition:background .22s ease}.plugin-side-tab svg{width:27px;height:27px}.plugin-side-tab:hover,.plugin-side-tab:focus-visible{background:#ffd04a}.plugin-side-tab:focus-visible{outline:2px solid var(--text);outline-offset:2px}.corner-link-wrap:hover,.corner-link-wrap:focus-within,.corner-link-wrap.is-open{z-index:32}@media(max-width:640px){.plugin-side-tab{width:48px;height:54px;top:calc(50% - 73px)}}</style>
 </head>
   <body><header class="site-header">
       <a class="site-brand" href="/" aria-label="PHUNK CULT home"><span class="brand-letter">P</span><span class="brand-letter">h</span><span class="brand-letter">u</span><span class="brand-letter">n</span><span class="brand-letter">k</span> <span class="brand-letter">C</span><span class="brand-letter">u</span><span class="brand-letter">l</span><span class="brand-letter">t</span></a>
-      <a class="phunk-audio-link" href="/plugins/">PHUNK AUDIO <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
       <ul id="social-links" class="social-links" aria-label="Social media links"></ul>
       <img
         class="avatar"
@@ -93,6 +93,7 @@
       </section>
     </main>
 
+    <a class="plugin-side-tab" href="/plugins/" aria-label="Explore PHUNK AUDIO plugins" title="PHUNK AUDIO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5m8-5v5M6 8h12v3a6 6 0 0 1-12 0V8zm6 9v4"/><path d="M4 8h16"/></svg></a>
     <div class="corner-link-wrap" id="join-flyout">
       <button class="join-eye-toggle" type="button" aria-label="Open the PHUNK CULT invitation" aria-expanded="false" aria-controls="join-flyer">
         <span class="join-eye-mark" aria-hidden="true">
