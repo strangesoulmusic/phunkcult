@@ -653,6 +653,10 @@
           headers: { "Content-Type": "application/json", apikey: settings.key },
           body: JSON.stringify({ name: data.name, email: data.email, message: data.message, _honey: data._honey, token: data["cf-turnstile-response"] })
         });
+        if (response.status === 429) {
+          status.textContent = "Too many messages. Please try again in 15 minutes.";
+          return;
+        }
         const result = await response.json();
         if (!response.ok || result.success !== true) throw new Error(result.error || "Unable to send message.");
         contactForm.reset();
