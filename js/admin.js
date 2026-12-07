@@ -15,7 +15,7 @@
   const vibeSelect = document.getElementById("vibe-select");
   const newVibeInput = document.getElementById("new-vibe");
   let catalogue = [];
-  let authChangeRefresh = false;
+  let sessionCheck = 0;
 
   const safe = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -28,10 +28,25 @@
   const publicUrl = (bucket, path) => client.storage.from(bucket).getPublicUrl(path).data.publicUrl;
 
   async function refreshSession() {
-    const { data: { session } } = await client.auth.getSession();
-    loginSection.hidden = !!session;
-    dashboard.hidden = !session;
-    if (session) await loadCatalogue();
+    const check = ++sessionCheck;
+    dashboard.hidden = true;
+    loginSection.hidden = false;
+    try {
+      const { data: { session }, error: sessionError } = await client.auth.getSession();
+      if (check !== sessionCheck || !session || sessionError) return;
+      const { data: allowed, error } = await client.rpc("is_phunk_admin");
+      if (check !== sessionCheck) return;
+      if (error || allowed !== true) {
+        await client.auth.signOut();
+        loginStatus.textContent = "Administrator access required.";
+        return;
+      }
+      loginSection.hidden = true;
+      dashboard.hidden = false;
+      await loadCatalogue();
+    } catch {
+      if (check === sessionCheck) loginStatus.textContent = "Unable to verify administrator access.";
+    }
   }
 
   loginForm.addEventListener("submit", async (event) => {
@@ -492,12 +507,15 @@
     }
   });
 
-  client.auth.onAuthStateChange((_event, session) => {
-    loginSection.hidden = !!session;
-    dashboard.hidden = !session;
-    if (session && !authChangeRefresh) {
-      authChangeRefresh = true;
-      setTimeout(() => { loadCatalogue().finally(() => { authChangeRefresh = false; }); }, 0);
+  client.auth.onAuthStateChange((event) => {
+    if (event === "SIGNED_OUT") {
+      ++sessionCheck;
+      dashboard.hidden = true;
+      loginSection.hidden = false;
+      catalogue = [];
+      trackList.textContent = "";
+    } else if (event === "SIGNED_IN" || event === "INITIAL_SESSION") {
+      setTimeout(() => { refreshSession(); }, 0);
     }
   });
   refreshSession();
