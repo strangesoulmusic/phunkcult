@@ -628,43 +628,11 @@
     contactForm.action = `https://formsubmit.co/${encodeURIComponent(config.contactEmail)}`;
   }
 
+  // Use native form submission to avoid cross-origin AJAX failures.
   if (contactForm) {
-    const status = contactForm.querySelector(".form-status");
-    const submitButton = contactForm.querySelector('button[type="submit"]');
-
-    contactForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      if (!status || !submitButton) return;
-
-      const originalLabel = submitButton.textContent;
-      submitButton.disabled = true;
-      submitButton.textContent = "Sending...";
-      status.textContent = "Sending your message...";
-
-      try {
-        const endpoint = contactForm.action.replace(
-          "https://formsubmit.co/",
-          "https://formsubmit.co/ajax/"
-        );
-        const response = await fetch(endpoint, {
-          method: "POST",
-          body: new FormData(contactForm),
-          headers: { Accept: "application/json" },
-        });
-        const result = await response.json();
-
-        if (!response.ok || String(result.success) !== "true") {
-          throw new Error(result.message || "Your message couldn't be sent. Please try again.");
-        }
-
-        contactForm.reset();
-        status.textContent = "Message sent — thanks for getting in touch!";
-      } catch (error) {
-        status.textContent = error.message || "Something went wrong. Please try again.";
-      } finally {
-        submitButton.disabled = false;
-        submitButton.textContent = originalLabel;
-      }
+    contactForm.addEventListener("submit", () => {
+      const status = contactForm.querySelector(".form-status");
+      if (status) status.textContent = "Sending your message...";
     });
   }
 
