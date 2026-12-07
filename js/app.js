@@ -407,7 +407,6 @@
   }
 
   let pendingDownload = null;
-  let authorizedDownload = null;
   const downloadModal = document.createElement("div");
   downloadModal.className = "download-modal";
   downloadModal.hidden = true;
@@ -473,14 +472,30 @@
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !downloadModal.hidden) closeDownloadModal();
   });
-  downloadForm.addEventListener("submit", (event) => {
+  downloadForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (downloadInput.value === String(config.downloadPassword || "")) {
       const link = pendingDownload;
       closeDownloadModal();
       if (link) {
-        authorizedDownload = link;
-        link.click();
+        try {
+          const response = await fetch(link.href);
+          if (!response.ok) throw new Error("Download failed");
+          const blob = await response.blob();
+          const objectUrl = URL.createObjectURL(blob);
+          const save = document.createElement("a");
+          save.href = objectUrl;
+          const extension = new URL(link.href).pathname.match(/\.(wav|mp3|flac|m4a|ogg|aiff?)$/i)?.[0] || (blob.type.includes("wav") ? ".wav" : ".mp3");
+          save.download = (link.download || "track.mp3").replace(/\.mp3$/i, extension);
+          document.body.appendChild(save);
+          save.click();
+          save.remove();
+          setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+        } catch (error) {
+          console.error("Track download failed", error);
+          openDownloadModal(link);
+          downloadError.textContent = "Download failed. Please try again.";
+        }
       }
     } else {
       downloadError.textContent = "That password doesn't open this vault. Try again.";
@@ -492,10 +507,6 @@
   trackList.addEventListener("click", (event) => {
     const downloadLink = event.target.closest(".track-download");
     if (downloadLink) {
-      if (authorizedDownload === downloadLink) {
-        authorizedDownload = null;
-        return;
-      }
       event.preventDefault();
       openDownloadModal(downloadLink);
       return;
