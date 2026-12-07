@@ -448,3 +448,12 @@ body::before {
   #connect-heading:hover .contact-letter,
   #connect-heading:focus-visible .contact-letter { animation: contact-letter-wave 1.65s ease-in-out infinite !important; }
 }
+
+/* Center the contact form security widget across all form columns. */
+.contact-form .cf-turnstile {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+}
