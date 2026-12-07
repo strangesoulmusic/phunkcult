@@ -1,5 +1,12 @@
 (() => {
   let tracks = Array.isArray(window.ROOTS_TRACKS) ? [...window.ROOTS_TRACKS] : [];
+  const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+  const safeUrl = (value) => {
+    try {
+      const url = new URL(String(value), document.baseURI);
+      return ["https:", "http:"].includes(url.protocol) ? url.href : "";
+    } catch { return ""; }
+  };
   const defaultSocials = [
     { icon: "twitch", label: "Twitch", href: "https://www.twitch.tv/strangesoul_" },
     { icon: "instagram", label: "Instagram", href: "https://www.instagram.com/strangesoulmusic/" },
@@ -269,7 +276,7 @@
     if (!vibeFilter) return;
     const vibes = [...new Set(tracks.map(trackVibe))].sort();
     vibeFilter.innerHTML = '<option value="all">ALL VIBES</option>' +
-      vibes.map(vibe => `<option value="${vibe}">${vibe}</option>`).join("");
+      vibes.map(vibe => `<option value="${escapeHtml(vibe)}">${escapeHtml(vibe)}</option>`).join("");
     vibeFilter.addEventListener("change", () => {
       selectedVibe = vibeFilter.value;
       renderTracks();
@@ -289,11 +296,11 @@
             role="row"
             tabindex="0"
             data-index="${i}"
-            aria-label="${track.title} by ${track.artist}"
+            aria-label="${escapeHtml(track.title)} by ${escapeHtml(track.artist)}"
           >
             <div class="col-play play-cell" role="cell">
-              <button type="button" class="row-play" data-play-index="${i}" aria-label="Play ${track.title}">
-                <img class="row-art" src="${track.art}" alt="" loading="lazy" />
+              <button type="button" class="row-play" data-play-index="${i}" aria-label="Play ${escapeHtml(track.title)}">
+                <img class="row-art" src="${escapeHtml(safeUrl(track.art))}" alt="" loading="lazy" />
                 <span class="row-play-icon" aria-hidden="true">
                   <svg class="i-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>
                   <svg class="i-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
@@ -301,15 +308,15 @@
               </button>
             </div>
             <div class="col-title" role="cell">
-              <div class="track-title">${track.title}</div>
-              <div class="track-artist">${track.artist}</div>
+              <div class="track-title">${escapeHtml(track.title)}</div>
+              <div class="track-artist">${escapeHtml(track.artist)}</div>
             </div>
-            <div class="col-duration" role="cell">${track.duration}</div>
-            <div class="col-genre" role="cell">${displayGenre(track.genre)}</div>
-            <div class="col-bpm" role="cell">${track.bpm}</div>
-            <div class="col-key" role="cell">${track.key}</div>
+            <div class="col-duration" role="cell">${escapeHtml(track.duration)}</div>
+            <div class="col-genre" role="cell">${escapeHtml(displayGenre(track.genre))}</div>
+            <div class="col-bpm" role="cell">${escapeHtml(track.bpm)}</div>
+            <div class="col-key" role="cell">${escapeHtml(track.key)}</div>
             <div class="col-download" role="cell">
-              <a class="track-download" href="${track.src}" download="${String(track.title || "track").replace(/[^a-z0-9-_]+/gi, "-").replace(/^-|-$/g, "") || "track"} - ${String(track.artist || "artist").replace(/[^a-z0-9-_]+/gi, "-").replace(/^-|-$/g, "") || "artist"}.mp3" aria-label="Download ${track.title} by ${track.artist}" title="Download track">
+              <a class="track-download" href="${escapeHtml(safeUrl(track.src))}" download="${String(track.title || "track").replace(/[^a-z0-9-_]+/gi, "-").replace(/^-|-$/g, "") || "track"} - ${String(track.artist || "artist").replace(/[^a-z0-9-_]+/gi, "-").replace(/^-|-$/g, "") || "artist"}.mp3" aria-label="Download ${escapeHtml(track.title)} by ${escapeHtml(track.artist)}" title="Download track">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                   <path d="m7 10 5 5 5-5M12 15V3"/>
@@ -329,7 +336,7 @@
         const icon = socialIcons[item.icon] || socialIcons.instagram;
         return `
           <li>
-            <a href="${item.href}" data-social="${item.icon}" target="_blank" rel="noopener noreferrer" aria-label="${item.label}" title="${item.label}">
+            <a href="${escapeHtml(safeUrl(item.href))}" data-social="${escapeHtml(item.icon)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(item.label)}" title="${escapeHtml(item.label)}">
               <span class="social-icon">${icon}</span>
             </a>
           </li>
