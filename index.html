@@ -16,6 +16,7 @@
     <link rel="icon" href="./assets/eyes.png" type="image/png" />
     <link rel="shortcut icon" href="./assets/eyes.png" type="image/png" />
     <link rel="apple-touch-icon" href="./assets/eyes.png" />
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   </head>
   <body><header class="site-header">
       <a class="site-brand" href="/" aria-label="PHUNK CULT home"><span class="brand-letter">P</span><span class="brand-letter">h</span><span class="brand-letter">u</span><span class="brand-letter">n</span><span class="brand-letter">k</span> <span class="brand-letter">C</span><span class="brand-letter">u</span><span class="brand-letter">l</span><span class="brand-letter">t</span></a>
@@ -79,6 +80,7 @@
                 <span>Message</span>
                 <textarea name="message" rows="4" required placeholder="What are you after?"></textarea>
               </label>
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAAGjg8KGAXzoDBj4l" data-theme="dark" data-action="contact"></div>
               <button type="submit" class="btn-submit">Send message</button>
               <p class="form-status" role="status" aria-live="polite"></p>
             </form>
@@ -212,7 +214,7 @@
     <script src="js/tracks.js?v=20261206-bandcamp"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase-config.js?v=20261205-vault-manager"></script>
-    <script src="js/app.js?v=20261207-resend"></script>
+    <script src="js/app.js?v=20261207-turnstile"></script>
     <script>
       (() => {
         const avatar = document.querySelector(".avatar");
