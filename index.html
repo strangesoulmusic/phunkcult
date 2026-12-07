@@ -19,7 +19,7 @@
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   
 <style>.plugin-side-tab{position:fixed;z-index:31;left:0;top:calc(50% - 95px);width:52px;height:58px;display:grid;place-items:center;background:#07110b;color:#fff;border-radius:0 10px 10px 0;box-shadow:3px 5px 18px rgba(0,0,0,.4);text-decoration:none;transition:background .22s ease}.plugin-side-tab svg{width:27px;height:27px}.plugin-side-tab:hover,.plugin-side-tab:focus-visible{background:#242424}.plugin-side-tab:focus-visible{outline:2px solid var(--text);outline-offset:2px}.corner-link-wrap:hover,.corner-link-wrap:focus-within,.corner-link-wrap.is-open{z-index:32}@media(max-width:640px){.plugin-side-tab{width:48px;height:54px;top:calc(50% - 89px)}}</style>
-</head>
+<style>.plugin-side-tab{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px}.plugin-tab-label{font-size:10px;font-weight:800;line-height:1;letter-spacing:1px;color:#fff}</style></head>
   <body><header class="site-header">
       <a class="site-brand" href="/" aria-label="PHUNK CULT home"><span class="brand-letter">P</span><span class="brand-letter">h</span><span class="brand-letter">u</span><span class="brand-letter">n</span><span class="brand-letter">k</span> <span class="brand-letter">C</span><span class="brand-letter">u</span><span class="brand-letter">l</span><span class="brand-letter">t</span></a>
       <ul id="social-links" class="social-links" aria-label="Social media links"></ul>
@@ -93,7 +93,7 @@
       </section>
     </main>
 
-    <a class="plugin-side-tab" href="/plugins/" aria-label="Explore PHUNK AUDIO plugins" title="PHUNK AUDIO"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="4" fill="currentColor"/><rect x="4" y="4" width="13" height="6" rx="1" fill="#07110b"/><circle cx="23" cy="7" r="3" fill="#07110b"/><rect x="4" y="14" width="6" height="5.5" rx="1" fill="#07110b"/><rect x="4" y="22" width="6" height="5.5" rx="1" fill="#07110b"/><rect x="12" y="14" width="6" height="5.5" rx="1" fill="#07110b"/><rect x="12" y="22" width="6" height="5.5" rx="1" fill="#07110b"/><rect x="20" y="14" width="6" height="5.5" rx="1" fill="#07110b"/><rect x="20" y="22" width="6" height="5.5" rx="1" fill="#07110b"/></svg></a>
+    <a class="plugin-side-tab" href="/plugins/" aria-label="Explore PHUNK AUDIO plugins" title="PHUNK AUDIO"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="4" fill="currentColor"/><rect x="4" y="4" width="13" height="6" rx="1" fill="#07110b"/><circle cx="23" cy="7" r="3" fill="#07110b"/><rect x="4" y="14" width="6" height="5.5" rx="1" fill="#07110b"/><rect x="4" y="22" width="6" height="5.5" rx="1" fill="#07110b"/><rect x="12" y="14" width="6" height="5.5" rx="1" fill="#07110b"/><rect x="12" y="22" width="6" height="5.5" rx="1" fill="#07110b"/><rect x="20" y="14" width="6" height="5.5" rx="1" fill="#07110b"/><rect x="20" y="22" width="6" height="5.5" rx="1" fill="#07110b"/></svg><span class="plugin-tab-label">VST</span></a>
     <div class="corner-link-wrap" id="join-flyout">
       <button class="join-eye-toggle" type="button" aria-label="Open the PHUNK CULT invitation" aria-expanded="false" aria-controls="join-flyer">
         <span class="join-eye-mark" aria-hidden="true">
