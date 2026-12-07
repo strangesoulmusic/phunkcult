@@ -637,10 +637,14 @@
       try {
         const settings = window.PHUNK_SUPABASE;
         const data = Object.fromEntries(new FormData(contactForm));
+        if (!data["cf-turnstile-response"]) {
+          status.textContent = "Please complete the security check and try again.";
+          return;
+        }
         const response = await fetch(settings.url + "/functions/v1/send-contact", {
           method: "POST",
           headers: { "Content-Type": "application/json", apikey: settings.key },
-          body: JSON.stringify({ name: data.name, email: data.email, message: data.message, _honey: data._honey })
+          body: JSON.stringify({ name: data.name, email: data.email, message: data.message, _honey: data._honey, token: data["cf-turnstile-response"] })
         });
         const result = await response.json();
         if (!response.ok || result.success !== true) throw new Error(result.error || "Unable to send message.");
@@ -650,6 +654,7 @@
         status.textContent = "Unable to send your message. Please try again.";
         console.error("Contact submission failed", error);
       } finally {
+        if (window.turnstile) window.turnstile.reset();
         button.disabled = false;
         button.textContent = label;
       }
