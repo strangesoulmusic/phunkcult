@@ -624,15 +624,35 @@
     }
   });
 
-  if (config.contactEmail && contactForm) {
-    contactForm.action = `https://formsubmit.co/${encodeURIComponent(config.contactEmail)}`;
-  }
-
-  // Use native form submission to avoid cross-origin AJAX failures.
   if (contactForm) {
-    contactForm.addEventListener("submit", () => {
-      const status = contactForm.querySelector(".form-status");
-      if (status) status.textContent = "Sending your message...";
+    const status = contactForm.querySelector(".form-status");
+    const button = contactForm.querySelector('button[type="submit"]');
+    contactForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+      const label = button.textContent;
+      button.disabled = true;
+      button.textContent = "Sending...";
+      status.textContent = "Sending your message...";
+      try {
+        const settings = window.PHUNK_SUPABASE;
+        const data = Object.fromEntries(new FormData(contactForm));
+        const response = await fetch(settings.url + "/functions/v1/send-contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", apikey: settings.key },
+          body: JSON.stringify({ name: data.name, email: data.email, message: data.message, _honey: data._honey })
+        });
+        const result = await response.json();
+        if (!response.ok || result.success !== true) throw new Error(result.error || "Unable to send message.");
+        contactForm.reset();
+        status.textContent = "Message sent — thanks for getting in touch!";
+      } catch (error) {
+        status.textContent = "Unable to send your message. Please try again.";
+        console.error("Contact submission failed", error);
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
     });
   }
 
