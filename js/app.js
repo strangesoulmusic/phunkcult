@@ -430,19 +430,19 @@
         </span>
       </div>
       <p class="download-modal__eyebrow">PHUNK CULT // THE VAULT</p>
-      <h2 id="download-modal-title">Choose your licence</h2>
+      <h2 id="download-modal-title">License</h2>
       <p id="download-modal-copy" class="download-modal__copy">Select the licence that suits your project.</p>
       <div class="licence-options">
         <details class="licence-option" name="beat-licence">
-          <summary><span class="licence-heading">FREE <span>£0</span></span><span class="licence-description">For personal and non-commercial projects.</span></summary>
+          <summary><span class="licence-heading">Free <span>£0</span></span><span class="licence-description">For personal and non-commercial projects.</span></summary>
           <div class="licence-content"><ul><li>High-quality MP3</li><li>Non-commercial use only</li><li>Producer credit required</li><li>No monetisation or Content ID</li></ul><button class="download-modal__submit" type="button" disabled>FREE DOWNLOAD — COMING SOON</button></div>
         </details>
         <details class="licence-option" name="beat-licence">
-          <summary><span class="licence-heading">STANDARD <span>£35</span></span><span class="licence-description">For independent artists ready to release.</span></summary>
+          <summary><span class="licence-heading">Standard <span>£35</span></span><span class="licence-description">For independent artists ready to release.</span></summary>
           <div class="licence-content"><ul><li>High-quality WAV</li><li>Non-exclusive commercial licence</li><li>100,000 monetised streams</li><li>5,000 paid sales</li><li>One music video</li><li>Unlimited live performances</li><li>No expiry</li><li>50/50 songwriting split, subject to other contributors</li><li>Personalised PDF licence</li><li>Producer credit required</li><li>No Content ID</li></ul><button class="download-modal__submit" type="button" disabled>BUY LICENCE — COMING SOON</button></div>
         </details>
         <details class="licence-option" name="beat-licence">
-          <summary><span class="licence-heading">EXCLUSIVE <span>Enquire</span></span><span class="licence-description">For artists seeking exclusive rights.</span></summary>
+          <summary><span class="licence-heading">Exclusive <span>Enquire</span></span><span class="licence-description">For artists seeking exclusive rights.</span></summary>
           <div class="licence-content"><ul><li>High-quality WAV</li><li>Individually negotiated terms</li><li>Subject to availability</li><li>Existing licences remain valid</li></ul><button class="download-modal__submit" type="button" data-licence-contact>GET IN TOUCH</button></div>
         </details>
       </div>
