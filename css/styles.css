@@ -467,7 +467,7 @@ body::before {
 .licence-option summary::-webkit-details-marker { display: none; }
 .licence-option summary::after { content: ""; position: absolute; right: 15px; top: 19px; width: 7px; height: 7px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg); transition: transform .2s; }
 .licence-option[open] summary::after { transform: rotate(225deg); }
-.licence-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--accent); font-family: "Rafaella", var(--font); font-size: 22px; }
+.licence-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font); font-size: 24px; font-weight: 700; }
 .licence-heading span { font: 600 13px var(--font); color: var(--text); }
 .licence-description { display: block; font-size: 11px; line-height: 1.5; color: var(--text); margin-top: 4px; }
 .licence-content { padding: 0 14px 14px; animation: licence-reveal .22s ease both; }
