@@ -302,9 +302,23 @@
       return;
     }
     if (button.dataset.action === "delete") {
-      if (track.r2_preview_key) { uploadStatus.textContent = "R2 deletion is not enabled yet. Unpublish this track instead."; return; }
-      if (!window.confirm('Delete "' + track.title + '" from the vault?')) return;
+      if (!window.confirm('Permanently delete "' + track.title + '" and its associated audio and unshared artwork from the vault?')) return;
       button.disabled = true;
+      if (track.r2_preview_key) {
+        uploadStatus.textContent = "Deleting track from Cloudflare…";
+        try {
+          const result = await r2Request({ action: "delete", trackId: track.id });
+          if (!result.deleted) throw new Error("Deletion was not confirmed.");
+          if (trackForm.elements.id.value === track.id) resetEditor();
+          uploadStatus.textContent = "Track deleted.";
+        } catch (error) {
+          uploadStatus.textContent = "Deletion failed: " + error.message + ". Check the catalogue before retrying.";
+        } finally {
+          button.disabled = false;
+          await loadCatalogue();
+        }
+        return;
+      }
       const removals = [];
       if (track.audio_path && !track.r2_preview_key) removals.push(client.storage.from("music").remove([track.audio_path]));
       if (track.artwork_path) removals.push(client.storage.from("artwork").remove([track.artwork_path]));
