@@ -467,7 +467,7 @@ body::before {
 .licence-option summary::-webkit-details-marker { display: none; }
 .licence-option summary::after { content: ""; position: absolute; right: 15px; top: 19px; width: 7px; height: 7px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg); transition: transform .2s; }
 .licence-option[open] summary::after { transform: rotate(225deg); }
-.licence-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font); font-size: 24px; font-weight: 700; }
+.licence-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--accent); font-family: var(--font); font-size: 20px; font-weight: 700; }
 .licence-heading span { font: 600 13px var(--font); color: var(--text); }
 .licence-description { display: block; font-size: 11px; line-height: 1.5; color: var(--text); margin-top: 4px; }
 .licence-content { padding: 0 14px 14px; animation: licence-reveal .22s ease both; }
@@ -478,3 +478,18 @@ body::before {
 .licence-note { font-size: 10px; line-height: 1.5; color: var(--text); opacity: .75; }
 @keyframes licence-reveal { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .licence-content, .download-modal__panel.is-opening { animation: none; } }
+
+/* Homepage licensing comparison */
+.licensing-info { margin: 44px auto 32px; text-align: center; }
+.licensing-info h2 { font: 400 32px "Rafaella", var(--font); color: var(--accent); margin: 0 0 22px; }
+.licensing-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; align-items: stretch; }
+.licensing-card { background: #080b09; border: 1px solid transparent; border-radius: 10px; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; color: var(--text); }
+.licensing-card--standard { border-color: rgba(253,181,21,.55); }
+.licensing-card h3 { font: 700 20px var(--font); color: var(--accent); margin: 0 0 8px; }
+.licensing-price { font-size: 32px; font-weight: 700; line-height: 1.2; margin: 0 0 8px; }
+.licensing-kind { font-size: 12px; font-weight: 700; margin: 0 0 16px; color: var(--accent); }
+.licensing-card ul { list-style: none; padding: 0; margin: 0 0 16px; font-size: 12px; line-height: 1.65; }
+.licensing-card li + li { margin-top: 5px; }
+.licensing-contact { display: block; margin-top: auto; padding: 12px 16px; background: var(--accent); color: #080b06; border-radius: 7px; font-size: 11px; font-weight: 700; text-decoration: none; }
+.licensing-note { font-size: 11px; color: var(--text); opacity: .7; margin: 14px 0 0; }
+@media(max-width:640px) { .licensing-grid { grid-template-columns: 1fr; } .licensing-info { margin-top: 32px; } }
