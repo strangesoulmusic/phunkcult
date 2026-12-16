@@ -66,6 +66,17 @@
     await refreshSession();
   });
 
+  function confirmTrackDelete(title) {
+    const dialog = document.getElementById("delete-dialog");
+    if (dialog.open) return Promise.resolve(false);
+    document.getElementById("delete-track-name").textContent = title;
+    dialog.returnValue = "cancel";
+    return new Promise(resolve => {
+      dialog.addEventListener("close", () => resolve(dialog.returnValue === "delete"), { once: true });
+      dialog.showModal();
+    });
+  }
+
   async function r2Request(body) {
     const { data: { session }, error } = await client.auth.getSession();
     if (error || !session) throw new Error("Please sign in again.");
@@ -268,7 +279,7 @@
       return;
     }
     if (button.dataset.action === "delete") {
-      if (!window.confirm('Permanently delete "' + track.title + '" and its associated audio and unshared artwork from the vault?')) return;
+      if (!(await confirmTrackDelete(track.title))) return;
       button.disabled = true;
       if (track.r2_preview_key) {
         uploadStatus.textContent = "Deleting track from Cloudflare…";

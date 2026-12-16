@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css?v=20261205-film-grain-v4">
-  <link rel="stylesheet" href="css/admin.css?v=20261206-vibe-dropdown">
+  <link rel="stylesheet" href="css/admin.css?v=20261216-delete-dialog">
 </head>
 <body class="admin-body"><main class="admin-shell">
     <a class="admin-back" href="./">← BACK TO THE VAULT</a>
@@ -60,8 +60,20 @@
       </section>
     </section>
   </main>
+  <dialog id="delete-dialog" class="admin-delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description">
+    <form method="dialog">
+      <p class="admin-kicker">PHUNK CULT // THE VAULT</p>
+      <h2 id="delete-title">Delete track?</h2>
+      <p id="delete-track-name" class="admin-delete-name"></p>
+      <p id="delete-description">This will permanently remove the track and its associated audio and unshared artwork. This cannot be undone.</p>
+      <div class="admin-delete-actions">
+        <button class="admin-secondary" value="cancel" autofocus>KEEP TRACK</button>
+        <button class="admin-secondary admin-delete-confirm" value="delete">DELETE TRACK</button>
+      </div>
+    </form>
+  </dialog>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-config.js?v=20261205-vault-manager"></script>
-  <script src="js/admin.js?v=20261216-clean-admin"></script>
+  <script src="js/admin.js?v=20261216-delete-dialog"></script>
 </body>
 </html>
