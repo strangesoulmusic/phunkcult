@@ -19,7 +19,14 @@
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   
 
-<style>.site-brand .brand-tagline{display:block;font-family:Inter,sans-serif;font-size:11px;font-weight:600;letter-spacing:.09em;line-height:1.3;color:#FDB515;margin-top:3px;text-align:center;max-width:215px;white-space:normal;overflow-wrap:break-word}@media(max-width:640px){.site-brand .brand-tagline{font-size:10px}}</style></head>
+<style>.site-brand .brand-tagline{display:block;font-family:Inter,sans-serif;font-size:11px;font-weight:600;letter-spacing:.09em;line-height:1.3;color:#FDB515;margin-top:3px;text-align:center;max-width:215px;white-space:normal;overflow-wrap:break-word}@media(max-width:640px){.site-brand .brand-tagline{font-size:10px}}</style><style>
+body.villain-mode::before { filter: grayscale(1); transition: filter .5s ease; }
+body.villain-mode { background-color: #222; }
+body.villain-mode .site-brand .brand-letter { color: #ccc; -webkit-text-fill-color: transparent; background: linear-gradient(#fff,#888 48%,#eee 55%,#aaa); background-clip: text; -webkit-background-clip: text; animation: none; }
+body.villain-mode .brand-tagline { color: #ddd; }
+.doom-rain { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.doom-rain img { position: absolute; top: 0; image-rendering: pixelated; }
+</style></head>
   <body><header class="site-header">
       <a class="site-brand" href="/" aria-label="PHUNK CULT home"><span class="brand-letter">P</span><span class="brand-letter">h</span><span class="brand-letter">u</span><span class="brand-letter">n</span><span class="brand-letter">k</span> <span class="brand-letter">C</span><span class="brand-letter">u</span><span class="brand-letter">l</span><span class="brand-letter">t</span><span class="brand-tagline">PHUNKSHUI</span></a>
       <ul id="social-links" class="social-links" aria-label="Social media links"></ul>
@@ -274,5 +281,56 @@
         });
       })();
     </script>
-  </body>
+  <script>
+(() => {
+  const brand = document.querySelector(".site-brand");
+  const tagline = brand?.querySelector(".brand-tagline");
+  if (!tagline) return;
+  let active = false, rain, timer, original, artist, keys = "", lastKey = 0, taps = 0, lastTap = 0;
+  function stopRain() { clearTimeout(timer); rain?.remove(); rain = null; }
+  function toggle() {
+    active = !active;
+    document.body.classList.toggle("villain-mode", active);
+    stopRain();
+    if (!active) { tagline.textContent = original; tagline.title = artist; return; }
+    original = tagline.textContent; artist = tagline.title;
+    tagline.textContent = "ALL CAPS WHEN YOU SPELL THE MAN NAME.";
+    tagline.title = "MF DOOM";
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    rain = document.createElement("div");
+    rain.className = "doom-rain";
+    rain.setAttribute("aria-hidden", "true");
+    document.body.appendChild(rain);
+    for (let i = 0; i < 36; i++) {
+      const img = document.createElement("img");
+      img.src = "assets/doom.png"; img.alt = "";
+      const size = 32 + Math.floor(Math.random()*7)*16;
+      img.style.width = size + "px";
+      img.style.left = Math.random()*100 + "%";
+      rain.appendChild(img);
+      const angle = Math.random()*40-20;
+      img.animate([{transform: "translate(-50%, -150px) rotate("+angle+"deg)"},{transform:"translate(-50%, calc(100vh + 150px)) rotate("+(-angle)+"deg)"}], {duration: 3500+Math.random()*3500, delay: Math.random()*2800, easing:"linear", fill:"both"});
+    }
+    timer = setTimeout(stopRain, 10000);
+  }
+  document.addEventListener("keydown", e => {
+    if (e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input, textarea, select, [contenteditable], dialog, .download-modal")) return;
+    if (e.key === "Escape" && active) { toggle(); return; }
+    if (e.key.length !== 1) return;
+    const now = Date.now();
+    if (now-lastKey > 1800) keys = "";
+    lastKey = now;
+    keys = (keys+e.key.toUpperCase()).slice(-4);
+    if (keys === "DOOM") { keys = ""; toggle(); }
+  });
+  brand.addEventListener("click", e => {
+    if (!matchMedia("(pointer: coarse)").matches || e.detail === 0 || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const now = Date.now();
+    taps = now-lastTap > 1800 ? 1 : taps+1;
+    lastTap = now;
+    if (taps === 5) { taps = 0; toggle(); }
+  });
+})();
+</script></body>
 </html>
