@@ -66,6 +66,40 @@
     await refreshSession();
   });
 
+  // Temporary read-only R2 diagnostic; server verifies admin identity.
+  const r2TestButton = document.getElementById("r2-test-button");
+  const r2TestStatus = document.getElementById("r2-test-status");
+  if (r2TestButton && r2TestStatus) {
+    r2TestButton.addEventListener("click", async () => {
+      r2TestButton.disabled = true;
+      r2TestStatus.textContent = "Testing R2 connection…";
+      try {
+        const { data: { session }, error } = await client.auth.getSession();
+        if (error || !session) throw new Error("Please sign in again.");
+        const response = await fetch(settings.url + "/functions/v1/r2-storage", {
+          method: "POST",
+          headers: {
+            Authorization: "Bearer " + session.access_token,
+            "Content-Type": "application/json"
+          },
+          body: "{}"
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error("HTTP " + response.status + ": " + (result.error || "Request failed"));
+        if (result.success !== true || !["phunk-previews", "phunk-masters"].every(name =>
+          result.buckets?.some(bucket => bucket.bucket === name && bucket.connected === true)
+        )) throw new Error("Unexpected connection response.");
+        r2TestStatus.textContent = "Connected: " + result.buckets.map(bucket =>
+          bucket.bucket + " (" + bucket.objects + " objects listed)"
+        ).join(" · ");
+      } catch (error) {
+        r2TestStatus.textContent = "R2 test failed: " + error.message;
+      } finally {
+        r2TestButton.disabled = false;
+      }
+    });
+  }
+
   async function loadCatalogue() {
     trackList.innerHTML = "<p>Loading tracks…</p>";
     const { data, error } = await client.from("tracks").select("*")
