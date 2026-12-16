@@ -529,3 +529,16 @@ body::before {
 /* Gold feature ticks in homepage licence cards. */
 .licensing-card li { position: relative; padding-left: 20px; text-align: left; }
 .licensing-card li::before { content: ""; position: absolute; left: 2px; top: .35em; width: 5px; height: 9px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+/* Mellow, warm charcoal licensing cards. */
+.licensing-info h2 { margin-bottom: 8px; }
+.licensing-tagline { color: var(--text); font-size: 14px; font-weight: 500; margin: 0 0 26px; }
+.licensing-card, .licensing-card--standard { background: #191816; border: 1px solid transparent; border-radius: 18px; }
+.licensing-card--standard { box-shadow: 0 8px 30px rgba(253,181,21,.15); }
+.licensing-card h3 { color: var(--text); }
+.licensing-price { color: var(--accent); }
+.licensing-card ul { color: #dedbcc; font-weight: 500; line-height: 1.7; }
+.licensing-card li::before { opacity: .8; }
+.licensing-contact { border-radius: 999px; font-size: 12px; font-weight: 600; text-transform: none; }
+.licensing-browse, .licensing-card:last-child .licensing-contact { background: #34312d; }
+@media(hover:hover) { .licensing-card:hover { border-color: transparent; } .licensing-contact:hover { background: var(--accent); color: #080b06; } }
