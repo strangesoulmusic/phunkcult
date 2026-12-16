@@ -525,3 +525,7 @@ body::before {
 .licensing-card:not(.licensing-card--standard)::before { display: none; }
 .licensing-card--standard::before { display: none; }
 @media(max-width:640px) { .licensing-info { margin-top: 40px; } }
+
+/* Gold feature ticks in homepage licence cards. */
+.licensing-card li { position: relative; padding-left: 20px; text-align: left; }
+.licensing-card li::before { content: ""; position: absolute; left: 2px; top: .35em; width: 5px; height: 9px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
