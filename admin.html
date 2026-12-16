@@ -35,14 +35,10 @@
         <h2 id="editor-heading">ADD A NEW TRACK</h2>
         <form id="track-form" class="admin-form admin-grid">
           <input type="hidden" name="id">
-          <label class="wide admin-file-drop" data-file-drop>MP3 PREVIEW / FREE DOWNLOAD
-            <span class="admin-drop-prompt"><strong>DROP YOUR MP3 HERE</strong><span class="admin-file-name">Drop an MP3 here, or click to browse.</span></span>
-            <input name="audio" type="file" accept="audio/mpeg,.mp3" required>
+          <label class="wide admin-file-drop" data-file-drop>AUDIO FILE (MP3 OR WAV)
+            <span class="admin-drop-prompt"><strong>DROP YOUR AUDIO HERE</strong><span class="admin-file-name">Drop an MP3 or WAV here, or click to browse.</span></span>
+            <input name="audio" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav" required>
             <span id="analysis-status" class="admin-hint" role="status">BPM and key will be detected automatically after upload.</span>
-          </label>
-          <label class="wide admin-file-drop" data-file-drop>PRIVATE WAV MASTER
-            <span class="admin-drop-prompt"><strong>DROP YOUR WAV HERE</strong><span class="admin-file-name">Drop a WAV here, or click to browse.</span></span>
-            <input name="master" type="file" accept=".wav,audio/wav,audio/x-wav" required>
           </label>
           <label class="wide admin-file-drop" data-file-drop>COVER ART (OPTIONAL)
             <span class="admin-drop-prompt"><strong>DROP ALBUM ART HERE</strong><span class="admin-file-name">Drop cover art here, or click to browse.</span></span>
@@ -67,6 +63,6 @@
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-config.js?v=20261205-vault-manager"></script>
-  <script src="js/admin.js?v=20261216-r2-upload"></script>
+  <script src="js/admin.js?v=20261216-single-audio"></script>
 </body>
 </html>

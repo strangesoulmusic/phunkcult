@@ -114,7 +114,7 @@
   }
 
   async function uploadR2(file, kind) {
-    const signed = await r2Request({ action: "upload", kind, size: file.size });
+    const signed = await r2Request({ action: "upload", kind, size: file.size, extension: file.name.split(".").pop().toLowerCase() });
     const response = await fetch(signed.uploadUrl, {
       method: "PUT", headers: { "Content-Type": signed.contentType }, body: file
     });
@@ -263,9 +263,7 @@
     trackForm.elements.artist.value = "Strange Soul";
     populateVibes("WEST COAST");
     trackForm.elements.audio.required = true;
-    trackForm.elements.master.required = true;
     trackForm.elements.audio.disabled = false;
-    trackForm.elements.master.disabled = false;
     document.getElementById("editor-heading").textContent = "ADD A NEW TRACK";
     saveButton.textContent = "SAVE TRACK";
     cancelButton.hidden = true;
@@ -289,9 +287,7 @@
       populateVibes(displayGenre(track.genre));
       trackForm.elements.is_published.checked = track.is_published;
       trackForm.elements.audio.required = false;
-      trackForm.elements.master.required = false;
       trackForm.elements.audio.disabled = true;
-      trackForm.elements.master.disabled = true;
       document.getElementById("editor-heading").textContent = "EDIT TRACK";
       saveButton.textContent = "UPDATE TRACK";
       cancelButton.hidden = false;
@@ -334,7 +330,7 @@
       const file = input.files && input.files[0];
       hint.textContent = file
         ? "Selected: " + file.name
-        : (input === audioInput ? "Drop an MP3 here, or click to browse." : input.name === "master" ? "Drop a WAV here, or click to browse." : "Drop cover art here, or click to browse.");
+        : (input === audioInput ? "Drop an MP3 or WAV here, or click to browse." : "Drop cover art here, or click to browse.");
       zone.classList.remove("is-drag-over");
     };
     input.addEventListener("change", updateFileName);
@@ -508,11 +504,9 @@
     const existing = catalogue.find((item) => item.id === id);
     const audioFile = form.get("audio");
     const artFile = form.get("artwork");
-    const masterFile = form.get("master");
     const hasAudio = audioFile instanceof File && audioFile.size > 0;
     const hasArt = artFile instanceof File && artFile.size > 0;
-    if (!existing && (!hasAudio || !/\.mp3$/i.test(audioFile.name) || !(masterFile instanceof File) || !masterFile.size || !/\.wav$/i.test(masterFile.name))) { uploadStatus.textContent = "Choose both an MP3 preview and a WAV master."; saveButton.disabled = false; return; }
-    let masterKey = null;
+    if (!existing && (!hasAudio || !/\.(mp3|wav)$/i.test(audioFile.name))) { uploadStatus.textContent = "Choose an MP3 or WAV audio file."; saveButton.disabled = false; return; }
     let draftId = null;
     let saved = false;
     let uploadedArtPath = null;
@@ -530,13 +524,11 @@
       };
       if (!existing) {
         const duration = await readAudioDuration(audioFile);
-        if (!duration) throw new Error("Could not read MP3 duration.");
-        uploadStatus.textContent = "Uploading MP3 to Cloudflare…";
-        record.r2_preview_key = await uploadR2(audioFile, "preview");
+        if (!duration) throw new Error("Could not read audio duration.");
+        uploadStatus.textContent = "Uploading audio to Cloudflare…";
+        record.r2_preview_key = await uploadR2(audioFile, "audio");
         record.audio_path = record.r2_preview_key;
         record.duration_seconds = duration;
-        uploadStatus.textContent = "Uploading private WAV to Cloudflare…";
-        masterKey = await uploadR2(masterFile, "master");
       }
       if (hasArt) {
         const extension = artFile.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
@@ -557,8 +549,6 @@
         const result = await client.from("tracks").insert({ ...record, is_published: false }).select("id").single();
         if (result.error) throw result.error;
         draftId = result.data.id;
-        const master = await client.from("track_masters").insert({ track_id: draftId, r2_master_key: masterKey });
-        if (master.error) throw master.error;
         if (record.is_published) {
           const published = await client.from("tracks").update({ is_published: true }).eq("id", draftId);
           if (published.error) throw published.error;
