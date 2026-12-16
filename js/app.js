@@ -430,84 +430,68 @@
         </span>
       </div>
       <p class="download-modal__eyebrow">PHUNK CULT // THE VAULT</p>
-      <h2 id="download-modal-title">Access Required</h2>
-      <p id="download-modal-copy" class="download-modal__copy">This download is locked. Enter the vault password to continue.</p>
-      <form class="download-modal__form">
-        <label for="download-password">VAULT PASSWORD</label>
-        <input id="download-password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required />
-        <p class="download-modal__error" role="alert" aria-live="polite"></p>
-        <button class="download-modal__submit" type="submit">UNLOCK DOWNLOAD <span aria-hidden="true">↗</span></button>
-      </form>
+      <h2 id="download-modal-title">Choose your licence</h2>
+      <p id="download-modal-copy" class="download-modal__copy">Select the licence that suits your project.</p>
+      <div class="licence-options">
+        <details class="licence-option" name="beat-licence">
+          <summary><span class="licence-heading">FREE <span>£0</span></span><span class="licence-description">For personal and non-commercial projects.</span></summary>
+          <div class="licence-content"><ul><li>High-quality MP3</li><li>Non-commercial use only</li><li>Producer credit required</li><li>No monetisation or Content ID</li></ul><button class="download-modal__submit" type="button" disabled>FREE DOWNLOAD — COMING SOON</button></div>
+        </details>
+        <details class="licence-option" name="beat-licence">
+          <summary><span class="licence-heading">STANDARD <span>£35</span></span><span class="licence-description">For independent artists ready to release.</span></summary>
+          <div class="licence-content"><ul><li>High-quality WAV</li><li>Non-exclusive commercial licence</li><li>100,000 monetised streams</li><li>5,000 paid sales</li><li>One music video</li><li>Unlimited live performances</li><li>No expiry</li><li>50/50 songwriting split, subject to other contributors</li><li>Personalised PDF licence</li><li>Producer credit required</li><li>No Content ID</li></ul><button class="download-modal__submit" type="button" disabled>BUY LICENCE — COMING SOON</button></div>
+        </details>
+        <details class="licence-option" name="beat-licence">
+          <summary><span class="licence-heading">EXCLUSIVE <span>Enquire</span></span><span class="licence-description">For artists seeking exclusive rights.</span></summary>
+          <div class="licence-content"><ul><li>High-quality WAV</li><li>Individually negotiated terms</li><li>Subject to availability</li><li>Existing licences remain valid</li></ul><button class="download-modal__submit" type="button" data-licence-contact>GET IN TOUCH</button></div>
+        </details>
+      </div>
+      <p class="licence-note">Proposed licence options. Full terms and downloads coming soon.</p>
       <p class="download-modal__foot">GOOD MUSIC. NO SHORTCUTS.</p>
     </section>
   `;
   document.body.appendChild(downloadModal);
-  const downloadForm = downloadModal.querySelector(".download-modal__form");
-  const downloadInput = downloadModal.querySelector("#download-password");
-  const downloadError = downloadModal.querySelector(".download-modal__error");
   const downloadPanel = downloadModal.querySelector(".download-modal__panel");
-
-  function playDownloadMotion(className) {
-    downloadPanel.classList.remove("is-opening", "is-shaking");
-    void downloadPanel.offsetWidth;
-    downloadPanel.classList.add(className);
-  }
-  downloadPanel.addEventListener("animationend", (event) => {
-    if (event.animationName === "download-no-no") {
-      downloadPanel.classList.remove("is-opening", "is-shaking");
-    }
-  });
+  const licenceOptions = [...downloadModal.querySelectorAll(".licence-option")];
+  licenceOptions.forEach(option => option.addEventListener("toggle", () => {
+    if (option.open) licenceOptions.forEach(other => { if (other !== option) other.open = false; });
+  }));
 
   function closeDownloadModal() {
+    const trigger = pendingDownload;
     downloadModal.hidden = true;
     pendingDownload = null;
-    downloadForm.reset();
-    downloadError.textContent = "";
+    trigger?.focus();
   }
 
   function openDownloadModal(link) {
     pendingDownload = link;
+    licenceOptions.forEach(option => { option.open = false; });
     downloadModal.hidden = false;
-    downloadError.textContent = "";
-    playDownloadMotion("is-opening");
-    window.requestAnimationFrame(() => downloadInput.focus());
+    downloadPanel.classList.remove("is-opening");
+    void downloadPanel.offsetWidth;
+    downloadPanel.classList.add("is-opening");
+    downloadPanel.scrollTop = 0;
+    window.requestAnimationFrame(() => downloadPanel.querySelector("summary").focus());
   }
 
   downloadModal.addEventListener("click", (event) => {
     if (event.target.closest("[data-download-close]")) closeDownloadModal();
+    if (event.target.closest("[data-licence-contact]")) {
+      closeDownloadModal();
+      const form = document.getElementById("contact-form");
+      form?.scrollIntoView({ behavior: "smooth", block: "center" });
+      form?.querySelector("input")?.focus({ preventScroll: true });
+    }
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !downloadModal.hidden) closeDownloadModal();
-  });
-  downloadForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (downloadInput.value === String(config.downloadPassword || "")) {
-      const link = pendingDownload;
-      closeDownloadModal();
-      if (link) {
-        try {
-          const response = await fetch(link.href);
-          if (!response.ok) throw new Error("Download failed");
-          const blob = await response.blob();
-          const objectUrl = URL.createObjectURL(blob);
-          const save = document.createElement("a");
-          save.href = objectUrl;
-          const extension = new URL(link.href).pathname.match(/\.(wav|mp3|flac|m4a|ogg|aiff?)$/i)?.[0] || (blob.type.includes("wav") ? ".wav" : ".mp3");
-          save.download = (link.download || "track.mp3").replace(/\.mp3$/i, extension);
-          document.body.appendChild(save);
-          save.click();
-          save.remove();
-          setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
-        } catch (error) {
-          console.error("Track download failed", error);
-          openDownloadModal(link);
-          downloadError.textContent = "Download failed. Please try again.";
-        }
-      }
-    } else {
-      downloadError.textContent = "That password doesn't open this vault. Try again.";
-      playDownloadMotion("is-shaking");
-      downloadInput.select();
+    if (downloadModal.hidden) return;
+    if (event.key === "Escape") closeDownloadModal();
+    if (event.key === "Tab") {
+      const items = [...downloadPanel.querySelectorAll("button:not([disabled]), summary")].filter(el => el.getClientRects().length);
+      if (!items.length) return;
+      if (event.shiftKey && document.activeElement === items[0]) { event.preventDefault(); items.at(-1).focus(); }
+      else if (!event.shiftKey && document.activeElement === items.at(-1)) { event.preventDefault(); items[0].focus(); }
     }
   });
 

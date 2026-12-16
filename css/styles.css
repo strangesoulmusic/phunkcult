@@ -457,3 +457,24 @@ body::before {
   min-width: 0;
   width: 100%;
 }
+
+/* Licence accordion: retain the original vault popup background. */
+.download-modal__panel { max-height: calc(100dvh - 40px); overflow-y: auto; }
+.download-modal__panel.is-opening { animation: download-panel-in .22s ease both; }
+.licence-options { display: grid; gap: 9px; text-align: left; }
+.licence-option { background: rgba(2,7,4,.88); border: 1px solid rgba(253,181,21,.22); border-radius: 9px; overflow: hidden; }
+.licence-option summary { display: block; position: relative; padding: 13px 35px 13px 14px; cursor: pointer; list-style: none; }
+.licence-option summary::-webkit-details-marker { display: none; }
+.licence-option summary::after { content: ""; position: absolute; right: 15px; top: 19px; width: 7px; height: 7px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg); transition: transform .2s; }
+.licence-option[open] summary::after { transform: rotate(225deg); }
+.licence-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--accent); font-family: "Rafaella", var(--font); font-size: 22px; }
+.licence-heading span { font: 600 13px var(--font); color: var(--text); }
+.licence-description { display: block; font-size: 11px; line-height: 1.5; color: var(--text); margin-top: 4px; }
+.licence-content { padding: 0 14px 14px; animation: licence-reveal .22s ease both; }
+.licence-content ul { border-top: 1px solid rgba(253,181,21,.2); margin: 0 0 13px; padding: 12px 0 0 17px; font-size: 12px; line-height: 1.65; }
+.licence-content li::marker { color: var(--accent); }
+.licence-content .download-modal__submit { width: 100%; }
+.licence-content .download-modal__submit:disabled { opacity: .65; cursor: not-allowed; transform: none; }
+.licence-note { font-size: 10px; line-height: 1.5; color: var(--text); opacity: .75; }
+@keyframes licence-reveal { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .licence-content, .download-modal__panel.is-opening { animation: none; } }
