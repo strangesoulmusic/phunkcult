@@ -493,3 +493,18 @@ body::before {
 .licensing-contact { display: block; margin-top: auto; padding: 12px 16px; background: var(--accent); color: #080b06; border-radius: 7px; font-size: 11px; font-weight: 700; text-decoration: none; }
 .licensing-note { font-size: 11px; color: var(--text); opacity: .7; margin: 14px 0 0; }
 @media(max-width:640px) { .licensing-grid { grid-template-columns: 1fr; } .licensing-info { margin-top: 32px; } }
+
+/* Refined Vault licence cards */
+.licensing-info h2 { font-size: clamp(38px, 6vw, 54px); line-height: 1; margin-bottom: 26px; }
+.licensing-grid { gap: 14px; }
+.licensing-card { position: relative; overflow: hidden; padding: 28px 18px 24px; background: linear-gradient(160deg,#14231b 0%,#080b09 42%); border: 1px solid rgba(255,253,224,.10); box-shadow: 0 8px 22px rgba(0,0,0,.18); transition: transform .2s ease,border-color .2s ease; }
+.licensing-card::before { content: ""; position: absolute; top: 0; left: 25%; right: 25%; height: 2px; background: var(--accent); opacity: .45; }
+.licensing-card--standard { background: radial-gradient(ellipse at top,rgba(253,181,21,.12),transparent 55%),#080b09; border-color: rgba(253,181,21,.65); }
+.licensing-card--standard::before { left: 0; right: 0; opacity: 1; }
+.licensing-card h3 { font: 400 clamp(27px,3.5vw,36px)/1.1 "Rafaella",var(--font); text-transform: none; margin-bottom: 14px; }
+.licensing-price { font-size: 34px; letter-spacing: -.04em; }
+.licensing-kind { color: var(--text); opacity: .7; font-weight: 500; margin-bottom: 18px; }
+.licensing-card ul { width: 100%; border-top: 1px solid rgba(253,181,21,.22); padding-top: 16px; line-height: 1.65; }
+.licensing-card li + li { margin-top: 7px; }
+@media(hover:hover) { .licensing-card:hover { transform: translateY(-3px); border-color: rgba(253,181,21,.65); } }
+@media(prefers-reduced-motion:reduce) { .licensing-card { transition: none; } .licensing-card:hover { transform: none; } }
