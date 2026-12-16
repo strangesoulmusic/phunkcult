@@ -678,7 +678,7 @@
     try {
       const client = window.supabase.createClient(settings.url, settings.key);
       const { data, error } = await client.from("tracks")
-        .select("id,title,artist,duration_seconds,bpm,musical_key,genre,audio_path,artwork_path")
+        .select("id,title,artist,duration_seconds,bpm,musical_key,genre,audio_path,artwork_path,r2_preview_key")
         .eq("is_published", true).order("sort_order", { ascending: true })
         .order("created_at", { ascending: false });
       if (error) throw error;
@@ -687,7 +687,7 @@
         duration: formatTime(Number(item.duration_seconds) || 0),
         bpm: item.bpm ?? "—", key: item.musical_key || "—",
         genre: item.genre || "WEST COAST",
-        src: client.storage.from("music").getPublicUrl(item.audio_path).data.publicUrl,
+        src: item.r2_preview_key ? "https://pub-4daf879ada6d492f86a551bb08a39981.r2.dev/" + item.r2_preview_key.split("/").map(encodeURIComponent).join("/") : client.storage.from("music").getPublicUrl(item.audio_path).data.publicUrl,
         art: item.artwork_path ? client.storage.from("artwork").getPublicUrl(item.artwork_path).data.publicUrl : "assets/album-art/tha-slime.jpg",
       }));
     } catch (error) {

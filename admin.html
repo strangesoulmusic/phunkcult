@@ -35,10 +35,14 @@
         <h2 id="editor-heading">ADD A NEW TRACK</h2>
         <form id="track-form" class="admin-form admin-grid">
           <input type="hidden" name="id">
-          <label class="wide admin-file-drop" data-file-drop>AUDIO FILE (MP3 OR WAV)
-            <span class="admin-drop-prompt"><strong>DROP YOUR MP3 OR WAV HERE</strong><span class="admin-file-name">Drop an MP3 or WAV here, or click to browse.</span></span>
-            <input name="audio" type="file" accept="audio/mpeg,audio/wav,audio/x-wav,audio/wave,audio/vnd.wave,.mp3,.wav" required>
+          <label class="wide admin-file-drop" data-file-drop>MP3 PREVIEW / FREE DOWNLOAD
+            <span class="admin-drop-prompt"><strong>DROP YOUR MP3 HERE</strong><span class="admin-file-name">Drop an MP3 here, or click to browse.</span></span>
+            <input name="audio" type="file" accept="audio/mpeg,.mp3" required>
             <span id="analysis-status" class="admin-hint" role="status">BPM and key will be detected automatically after upload.</span>
+          </label>
+          <label class="wide admin-file-drop" data-file-drop>PRIVATE WAV MASTER
+            <span class="admin-drop-prompt"><strong>DROP YOUR WAV HERE</strong><span class="admin-file-name">Drop a WAV here, or click to browse.</span></span>
+            <input name="master" type="file" accept=".wav,audio/wav,audio/x-wav" required>
           </label>
           <label class="wide admin-file-drop" data-file-drop>COVER ART (OPTIONAL)
             <span class="admin-drop-prompt"><strong>DROP ALBUM ART HERE</strong><span class="admin-file-name">Drop cover art here, or click to browse.</span></span>
@@ -53,7 +57,7 @@
           <div class="admin-actions wide"><button id="save-track" type="submit">SAVE TRACK</button><button id="cancel-edit" class="admin-secondary" type="button" hidden>CANCEL EDIT</button></div>
         </form>
         <p id="upload-status" class="admin-status" role="status"></p>
-        <p class="admin-hint">When editing a track, leave the MP3 or artwork field empty to keep the existing file.</p>
+        <p class="admin-hint">Audio is fixed after saving for now. Edit track details or replace artwork as needed.</p>
       </section>
       <section class="admin-panel">
         <div class="admin-toolbar"><div><h2>THE CATALOGUE</h2><p class="admin-hint">Drag tracks to reorder them, or use the ↑ ↓ buttons. Changes save automatically.</p></div><span id="track-count" class="admin-kicker"></span></div>
@@ -63,6 +67,6 @@
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-config.js?v=20261205-vault-manager"></script>
-  <script src="js/admin.js?v=20261216-r2-test"></script>
+  <script src="js/admin.js?v=20261216-r2-upload"></script>
 </body>
 </html>
