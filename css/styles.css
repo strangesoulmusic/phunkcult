@@ -518,3 +518,10 @@ body::before {
 .licensing-browse, .licensing-card:last-child .licensing-contact { background: #252a25; color: var(--text); }
 .licensing-contact:hover { background: var(--accent); color: #080b06; }
 #beats { scroll-margin-top: 24px; }
+
+/* Match the Vault catalogue's black panels. */
+.licensing-info { margin-top: 56px; }
+.licensing-card, .licensing-card--standard { background: #000; }
+.licensing-card:not(.licensing-card--standard)::before { display: none; }
+.licensing-card--standard::before { display: none; }
+@media(max-width:640px) { .licensing-info { margin-top: 40px; } }
