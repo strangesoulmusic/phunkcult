@@ -13,7 +13,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css?v=20261216-vault-restored" />
-    <link rel="stylesheet" href="css/crate.css?v=1.1" />
+    <link rel="stylesheet" href="css/crate.css?v=2" />
     <link rel="icon" href="./assets/eyes.png" type="image/png" />
     <link rel="shortcut icon" href="./assets/eyes.png" type="image/png" />
     <link rel="apple-touch-icon" href="./assets/eyes.png" />
@@ -155,14 +155,14 @@
         aria-label="Seek"
       />
 
-      <div class="player-now">
+      <button type="button" class="player-now crate-launch" id="crate-launch" disabled aria-haspopup="dialog" aria-expanded="false" aria-label="Open record crate player" title="Open record crate player">
         <img id="np-art" class="np-art" src="assets/album-art/art-1.svg" alt="" width="40" height="40" />
-        <div class="np-meta">
-          <div id="np-title" class="np-title">Nightshift</div>
-          <div id="np-artist" class="np-artist">Strange Soul</div>
-        </div>
-        <button type="button" class="crate-launch" id="crate-launch" disabled aria-haspopup="dialog" aria-expanded="false" aria-label="Dig the crates" title="Dig the crates"><span class="crate-launch-icon" aria-hidden="true">◉</span><span class="crate-launch-label">DIG THE CRATES</span></button>
-      </div>
+        <span class="np-meta">
+          <span id="np-title" class="np-title">Nightshift</span>
+          <span id="np-artist" class="np-artist">Strange Soul</span>
+        </span>
+        <span class="crate-launch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </button>
 
       <div class="player-controls">
         <button type="button" id="btn-shuffle" class="ctrl ctrl-ghost" aria-label="Shuffle" aria-pressed="false">
@@ -237,7 +237,7 @@
       try { sessionStorage.setItem("phunk-track-tagline", String(index)); } catch {}
     })();
     </script>
-    <script src="js/crate.js?v=1.1"></script>
+    <script src="js/crate.js?v=2"></script>
     <script src="js/app.js?v=20261218-crate-v1"></script>
     <script>
       (() => {
@@ -324,4 +324,5 @@
 })();
 </script></body>
 </html>
+
 

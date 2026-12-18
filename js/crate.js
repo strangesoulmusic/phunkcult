@@ -48,7 +48,7 @@
         <section class="crate-now" aria-label="Now playing">
           <div class="crate-art-stage">
             <div class="crate-vinyl" aria-hidden="true"><div class="crate-vinyl-label"><img src="assets/eyes.png" alt="" /></div></div>
-            <img class="crate-art" alt="" />
+            <div class="crate-cover"><img class="crate-art" alt="" /></div>
           </div>
           <div class="crate-title-row">
             <div class="crate-track-text"><div class="crate-title"></div><div class="crate-artist"></div></div>
@@ -163,6 +163,7 @@
       $('.crate-back-record').disabled = n < 2;
       $('.crate-next-record').disabled = n < 2;
       $('.crate-selection-name').textContent = tracks[browse]?.title || 'The Vault';
+      $('.crate-hint').textContent = n > 1 ? 'Scroll or swipe to dig · Tap a sleeve to play' : n === 1 ? 'Tap the sleeve to play' : '';
       $('.crate-count').textContent = n ? `${browse + 1} / ${n}` : '0 records';
       for (let depth = Math.min(6,n) - 1; depth >= 0; depth--) {
         const i = (browse + depth) % n;
@@ -282,3 +283,4 @@
   }
   window.PhunkCrate = {mount};
 })();
+

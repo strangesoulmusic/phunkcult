@@ -1,17 +1,24 @@
 /* PHUNK CULT — record crate */
-.crate-launch {
-  flex: 0 0 auto; display: flex; align-items: center; gap: 7px;
-  min-height: 34px; padding: 0 10px; border: 1px solid #393735;
-  background: #181716; color: #fffde0; border-radius: 5px;
-  font: 700 10px/1 var(--font); letter-spacing: .045em; cursor: pointer;
+/* The existing now-playing artwork and metadata are the launcher. */
+.player .crate-launch {
+  appearance: none; border: 0; background: transparent; padding: 4px 3px;
+  margin: 0; text-align: left; color: var(--text); font: inherit;
+  justify-self: start; max-width: 100%; width: fit-content;
+  border-radius: 7px; cursor: pointer; gap: 12px;
 }
-.crate-launch:hover, .crate-launch:focus-visible { color: #fdb515; border-color: #fdb515; }
-.crate-launch-icon { font: 22px/1 system-ui,sans-serif; }
+.crate-launch .np-meta { display: grid; gap: 1px; }
+.crate-launch .np-title, .crate-launch .np-artist { display: block; }
+.crate-launch .np-art { transition: transform .16s ease; }
+.crate-launch-icon { display: grid; place-items: center; color: #aaa39a; width: 25px; height: 25px; flex: 0 0 25px; border-radius: 4px; }
+.crate-launch:hover:not(:disabled) .crate-launch-icon, .crate-launch:focus-visible .crate-launch-icon { color: #fdb515; background: #ffffff10; }
+.crate-launch:hover:not(:disabled) .np-art { transform: translateY(-2px); }
+.crate-launch:focus-visible { outline: 1px solid #fdb515; outline-offset: 1px; }
+.crate-launch:disabled { cursor: default; }
 .phunk-crate {
   --crate-cream: #f5ecdc; --crate-yellow: #fdb515;
-  position: fixed; inset: 0; margin: auto; width: min(960px, calc(100% - 32px));
+  position: fixed; inset: 0; margin: auto; width: min(818px, calc(100% - 32px));
   max-width: none; max-height: calc(100dvh - 32px);
-  padding: 22px 28px 27px; overflow: auto; overscroll-behavior: contain;
+  padding: 20px 30px 26px; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
   background: #141413; color: var(--crate-cream);
   border: 1px solid #44413c; border-radius: 14px;
   box-shadow: 0 25px 70px #0009; font-family: var(--font);
@@ -19,8 +26,8 @@
 .phunk-crate:not([open]) { display: none; }
 .phunk-crate::backdrop { background: #0008; backdrop-filter: blur(4px); }
 body:has(.phunk-crate[open]) { overflow: hidden; }
-.crate-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-.crate-top h2 { font-size: 20px; font-weight: 800; letter-spacing: -.035em; margin: 0; }
+.crate-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.crate-top h2 { font-size: 17px; font-weight: 800; letter-spacing: -.035em; margin: 0; }
 .crate-icon { border: none; background: transparent; color: var(--crate-cream); border-radius: 6px;
   display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; cursor: pointer;
   flex-shrink: 0; }
@@ -28,23 +35,23 @@ body:has(.phunk-crate[open]) { overflow: hidden; }
 .crate-icon:disabled { opacity: .3; cursor: default; }
 .crate-icon:focus-visible, .crate-sleeve:focus-visible, .crate-range:focus-visible { outline: 2px solid var(--crate-yellow); outline-offset: 3px; }
 .crate-close { width: 32px; height: 32px; }
-.crate-content { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: 28px; }
+.crate-content { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: 42px; }
 .crate-browser, .crate-now { min-width: 0; }
-.crate-scene { position: relative; isolation: isolate; aspect-ratio: 1 / 1.08; width: 100%; touch-action: none; user-select: none; }
-.crate-back { position: absolute; z-index: 0; top: 32%; bottom: 3%; left: 5%; right: 5%; background: #28201c; border: 6px solid #43382f;
+.crate-scene { position: relative; isolation: isolate; aspect-ratio: .8; width: 100%; max-width: 318px; margin: 0 auto; overflow: hidden; touch-action: none; user-select: none; }
+.crate-back { position: absolute; z-index: 0; top: 24%; bottom: 4%; left: 5%; right: 5%; background: #28201c; border: 6px solid #43382f;
   border-radius: 3px; box-shadow: 0 12px 18px #0008; }
-.crate-sleeves { position: absolute; z-index: 1; inset: 0 0 2%; overflow: hidden; }
-.crate-sleeve { position: absolute; left: calc(8% + var(--depth) * .75%); top: calc(23% - var(--depth) * 3.9%);
+.crate-sleeves { position: absolute; z-index: 1; inset: 0; overflow: hidden; clip-path: inset(0 0 6%); }
+.crate-sleeve { position: absolute; left: calc(8% + var(--depth) * .75%); top: calc(13% - var(--depth) * 2.4%);
   width: calc(84% - var(--depth) * 1.5%); aspect-ratio: 1; display: block; padding: 0; overflow: hidden;
   background: #c9c1ab; border: 1px solid #bbb29c; border-radius: 2px;
   box-shadow: 0 -2px 4px #0008; color: #222; cursor: pointer; transition: top .18s ease, filter .18s ease; }
 .crate-sleeve img { width: 100%; height: 100%; display: block; object-fit: cover; pointer-events: none; }
 .crate-sleeve:not(.is-front) { filter: brightness(.74); }
-.crate-sleeve:hover, .crate-sleeve:focus-visible { top: calc(19% - var(--depth) * 3.9%); filter: brightness(1); }
+.crate-sleeve:hover, .crate-sleeve:focus-visible { top: calc(10% - var(--depth) * 2%); filter: brightness(1); }
 .crate-sleeve-sticker { position: absolute; top: 10px; left: 10px; max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 5px 8px; background: #ece4d0; text-transform: uppercase; color: #26231e; font-size: clamp(8px,1.5vw,12px); font-weight: 800; }
 .crate-sleeve:not(.is-front) .crate-sleeve-sticker { display: none; }
-.crate-front { position: absolute; z-index: 3; inset: auto 0 0; width: 100%; height: 64%; pointer-events: none; }
-.crate-front-image { width: 100%; height: 100%; object-fit: fill; display: none; }
+.crate-front { position: absolute; z-index: 3; inset: auto 0 0; width: 100%; aspect-ratio: 1172 / 1075; pointer-events: none; }
+.crate-front-image { width: 100%; height: 100%; object-fit: contain; display: none; }
 .has-crate-photo .crate-front-image { display: block; }
 .crate-fallback { position: absolute; inset: 0; overflow: hidden; border: 9px solid #504035; border-radius: 4px; background:
   linear-gradient(to bottom,#45372e 0 5%,transparent 5% 47%,#47382e 47% 63%,transparent 63% 90%,#44362c 90%),
@@ -53,18 +60,21 @@ body:has(.phunk-crate[open]) { overflow: hidden; }
   box-shadow: inset 0 0 0 2px #806957,0 6px 10px #0008; }
 .has-crate-photo .crate-fallback { display: none; }
 .crate-brand { position: absolute; top: 50.5%; left: 50%; transform: translate(-50%,-50%); width: 85%; text-align: center;
-  color: #dfd3be; font-size: clamp(15px,3.1vw,28px); font-weight: 900; letter-spacing: -.045em; line-height: 1;
+  color: #dfd3be; font-size: clamp(17px,2vw,24px); font-weight: 900; letter-spacing: -.045em; line-height: 1;
   text-shadow: 0 1px 2px #18110d80; white-space: nowrap; }
 .crate-empty { position: absolute; z-index: 4; top: 12%; width: 100%; text-align: center; color: #d6cfc4; }
 .crate-empty[hidden] { display: none; }
-.crate-browse-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 4px 0; }
+.crate-browse-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 4px 0; max-width: 318px; margin: auto; }
 .crate-selection { min-width: 0; text-align: center; display: grid; gap: 3px; line-height: 1.2; }
 .crate-selection-name { font-size: 12px; color: var(--crate-cream); text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
 .crate-count { font-size: 10px; color: #ada69c; font-variant-numeric: tabular-nums; }
 .crate-hint { text-align: center; font-size: 10px; color: #aaa39a; margin: 5px 0 0; }
-.crate-art-stage { position: relative; isolation: isolate; width: 100%; aspect-ratio: 1.48; margin-bottom: 18px; }
-.crate-art { position: absolute; z-index: 2; left: 0; top: 0; width: 67%; aspect-ratio: 1; object-fit: cover;
-  border: 1px solid #b6aa9160; border-radius: 3px; background: #302c26; box-shadow: 5px 6px 14px #0007; }
+.crate-art-stage { position: relative; isolation: isolate; width: 100%; aspect-ratio: 1.48; margin-bottom: 20px; }
+.crate-cover { position: absolute; z-index: 2; left: 0; top: 0; width: 67%; aspect-ratio: 1; overflow: hidden; border-radius: 2px; background: #302c26; box-shadow: 5px 6px 14px #0007; }
+.crate-cover:has(.crate-art[hidden]) { display: none; }
+.crate-art { width: 100%; height: 100%; display: block; object-fit: cover; }
+.crate-cover::after, .crate-sleeve::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: url("../assets/sleeve-wear.webp") center / 100% 100% no-repeat; box-shadow: inset 0 0 0 1px #d8c6a750; }
+.crate-sleeve-sticker { z-index: 2; }
 .crate-vinyl { position: absolute; z-index: 1; top: 3%; right: 0; width: 64%; aspect-ratio: 1; border-radius: 50%; border: 1px solid #565452;
   background: repeating-radial-gradient(circle,#101010 0 1px,#242424 1.5px 2px,#151515 2.7px 4px); box-shadow: 0 4px 9px #000a; }
 .crate-vinyl::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 32deg,transparent 0 18deg,#ffffff10 45deg,transparent 67deg 196deg,#ffffff19 225deg,transparent 251deg); }
@@ -76,10 +86,10 @@ body:has(.phunk-crate[open]) { overflow: hidden; }
 @keyframes crate-spin { to { transform: rotate(360deg); } }
 .crate-title-row { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
 .crate-track-text { min-width: 0; }
-.crate-title { font-weight: 800; font-size: clamp(20px,3.15vw,36px); letter-spacing: -.04em; overflow-wrap: anywhere; line-height: 1.1; }
+.crate-title { font-weight: 800; font-size: clamp(20px,2.5vw,29px); letter-spacing: -.04em; overflow-wrap: anywhere; line-height: 1.1; }
 .crate-artist { color: #c2b8a9; margin-top: 5px; font-size: 13px; }
-.crate-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 13px; font-size: 11px; margin: 15px 0 19px; color: #d5cdc1; }
-.crate-meta span + span { padding-left: 13px; border-left: 1px solid #494641; }
+.crate-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 11px; margin: 17px 0 21px; color: #d5cdc1; }
+.crate-meta span + span { padding-left: 10px; border-left: 1px solid #494641; }
 .crate-meta strong { color: var(--crate-yellow); font-weight: 700; margin-left: 3px; }
 .crate-timeline { display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; font-size: 11px; font-weight: 600; }
 .crate-range { appearance: none; -webkit-appearance: none; display: block; height: 5px; border-radius: 8px; min-width: 0;
@@ -88,20 +98,21 @@ body:has(.phunk-crate[open]) { overflow: hidden; }
 .crate-range::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--crate-cream); border: 0; }
 .crate-progress { flex: 1; }
 .crate-volume { width: 56px; }
-.crate-transport { display: flex; align-items: center; justify-content: space-between; gap: 7px; margin-top: 15px; }
-.crate-transport-group { display: flex; gap: 4px; align-items: center; }
+.crate-transport { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; }
+.crate-transport-group { display: flex; gap: 2px; align-items: center; }
 .crate-transport-play { color: #171613; background: var(--crate-yellow); width: 48px; height: 48px; border-radius: 50%; }
 .crate-transport-play:hover:not(:disabled) { color: #171613; background: #ffc641; }
 .crate-transport-play svg { width: 22px; height: 22px; }
 .crate-volume-group { display: flex; align-items: center; gap: 3px; }
-@media(max-width: 900px) { .crate-launch-label { display: none; } .crate-launch { padding: 0 6px; } .crate-transport-group { gap: 0; } .crate-transport-group .crate-icon:not(.crate-transport-play) { width: 30px; } }
-@media(max-width: 680px) {
+@media(max-width: 900px) { .crate-transport-group { gap: 0; } .crate-transport-group .crate-icon:not(.crate-transport-play) { width: 30px; } }
+@media(max-width: 640px) { .player .crate-launch { gap: 8px; padding: 2px 0; } .crate-launch-icon { width: 20px; height: 25px; flex-basis: 20px; } }
+@media(max-width: 730px) {
   .phunk-crate { width: min(440px,calc(100% - 20px)); max-height: calc(100dvh - 20px); padding: 16px; border-radius: 12px; }
   .crate-top { margin-bottom: 10px; }
   .crate-content { grid-template-columns: 1fr; gap: 20px; }
-  .crate-scene { max-width: 285px; margin: 0 auto; }
-  .crate-brand { font-size: 22px; }
-  .crate-art-stage { width: 74%; max-width: 260px; margin: 0 auto 12px; }
+  .crate-scene { max-width: 250px; margin: 0 auto; }
+  .crate-brand { font-size: 19px; }
+  .crate-art-stage { width: 79%; max-width: 244px; margin: 0 auto 12px; }
   .crate-title { font-size: 26px; }
   .crate-meta { margin: 10px 0 15px; }
   .crate-sleeve-sticker { font-size: 10px; }
@@ -111,3 +122,4 @@ body:has(.phunk-crate[open]) { overflow: hidden; }
   .crate-transport-group .crate-icon:not(.crate-transport-play) { width: 28px; }
   .crate-transport-play { width: 42px; height: 42px; }
 }
+
