@@ -705,6 +705,29 @@
     audio.volume = Number(volume.value);
     updateMuteButton();
     if (tracks.length) loadTrack(0);
+    // The crate is another view of the same Vault catalogue and media element.
+    // It never creates another audio stream or bypasses the download prompt.
+    window.PhunkCrate?.mount({
+      tracks,
+      currentIndex: () => index,
+      audio,
+      vibe: trackVibe,
+      play: (i) => {
+        if (i === index && audio.src) {
+          if (audio.paused) playPause();
+        } else loadTrack(i, { autoplay: true });
+      },
+      download: (i) => {
+        const track = tracks[i];
+        if (!track || !safeUrl(track.src)) return;
+        const link = document.createElement("a");
+        link.href = safeUrl(track.src);
+        const slug = (value, fallback) => String(value || fallback).replace(/[^a-z0-9-_]+/gi, "-").replace(/^-|-$/g, "") || fallback;
+        link.download = slug(track.title, "track") + " - " + slug(track.artist, "artist") + ".mp3";
+        openDownloadModal(link);
+      }
+    });
   }
   initializeVault();
 })();
+

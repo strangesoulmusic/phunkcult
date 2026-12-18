@@ -13,6 +13,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css?v=20261216-vault-restored" />
+    <link rel="stylesheet" href="css/crate.css?v=1" />
     <link rel="icon" href="./assets/eyes.png" type="image/png" />
     <link rel="shortcut icon" href="./assets/eyes.png" type="image/png" />
     <link rel="apple-touch-icon" href="./assets/eyes.png" />
@@ -160,6 +161,7 @@
           <div id="np-title" class="np-title">Nightshift</div>
           <div id="np-artist" class="np-artist">Strange Soul</div>
         </div>
+        <button type="button" class="crate-launch" id="crate-launch" disabled aria-haspopup="dialog" aria-expanded="false" aria-label="Dig the crates" title="Dig the crates"><span class="crate-launch-icon" aria-hidden="true">◉</span><span class="crate-launch-label">DIG THE CRATES</span></button>
       </div>
 
       <div class="player-controls">
@@ -235,7 +237,8 @@
       try { sessionStorage.setItem("phunk-track-tagline", String(index)); } catch {}
     })();
     </script>
-    <script src="js/app.js?v=20261216-vault-restored"></script>
+    <script src="js/crate.js?v=1"></script>
+    <script src="js/app.js?v=20261218-crate-v1"></script>
     <script>
       (() => {
         const avatar = document.querySelector(".avatar");
@@ -321,3 +324,4 @@
 })();
 </script></body>
 </html>
+
