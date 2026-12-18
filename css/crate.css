@@ -33,7 +33,7 @@ body:has(.phunk-crate[open]) { overflow: hidden; }
 .crate-scene { position: relative; isolation: isolate; aspect-ratio: 1 / 1.08; width: 100%; touch-action: none; user-select: none; }
 .crate-back { position: absolute; z-index: 0; top: 32%; bottom: 3%; left: 5%; right: 5%; background: #28201c; border: 6px solid #43382f;
   border-radius: 3px; box-shadow: 0 12px 18px #0008; }
-.crate-sleeves { position: absolute; z-index: 1; inset: 0; }
+.crate-sleeves { position: absolute; z-index: 1; inset: 0 0 2%; overflow: hidden; }
 .crate-sleeve { position: absolute; left: calc(8% + var(--depth) * .75%); top: calc(23% - var(--depth) * 3.9%);
   width: calc(84% - var(--depth) * 1.5%); aspect-ratio: 1; display: block; padding: 0; overflow: hidden;
   background: #c9c1ab; border: 1px solid #bbb29c; border-radius: 2px;
