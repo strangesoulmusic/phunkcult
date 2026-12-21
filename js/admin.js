@@ -61,6 +61,7 @@
   });
 
   document.getElementById("logout-button").addEventListener("click", async () => {
+    if(!discard())return;
     await client.auth.signOut();
     trackForm.reset();
     await refreshSession();
@@ -92,10 +93,21 @@
 
   async function uploadR2(file, kind) {
     const signed = await r2Request({ action: "upload", kind, size: file.size, extension: file.name.split(".").pop().toLowerCase() });
-    const response = await fetch(signed.uploadUrl, {
-      method: "PUT", headers: { "Content-Type": signed.contentType }, body: file
+    await new Promise((resolve,reject)=>{
+      const xhr=new XMLHttpRequest();
+      xhr.open('PUT',signed.uploadUrl);
+      xhr.setRequestHeader('Content-Type',signed.contentType);
+      xhr.upload.onprogress=e=>{
+        if(!e.lengthComputable)return;
+        meter.value=Math.round(100*e.loaded/e.total);
+        uploadStatus.textContent='Uploading audio… '+meter.value+'%';
+      };
+      xhr.onload=()=>xhr.status>=200&&xhr.status<300?resolve():reject(new Error('Upload failed (HTTP '+xhr.status+').'));
+      xhr.onerror=xhr.onabort=()=>reject(new Error('Audio upload interrupted. Please try again.'));
+      xhr.send(file);
     });
-    if (!response.ok) throw new Error(kind + " upload failed (HTTP " + response.status + ").");
+    meter.removeAttribute('value');
+    uploadStatus.textContent='Verifying audio…';
     const verified = await r2Request({ action: "verify", kind, key: signed.key });
     if (!verified.verified || verified.size !== file.size) throw new Error("Uploaded file verification failed.");
     return signed.key;
@@ -110,7 +122,8 @@
       return;
     }
     catalogue = data || [];
-    populateVibes(vibeSelect.value === "__add_new__" ? "WEST COAST" : vibeSelect.value);
+    artistOptions();
+    if(!dirty)populateVibes(vibeSelect.value === "__add_new__" ? "WEST COAST" : vibeSelect.value);
     document.getElementById("track-count").textContent = catalogue.length + " TRACKS";
     trackList.innerHTML = catalogue.length ? catalogue.map((track, position) => {
       const art = track.artwork_path ? publicUrl("artwork", track.artwork_path) : "assets/album-art/tha-slime.jpg";
@@ -246,7 +259,7 @@
     cancelButton.hidden = true;
     uploadStatus.textContent = "";
   }
-  cancelButton.addEventListener("click", resetEditor);
+  cancelButton.addEventListener("click", ()=>{if(discard())resetEditor()});
 
   trackList.addEventListener("click", async (event) => {
     const button = event.target.closest("button[data-action]");
@@ -256,6 +269,8 @@
     if (button.dataset.action === "up") { await moveTrack(track.id, -1); return; }
     if (button.dataset.action === "down") { await moveTrack(track.id, 1); return; }
     if (button.dataset.action === "edit") {
+      if(!discard())return;
+      resetEditor();
       trackForm.elements.id.value = track.id;
       trackForm.elements.title.value = track.title;
       trackForm.elements.artist.value = track.artist;
@@ -310,6 +325,45 @@
 
   const audioInput = trackForm.elements.audio;
   const artworkInput = trackForm.elements.artwork;
+
+  const meter=document.getElementById('meter');
+  const previews=[document.getElementById('soundCheck'),document.getElementById('artCheck')];
+  const fields=trackForm.elements;
+  let dirty=false,generated='';
+  function clearPreview(node){
+    if(node.src)URL.revokeObjectURL(node.src);
+    node.removeAttribute('src');node.hidden=true;
+    if(node.tagName==='AUDIO')node.load()
+  }
+  [audioInput,artworkInput].forEach((input,n)=>input.addEventListener('change',()=>{
+    const file=input.files[0],node=previews[n];
+    clearPreview(node);
+    if(!file)return;
+    node.src=URL.createObjectURL(file);node.hidden=false;
+    if(!n&&(!fields.title.value.trim()||fields.title.value===generated)){
+      generated=file.name.replace(/\.[^.]+$/,'').replace(/_+/g,' ').trim().slice(0,100);
+      fields.title.value=generated
+    }
+  }));
+  function warn(e){e.preventDefault();e.returnValue=''}
+  function setDirty(value){
+    dirty=value;
+    if(value)window.addEventListener('beforeunload',warn);
+    else window.removeEventListener('beforeunload',warn)
+  }
+  function discard(){return !dirty||confirm('Discard your unsaved changes?')}
+  for(const type of ['input','change'])trackForm.addEventListener(type,()=>setDirty(true));
+  trackForm.addEventListener('reset',()=>{
+    setDirty(false);generated='';analysisRun++;
+    previews.forEach(clearPreview);
+    analysisStatus.textContent='BPM and key will be detected automatically after upload.';
+    fileDropZones.forEach(zone=>zone.querySelector('.admin-file-name').textContent=zone.querySelector('input')===audioInput?'Drop an MP3 or WAV here, or click to browse.':'Drop cover art here, or click to browse.')
+  });
+  function artistOptions(){
+    const counts=new Map();
+    catalogue.forEach(({artist})=>{if(artist)counts.set(artist,(counts.get(artist)||0)+1)});
+    document.getElementById('artists').replaceChildren(...[...counts].sort((a,b)=>b[1]-a[1]).map(([name])=>new Option(name,name)))
+  }
 
   // Let the native file input receive drops directly. This avoids cancelling
   // browser drag/drop defaults and works consistently across desktop browsers.
@@ -489,6 +543,7 @@
 
   trackForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if(saveButton.disabled)return;
     saveButton.disabled = true;
     const form = new FormData(trackForm);
     const id = String(form.get("id") || "");
@@ -498,6 +553,8 @@
     const hasAudio = audioFile instanceof File && audioFile.size > 0;
     const hasArt = artFile instanceof File && artFile.size > 0;
     if (!existing && (!hasAudio || !/\.(mp3|wav)$/i.test(audioFile.name))) { uploadStatus.textContent = "Choose an MP3 or WAV audio file."; saveButton.disabled = false; return; }
+    meter.hidden=false;meter.removeAttribute('value');
+    trackForm.inert=true;trackList.inert=true;document.getElementById('logout-button').disabled=true;setDirty(true);
     let draftId = null;
     let saved = false;
     let uploadedArtPath = null;
@@ -554,7 +611,7 @@
       if (!saved && !draftId && uploadedArtPath) await client.storage.from("artwork").remove([uploadedArtPath]);
       uploadStatus.textContent = error.message || "Upload failed. Please try again.";
     } finally {
-      saveButton.disabled = false;
+      meter.hidden=true;trackForm.inert=false;trackList.inert=false;document.getElementById('logout-button').disabled=false;saveButton.disabled = false;
     }
   });
 
@@ -571,3 +628,4 @@
   });
   refreshSession();
 })();
+

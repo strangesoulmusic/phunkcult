@@ -46,6 +46,17 @@
 @media(min-width:680px){.admin-grid .admin-file-drop{grid-column:span 1}}
 @media(max-width:600px){.admin-body{padding-top:20px}.admin-secondary{font-size:14px;padding-inline:10px;min-height:38px}.admin-heading:has(+ #admin-login[hidden]){padding:38px 0 28px}}
 .admin-hint{text-transform:none}
+
+#previews{display:flex;align-items:center;gap:16px}
+#previews:not(:has(:not([hidden]))),#meter[hidden]{display:none}
+#soundCheck{min-width:0;flex:1;height:40px}
+#artCheck{width:78px;height:78px;object-fit:contain}
+#meter{width:100%;height:6px;border:0;background:#222;appearance:none;margin-top:16px}
+#meter::-webkit-progress-bar{background:#222}
+#meter::-webkit-progress-value{background:var(--stripe)}
+#meter::-moz-progress-bar{background:var(--stripe)}
+#meter:indeterminate{background:var(--stripe);opacity:.65}
+#meter:indeterminate::-webkit-progress-bar{background:var(--stripe)}
 </style>
 </head>
 <body class="admin-body"><main class="admin-shell">
@@ -76,15 +87,15 @@
             <span class="admin-drop-prompt"><strong>DROP ALBUM ART HERE</strong><span class="admin-file-name">Drop cover art here, or click to browse.</span></span>
             <input name="artwork" type="file" accept="image/png,image/jpeg,image/webp">
           </label>
-          <label>TRACK TITLE<input name="title" required maxlength="100" placeholder="Track title"></label>
-          <label>ARTIST<input name="artist" value="Strange Soul" required maxlength="100"></label>
+          <div class="wide" id="previews"><audio controls hidden preload="metadata" id="soundCheck"></audio><img hidden id="artCheck" alt="Cover preview"></div><datalist id="artists"></datalist><label>TRACK TITLE<input name="title" required maxlength="100" placeholder="Track title"></label>
+          <label>ARTIST<input name="artist" list="artists" value="Strange Soul" required maxlength="100"></label>
           <label>BPM<input name="bpm" type="number" min="1" max="400" placeholder="e.g. 92"></label>
           <label>KEY<input name="musical_key" maxlength="30" placeholder="e.g. C Minor"></label>
           <label class="wide">VIBE / GENRE<select name="genre" id="vibe-select"><option value="WEST COAST">WEST COAST</option><option value="__add_new__">＋ ADD A NEW VIBE</option></select><input id="new-vibe" type="text" maxlength="50" placeholder="Type your new vibe" hidden><span class="admin-hint">Choose an existing vibe or add a new one. Your saved vibes will appear here next time.</span></label>
           <label class="admin-check wide"><input name="is_published" type="checkbox"> Publish immediately (otherwise save as draft)</label>
           <div class="admin-actions wide"><button id="save-track" type="submit">SAVE TRACK</button><button id="cancel-edit" class="admin-secondary" type="button" hidden>CANCEL EDIT</button></div>
         </form>
-        <p id="upload-status" class="admin-status" role="status"></p>
+        <progress id="meter" max="100" aria-label="Upload progress" hidden></progress><p id="upload-status" class="admin-status" role="status"></p>
         <p class="admin-hint">Audio is fixed after saving for now. Edit track details or replace artwork as needed.</p>
       </section>
       <section class="admin-panel">
@@ -107,7 +118,7 @@
   </dialog>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-config.js?v=20261205-vault-manager"></script>
-  <script src="js/admin.js?v=20261216-delete-dialog"></script>
+  <script src="js/admin.js?v=20261221-preview"></script>
 </body>
 </html>
 
