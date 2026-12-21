@@ -4,34 +4,67 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>PHUNK CULT — Vault Manager</title>
-  <link rel="icon" type="image/png" href="assets/eyes.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261205-film-grain-v4">
+  <title>PHUNK CULT — Beat Uploader</title>
+  <link rel="icon" type="image/svg+xml" href="assets/after-hours/eye.svg" />
   <link rel="stylesheet" href="css/admin.css?v=20261216-delete-dialog">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--stripe:linear-gradient(90deg,#E76B70,#F49B55,#FDB515,#8DBB78,#69B9B5,#8586CB,#C084B8)}
+.admin-body{margin:0;background:#000;font:700 16px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;padding:32px 6vw 70px}
+.admin-body::before{display:none!important}
+.admin-back{color:#fffde0;font-size:15px;letter-spacing:-.035em}
+.admin-back:hover{color:#fdb515}
+.admin-heading{text-align:left;padding:clamp(30px,6vh,70px) 0 34px}
+.admin-heading h1{font:700 clamp(35px,7vw,78px)/1.08 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.065em;color:#fffde0;margin:0 0 0 -.04em}
+.admin-heading h1:after,.admin-panel h2:after{content:"";display:block;width:1.75em;height:.085em;min-height:4px;border-radius:1px;background:var(--stripe);margin:.24em 0 0 .04em}
+.admin-panel{padding:0;margin:0 0 44px}
+.admin-panel h2,.admin-delete-dialog h2{font-size:clamp(25px,4vw,34px);letter-spacing:-.055em;line-height:1.1;text-transform:lowercase;margin:0 0 16px}
+.admin-panel h2:before{content:"["}
+.admin-panel h2 span:after{content:".]"}
+.admin-panel h2:after{margin-top:10px}
+
+#admin-login{max-width:430px}
+.admin-shell:has(#admin-dashboard[hidden]){max-width:650px}
+.admin-shell:has(#admin-dashboard[hidden]) .admin-heading{padding-top:12vh}
+.admin-heading:has(+ #admin-login[hidden]){padding-right:94px}
+#admin-dashboard>.admin-toolbar{position:absolute;right:0;top:0}
+.admin-form label{color:#fffde0;font-size:14px;letter-spacing:-.02em;text-transform:lowercase;min-width:0}
+.admin-form input:not([type=file]):not([type=checkbox]),.admin-form select{font:500 16px/1.4 Helvetica,Arial,sans-serif;background:#101010;border-color:#fffde044;border-radius:4px}
+.admin-form button,.admin-secondary,.admin-track-actions button{font:700 16px Helvetica,Arial,sans-serif;letter-spacing:-.035em;text-transform:lowercase;border-radius:4px}
+.admin-form button[type=submit]{justify-self:start;min-height:48px}
+.admin-form button[type=submit]:hover{background:#fffde0}
+.admin-form .admin-secondary{background:#111;color:#fffde0}
+.admin-secondary:hover{border-color:#fdb515}
+.admin-form .admin-file-drop{border-radius:4px;align-content:center;background:#0c0c0c}
+.admin-file-drop .admin-drop-prompt strong{font-size:20px;letter-spacing:-.04em}
+.admin-file-drop .admin-file-name,.admin-form select,.admin-status{text-transform:none;overflow-wrap:anywhere}
+.admin-file-drop .admin-file-name,.admin-panel .admin-hint,.admin-panel .admin-status{font-size:14px!important;font-weight:500;letter-spacing:0;color:#fffde0ba}
+.admin-panel .admin-status{color:#fdb515}
+.admin-track-main strong{font-size:16px;overflow-wrap:anywhere}
+.admin-track-main span,.admin-track-actions button{font-size:13px}
+.admin-delete-dialog{background:#0d0d0d;color:#fffde0}
+@media(min-width:680px){.admin-grid .admin-file-drop{grid-column:span 1}}
+@media(max-width:600px){.admin-body{padding-top:20px}.admin-secondary{font-size:14px;padding-inline:10px;min-height:38px}.admin-heading:has(+ #admin-login[hidden]){padding:38px 0 28px}}
+.admin-hint{text-transform:none}
+</style>
 </head>
 <body class="admin-body"><main class="admin-shell">
-    <a class="admin-back" href="./">← BACK TO THE VAULT</a>
-    <header class="admin-heading">
-      <p>PHUNK CULT // PRIVATE ACCESS</p>
-      <h1>Vault Manager</h1>
-      <span>UPLOAD. CURATE. RELEASE.</span>
-    </header>
+    <a class="admin-back" href="./">← PHUNK CULT</a>
+    <header class="admin-heading"><h1>[beat uploader.]</h1></header>
     <section id="admin-login" class="admin-panel">
-      <h2>ADMIN ACCESS</h2>
-      <p>Sign in with the account you created in Supabase.</p>
+      <h2><span>sign in</span></h2>
+      
       <form id="login-form" class="admin-form">
         <label>Email<input name="email" type="email" autocomplete="username" required></label>
         <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-        <button type="submit">ENTER THE VAULT ↗</button>
+        <button type="submit">sign in ↗</button>
       </form>
       <p id="login-status" class="admin-status" role="status"></p>
     </section>
     <section id="admin-dashboard" hidden>
-      <div class="admin-toolbar"><div><p class="admin-kicker">CONTROL ROOM</p><h2>YOUR CATALOGUE</h2></div><button id="logout-button" class="admin-secondary" type="button">SIGN OUT</button></div>
+      <div class="admin-toolbar"><button id="logout-button" class="admin-secondary" type="button">SIGN OUT</button></div>
       <section class="admin-panel">
-        <h2 id="editor-heading">ADD A NEW TRACK</h2>
+        <h2><span id="editor-heading">ADD A NEW TRACK</span></h2>
         <form id="track-form" class="admin-form admin-grid">
           <input type="hidden" name="id">
           <label class="wide admin-file-drop" data-file-drop>AUDIO FILE (MP3 OR WAV)
@@ -41,7 +74,7 @@
           </label>
           <label class="wide admin-file-drop" data-file-drop>COVER ART (OPTIONAL)
             <span class="admin-drop-prompt"><strong>DROP ALBUM ART HERE</strong><span class="admin-file-name">Drop cover art here, or click to browse.</span></span>
-            <input name="artwork" type="file" accept="image/png,image/jpeg,image/webp">
+            <input name="artwork" type="file" accept="image/svg+xml,image/jpeg,image/webp">
           </label>
           <label>TRACK TITLE<input name="title" required maxlength="100" placeholder="Track title"></label>
           <label>ARTIST<input name="artist" value="Strange Soul" required maxlength="100"></label>
@@ -55,14 +88,14 @@
         <p class="admin-hint">Audio is fixed after saving for now. Edit track details or replace artwork as needed.</p>
       </section>
       <section class="admin-panel">
-        <div class="admin-toolbar"><div><h2>THE CATALOGUE</h2><p class="admin-hint">Drag tracks to reorder them, or use the ↑ ↓ buttons. Changes save automatically.</p></div><span id="track-count" class="admin-kicker"></span></div>
+        <div class="admin-toolbar"><div><h2><span>catalogue</span></h2><p class="admin-hint">Drag tracks to reorder them, or use the ↑ ↓ buttons. Changes save automatically.</p></div><span id="track-count" class="admin-kicker"></span></div>
         <div id="admin-track-list" class="admin-track-list"><p>Loading tracks…</p></div>
       </section>
     </section>
   </main>
   <dialog id="delete-dialog" class="admin-delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description">
     <form method="dialog">
-      <p class="admin-kicker">PHUNK CULT // THE VAULT</p>
+      <p class="admin-kicker">PHUNK CULT</p>
       <h2 id="delete-title">Delete track?</h2>
       <p id="delete-track-name" class="admin-delete-name"></p>
       <p id="delete-description">This will permanently remove the track and its associated audio and unshared artwork. This cannot be undone.</p>
@@ -77,3 +110,4 @@
   <script src="js/admin.js?v=20261216-delete-dialog"></script>
 </body>
 </html>
+
