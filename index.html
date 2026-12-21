@@ -1,72 +1,326 @@
-﻿<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#07110b" />
-    <title>PHUNK CULT - The Vault</title>
-    <meta name="description" content="Roots — music, beats, and booking." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Nunito:ital,wght@0,800;1,800&family=Kaushan+Script&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/styles.css?v=20261216-vault-restored" />
-    <link rel="icon" href="./assets/eyes.png" type="image/png" />
-    <link rel="shortcut icon" href="./assets/eyes.png" type="image/png" />
-    <link rel="apple-touch-icon" href="./assets/eyes.png" />
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" href="after-hours/eye.svg" type="image/svg+xml"><meta name="description" content="PHUNK CULT — Hip hop and neo-soul beats from Manchester. Listen, browse the beats and get in touch."><title>PHUNK CULT</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060607;color:#fffde0;font:700 16px "Helvetica Neue",Helvetica,Arial,sans-serif;--gold:#fdb515;--pad:5vw;display:flex;flex-direction:column;min-height:100svh}
+a,button{color:inherit;text-decoration:none;cursor:pointer}button{background:none;border:none;padding:0;font:inherit}button:hover,a:hover{color:var(--gold)}svg{display:block;width:24px;fill:currentColor}
+main{position:relative;isolation:isolate;flex:1;display:flex;flex-direction:column;background:#060607;overflow:hidden}
+main:before,main:after{content:"";position:absolute;inset:0;z-index:-1}
+main:before{left:14%;background:url(after-hours/night.webp) 40% center/cover}
+main:after{background:linear-gradient(90deg,#060607 14%,rgba(6,6,7,.94) 21%,rgba(6,6,7,.68) 34%,transparent 61%),linear-gradient(#020207bd,transparent 25%,transparent 84%,#06060777)}
+header,nav,.brand,footer,.info,.controls,.progress,.volume{display:flex;align-items:center}
+header{justify-content:space-between;padding:30px var(--pad)}.brand{gap:13px;font-size:23px;letter-spacing:-1.3px}.brand svg{width:48px}.ring{animation:colour 4s linear infinite}.r1{animation-delay:-.6s}.r2{animation-delay:-1.2s}.r3{animation-delay:-1.8s}@keyframes colour{0%,100%{fill:#e76f82}20%{fill:#f0a56a}40%{fill:#fdb515}60%{fill:#86cd9c}80%{fill:#81cfd4}90%{fill:#a0a1e8}}
+nav{gap:3vw;font-size:17px;letter-spacing:-.6px;text-shadow:0 1px 5px #121222}nav a{display:flex;gap:6px;align-items:center}nav svg{width:15px}
+section{margin:auto 0;padding:7vh var(--pad) 13vh}h1{font-size:6.45vw;letter-spacing:-.061em;margin:0 0 0 -.05em;line-height:1.1}b{color:var(--gold)}p{font-size:clamp(19px,1.65vw,34px);line-height:1.23;letter-spacing:-.04em;margin:20px 0 34px}
+.cta{display:inline-flex;gap:25px;align-items:center;padding:16px 23px;background:var(--gold);color:#080808;border-radius:5px;letter-spacing:-.6px;font-size:18px}.cta:hover{background:#fffde0;color:black}.cta svg{width:20px}
+footer{padding:24px var(--pad);gap:3.2vw;background:#060607}.info{gap:17px;min-width:230px}
+small{font-size:14px;letter-spacing:-.5px}strong{display:block;color:var(--gold);font-size:18px;letter-spacing:-.6px;margin-top:4px}.controls{gap:18px}.controls svg{width:20px}#play{background:#fffde0;color:#060607;border-radius:50%;padding:12px}#play:hover{background:var(--gold)}#play svg{width:24px}.progress{flex:1;gap:15px}.volume{gap:12px}time{font-size:13px;font-variant-numeric:tabular-nums}
+input{appearance:none;border-radius:10px;height:5px;margin:0;width:7vw;cursor:pointer;background:#fffde0;min-width:0}#seek{flex:1;background:linear-gradient(90deg,#e76f82,#f0a56a,#fdb515,#86cd9c,#81cfd4,#a0a1e8,#d592d4)}input::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:#fffde0;box-shadow:0 0 3px #111}input::-moz-range-thumb{background:#fffde0;border:none}
+@media(max-width:950px){.volume{display:none}footer{justify-content:space-between}.info{min-width:180px}.disc{width:52px}}
+@media(max-width:740px){header{padding:17px var(--pad)}.brand{font-size:18px;gap:6px}.brand svg{width:34px}nav{font-size:14px;gap:14px}nav svg{display:none}main:before{left:0;bottom:28%;background-position:58% center}main:after{background:linear-gradient(#060607b0,transparent 25% 38%,#060607 72%)}section{margin-top:auto;margin-bottom:0;padding:clamp(215px,38svh,480px) var(--pad) 30px}h1{font-size:15vw}p{margin:12px 0 22px;font-size:18px}.cta{font-size:16px;padding:12px 17px}footer{flex-wrap:wrap;gap:17px 6px;padding-block:18px 24px;border-top:1px solid #282828}.progress{flex-basis:100%}.info{gap:10px;min-width:0}.controls{gap:12px}strong{font-size:15px}small{font-size:12px}.disc{width:43px}#play{padding:9px}nav a:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){.ring,.disc{animation:none}}
+.vinyl {position:absolute;inset:0;border-radius:50%;overflow:hidden;
+  background:conic-gradient(from 32deg,#151515 0deg,#252525 23deg,#101010 43deg,#111 115deg,#353535 146deg,#161616 170deg,#101010 260deg,#262626 298deg,#151515 360deg);
+  box-shadow:inset 0 0 0 1px #383838,inset 0 0 3px #000;
+  animation:vinyl-spin 5s linear infinite;animation-play-state:paused;}
+.vinyl::before {content:"";position:absolute;inset:3px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 2px,#ffffff14 2px 2.7px,#00000055 2.7px 3.5px);opacity:.9;}
+.vinyl-label {position:absolute;left:30%;top:30%;width:40%;height:40%;border-radius:50%;background:conic-gradient(from -25deg,#c46b7b,#e5a766,#fdb515,#85b79a,#73aab8,#9989cb,#c46b7b);box-shadow:0 0 0 1px #080808;}.vinyl-label::after {content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;transform:translate(-50%,-50%);background:#080808;border-radius:50%;}@keyframes vinyl-spin{to{transform:rotate(360deg)}}:root{--stripe:linear-gradient(90deg,#E76B70,#F49B55,#FDB515,#8DBB78,#69B9B5,#8586CB,#C084B8)}
+main:after{background:linear-gradient(90deg,#060607 14%,#060607ea 23%,#06060799 39%,transparent 61%),linear-gradient(#060607ad,transparent 22%,transparent 89%,#06060766)}
+header{position:relative;z-index:2}
+.brand svg{width:58px}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 6s infinite}
+.eye-1{animation-delay:.14s}.eye-2{animation-delay:.24s}.eye-3{animation-delay:.32s}
+@keyframes blink{0%,88%,93%,100%{transform:scaleY(1)}90%{transform:scaleY(.05)}}
+.brand:hover .eye-0{fill:#e76b70}.brand:hover .eye-1{fill:#fdb515}.brand:hover .eye-2{fill:#8dbb78}.brand:hover .eye-3{fill:#8586cb}
+nav{font-size:15px;gap:clamp(22px,3vw,60px);letter-spacing:-.015em;position:relative}
+nav>a,nav>button{padding:12px 0;text-shadow:0 1px 6px #000}
+nav [aria-current],nav [aria-expanded=true]{color:var(--gold)}
+#socials{position:absolute;top:100%;right:0;background:#080808;width:182px;box-shadow:0 8px 25px #0004;padding:10px 17px;border-radius:3px}
+#socials a{display:flex;justify-content:space-between;font-size:16px;padding:10px 0;letter-spacing:-.035em}
+#socials svg{display:block;width:16px}
+section{width:49%;padding:5vh 0 11vh var(--pad)}
+h1{font-size:6.15vw;letter-spacing:-.047em;line-height:1.06}
+h1:after{content:'';display:block;width:1.7em;height:.08em;background:var(--stripe);margin:.18em 0 0 .055em;border-radius:2px}
+p{margin:1.15em 0 1.4em;font-size:clamp(18px,1.54vw,32px);letter-spacing:-.028em}
+.cta{font-size:17px;letter-spacing:-.03em;padding:14px 20px;gap:20px}
+[data-page] h1{font-size:clamp(42px,4.5vw,90px)}
+[data-page]{max-width:780px}
+[data-page] h1:after{margin-bottom:.55em}
+[data-page] p{font-size:clamp(17px,1.4vw,25px)}
+body:has([data-page]:not([hidden])) main:after{background:linear-gradient(90deg,#060607 14%,#060607ec 34%,#060607bc 48%,transparent 70%),linear-gradient(#060607a6,transparent 23%)}
+.beat{display:flex;gap:16px;align-items:center;width:100%;padding:15px 0;border-top:1px solid #fffde039;text-align:left;font-size:20px;letter-spacing:-.04em}
+.beat:last-of-type{border-bottom:1px solid #fffde039}
+.beat small{display:block;color:#cccbbb;margin-top:5px;font-weight:500;font-size:14px;letter-spacing:0}
+.beat svg{margin-left:auto;width:23px}
+.beat.active{color:var(--gold)}
+.licence{display:inline-flex;align-items:center;gap:6px;margin-top:24px;font-size:16px}
+.licence svg{width:17px}
+.cover{display:block;position:relative;width:100%;height:100%;overflow:hidden;box-shadow:2px 0 9px #0009}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover img[src^="tha"]{transform:scale(1.11);transform-origin:bottom}
+.cover:after{content:'';position:absolute;inset:0;box-shadow:inset 1px 1px 1px #fff5,inset 0 0 2px #fff8}
+.beat .cover{width:56px;height:56px}
+.record{position:relative;width:1.51em;height:1em;font-size:74px;flex:none}
+.record .cover,.vinyl{width:1em;height:1em}
+.record .vinyl{left:.51em;transition:left .5s ease}
+.playing .record .vinyl{left:.56em;animation-play-state:running}
+footer{padding-block:20px}
+.info{min-width:255px;gap:20px}
+.info small{font-size:16px;letter-spacing:-.045em}
+#seek{background:var(--stripe)}
+#copy{margin-left:18px;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+@media(max-width:950px){.info{min-width:200px}.record{font-size:60px}}
+@media(max-width:740px){
+header{padding-block:18px}.brand svg{width:43px}nav{font-size:13px;gap:clamp(13px,4.5vw,28px)}
+main:before{inset:0;background-position:57% center}
+main:after,body:has([data-page]:not([hidden])) main:after{background:linear-gradient(#050509ba,#05050999 32%,#050509ad 64%,#060607ed)}
+body:has([data-page]:not([hidden])) main:after{background:#060607cc}
+section{margin:auto;width:min(100%,500px);text-align:center;padding:38px 6vw 70px}
+h1{font-size:min(15vw,76px)}h1:after{margin:.2em auto 0}p{font-size:19px}
+.record{font-size:49px}.info{min-width:0;gap:11px}.info small{font-size:13px}
+footer{padding:16px var(--pad) 23px}.controls{gap:10px}.beat{gap:12px;font-size:18px}
+#copy{display:block;margin:20px auto 0}
+}
+@media(max-width:365px){.record{font-size:38px}.controls{gap:6px}.info small{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.eye,.vinyl{animation:none!important;transition:none!important}}
+footer{padding-block:12px;gap:3vw}
+.record{font-size:50px}
+.info{gap:15px;min-width:210px}
+.info small{font-size:14px}
+#song{font-size:14px;font-weight:400;letter-spacing:.012em;margin-top:3px}
+.controls{gap:14px}.controls svg,.volume svg{width:18px}
+#play{padding:8px}#play svg{width:20px}
+input{height:3px}time{font-size:12px;font-weight:400;color:#d2d1c0}
+input::-webkit-slider-thumb{height:10px;width:10px}
+#beats{max-width:755px}
+.tools,.views,.track,.trigger,.labelrow,.fetch,.meta{display:flex;align-items:center}
+.tools{justify-content:space-between;margin-bottom:28px}
+.tools h1:after{margin-bottom:0}
+.views{gap:4px;align-self:flex-end}
+.views button{padding:9px;color:#fffde0a1}
+.views button:hover,.views [aria-pressed=true]{color:var(--gold)}
+.views svg,.fetch svg{width:19px}
+.track,.labelrow{display:grid;grid-template-columns:minmax(0,1fr) 15% 18% 40px}
+.labelrow{font-size:12px;color:#c2c1b4;letter-spacing:.06em;padding-bottom:10px}
+.labelrow span:first-child{text-align:left}
+.track{border-top:1px solid #fffde032;padding:13px 0;position:relative}
+.track:last-child{border-bottom:1px solid #fffde032}
+.trigger{gap:13px;width:100%;text-align:left}
+.trigger svg{width:18px;flex:none}
+.trigger .cover{width:48px;height:48px;flex:none}
+.name{font-size:17px;font-weight:500;letter-spacing:-.02em}
+.active .trigger,.active .name{color:var(--gold)}
+.meta{display:contents}
+.meta span,.labelrow span{text-align:center}
+.meta span{font-size:14px;font-weight:400}
+.meta em{display:none;font-style:normal}
+.fetch{height:40px;width:40px;justify-content:center;position:relative}
+.fetch:hover:after,.fetch:focus-visible:after{content:'Download beat';background:#151515;color:#fffde0;font-size:12px;white-space:nowrap;position:absolute;bottom:100%;right:0;padding:8px;z-index:3}
+#beats .note{font-size:13px;font-weight:400;color:#c5c4b7;letter-spacing:0;margin:16px 0 0}
+.wave{display:none}
+.wave::-webkit-slider-thumb{opacity:0}
+.wave::-moz-range-thumb{opacity:0}
+.wave:focus-visible{background-color:var(--gold);filter:brightness(1.6)}
+@media(max-width:1050px){
+.trigger{gap:8px}.name{font-size:15px}.trigger .cover{width:38px;height:38px}
+.meta span{font-size:12px}.info{min-width:180px}
+}
+@media(max-width:740px){
+footer{padding:10px var(--pad) calc(12px + env(safe-area-inset-bottom));gap:8px 4px}
+.record{font-size:39px}.info{min-width:0;gap:10px}.info small,#song{font-size:12px}
+.controls{gap:11px}#play{padding:7px}.progress{gap:10px}time{font-size:11px}
+#beats{max-width:480px;padding-block:22px 36px}
+.tools{flex-direction:column;gap:12px;margin-bottom:14px}
+.views{align-self:center}
+.track,.labelrow{grid-template-columns:minmax(0,1fr) 14% 17% 32px}
+.fetch{width:32px}.trigger svg{width:14px}.labelrow{font-size:10px}
+}
+@media(max-width:390px){.name{font-size:14px}.trigger{gap:6px}.trigger .cover{width:32px;height:32px}.meta span{font-size:11px}}
+@media(max-width:345px){.trigger .cover{display:none}[data-view=sleeves] .trigger .cover{display:block}.name{font-size:13px}}
+@font-face{font-family:Player;src:url(after-hours/OpenSans-Semibold.ttf) format('truetype');font-weight:600;font-display:swap}
+.info small,#song{font-family:Player,Arial,sans-serif;font-weight:600}
+.info small{letter-spacing:-.045em}#song{letter-spacing:.01em;font-size:13px}
+nav>a,nav>button{display:inline-flex;align-items:center;gap:5px}
+nav>a:after,nav>button:after{content:'';background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%);width:.46em;height:.46em;align-self:flex-start;margin-top:.1em}
+body{height:100svh;min-height:0}
+main{min-height:0}
+header,footer{flex:none}
+section,#beats{display:flex;flex-direction:column;align-items:flex-start;width:min(49%,790px);min-height:0;margin:clamp(20px,calc(23svh - 90px),200px) 0 0;padding:0 0 26px var(--pad);overflow:auto;scrollbar-width:thin;scrollbar-color:#fffde048 transparent}
+section[hidden],#beats[hidden],.track[hidden]{display:none}
+section>*{flex:none}
+section h1{margin:0 0 0 -.05em}
+[data-page] h1:after{margin-bottom:0}
+[data-page] h1{margin-bottom:30px}
+#home h1{font-size:clamp(44px,6.15vw,110px)}
+#beats .labelrow,.catalog,.paging{width:100%}
+#beats .catalog{flex:0 1 auto;overflow:auto;min-height:84px;scrollbar-width:thin;scrollbar-color:#fffde055 transparent}
+.catalog .track{border-bottom:1px solid #fffde032;border-top:0}
+.labelrow{border-bottom:1px solid #fffde032}
+.paging,.steps,.actions{display:flex;align-items:center}
+.paging{justify-content:space-between;padding-top:10px}
+#beats .note{margin:0}
+.steps{gap:11px;font-size:13px;font-weight:400;font-variant-numeric:tabular-nums}
+.steps button{padding:8px}
+.steps svg{width:18px}
+.steps button:disabled{color:#fffde050;cursor:default}
+.fetch:hover:after,.fetch:focus-visible:after{bottom:auto;right:100%;white-space:nowrap}
+.bio{white-space:pre-line;overflow-wrap:anywhere;line-height:1.42;font-size:clamp(18px,1.5vw,26px);font-weight:500;margin:0 0 26px;max-width:31em;letter-spacing:-.02em}
+.actions{gap:18px;flex-wrap:wrap}
+#copy{margin:0;overflow-wrap:anywhere;max-width:100%}
+dialog{width:min(92vw,530px);max-height:90svh;overflow:auto;background:#101011;border:1px solid #fffde02e;padding:26px;color:inherit}
+dialog::backdrop{background:#000b}
+dialog h2{margin:0;letter-spacing:-.04em;font-size:30px}
+dialog p,dialog output{font:400 14px/1.4 Arial;letter-spacing:0;color:#d9d7c3}
+dialog label{display:block;font-size:14px;margin:16px 0}
+dialog textarea,dialog input{display:block;background:#202020;color:#fffde0;font:400 16px/1.4 Arial;width:100%;height:auto;border-radius:3px;border:1px solid #fffde037;padding:9px;margin-top:6px;cursor:text;resize:vertical}
+dialog .cta{padding:10px 14px;font-size:15px}
+dialog output{display:block;margin-top:10px}
+@media(max-width:740px){
+header{padding-inline:4vw}
+nav{font-size:clamp(10px,2.9vw,14px);gap:clamp(8px,2.7vw,24px)}
+nav>a,nav>button{gap:3px}
+.brand svg{width:clamp(31px,9vw,46px)}
+section,#beats{width:100%;max-width:510px;align-items:center;margin:clamp(18px,calc(23svh - 60px),168px) auto 0;padding:0 5vw 16px}
+#home h1{font-size:min(15vw,76px)}
+.bio{font-size:17px}
+#beats .note{font-size:11px}
+.actions{justify-content:center}
+.steps{gap:5px}
+#song{font-size:12px}
+}
+@media(max-height:600px){header{padding-block:8px}section,#beats{margin-top:6px}section h1,[data-page] h1,#home h1{font-size:34px;margin-bottom:14px}#home p{margin:6px 0 12px}#beats .catalog{min-height:78px}}
+ .gallery{width:min(100%,clamp(300px,48svh,520px));display:grid;gap:14px}
+.gallery:not(:empty){margin-bottom:20px}
+.gallery img{width:100%;height:auto;display:block}
+.bio{font-size:clamp(17px,1.31vw,23px);max-width:30em}
+.photos{border-top:1px solid #fffde038;margin-top:16px}
+.photos input[type=file]{cursor:pointer;font-size:13px}
+.photos input::file-selector-button{background:var(--gold);color:#080808;border:0;font-weight:600;padding:7px 10px;margin-right:10px;cursor:pointer}
+.pic{display:flex;gap:9px;align-items:center;margin-bottom:10px}
+.pic img{width:72px;height:55px;object-fit:contain}
+.pic input{min-width:0;font-size:14px;margin:0}
+.photos button{font-size:13px;flex:none}
 
-<style>.site-brand .brand-tagline{display:block;font-family:Inter,sans-serif;font-size:11px;font-weight:600;letter-spacing:.09em;line-height:1.3;color:#FDB515;margin-top:3px;text-align:center;max-width:215px;white-space:normal;overflow-wrap:break-word}@media(max-width:640px){.site-brand .brand-tagline{font-size:10px}}</style><style>
-.doom-rain { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-.doom-rain img { position: absolute; top: 0; image-rendering: pixelated; }
-</style></head>
-  <body><header class="site-header">
-      <a class="site-brand" href="/" aria-label="PHUNK CULT home"><span class="brand-letter">P</span><span class="brand-letter">h</span><span class="brand-letter">u</span><span class="brand-letter">n</span><span class="brand-letter">k</span> <span class="brand-letter">C</span><span class="brand-letter">u</span><span class="brand-letter">l</span><span class="brand-letter">t</span><span class="brand-tagline">PHUNKSHUI</span></a>
-      <ul id="social-links" class="social-links" aria-label="Social media links"></ul>
-      <img
-        class="avatar"
-        src="assets/avatar.jpg"
-        width="120"
-        height="120"
-        alt="Strange Soul"
-        role="button"
-        tabindex="0"
-        aria-label="Strange Soul — click four times for a surprise"
-        title="Psst... try clicking me"
-      />
-      <p class="avatar-tagline">LOOPS FROM THE PHUNK VAULT</p>
-      <div class="waveform-wrap">
-        <canvas id="logo-waveform" class="logo-waveform" aria-label="Seek through the currently playing track" role="slider" tabindex="0"></canvas>
-        <span id="waveform-tooltip" class="waveform-tooltip" aria-hidden="true"></span>
-      </div>
-    </header>
-
-    <main class="page">
-      <section class="tracks-section" aria-label="Tracks">
-        <div class="track-tools"><label for="vibe-filter">SORT THE VAULT <select id="vibe-filter" aria-label="Filter tracks by vibe"><option value="all">ALL VIBES</option></select></label></div>
-        <div class="track-table" role="table" aria-label="Track list">
-          <div class="track-head" role="row">
-            <div class="col-play" role="columnheader"></div>
-            <div class="col-title" role="columnheader">Title</div>
-            <div class="col-duration" role="columnheader"><span class="lbl-long">Duration</span><span class="lbl-short" aria-hidden="true">Time</span></div>
-            <div class="col-genre" role="columnheader">VIBE</div>
-            <div class="col-bpm" role="columnheader">BPM</div>
-            <div class="col-key" role="columnheader">Key</div>
-            <div class="col-download" role="columnheader" aria-label="Download"></div>
-          </div>
-          <div id="track-list" class="track-list" role="rowgroup"></div>
-        </div>
-      </section>
-
-      <section class="connect-section" id="connect" aria-labelledby="connect-heading">
-        <div class="connect-grid">
-          <div class="contact-block">
-            <h2 id="connect-heading"><span class="contact-letter">C</span><span class="contact-letter">o</span><span class="contact-letter">n</span><span class="contact-letter">t</span><span class="contact-letter">a</span><span class="contact-letter">c</span><span class="contact-letter">t</span> <span class="contact-letter">M</span><span class="contact-letter">e</span></h2>
-            <p class="section-lede">When getting in touch, please include your name and email address, the title of the beat you're interested in, and any ideas or details you have for the track. The more information you provide, the better I can understand your vision and what you're looking to create.</p>
-            <form
+dialog{width:min(94vw,570px)}
+dialog .actions{position:sticky;bottom:-26px;background:#101011;padding:12px 0}
+@media(max-width:740px){.gallery{width:min(100%,400px)}.pic{flex-wrap:wrap}.pic input{flex:1 1 60%}#home p{font-size:clamp(15px,4.6vw,19px)}}
+#aboutText{margin-bottom:0}body:has(#about:not([hidden])) main{background:#0d1b2c;container-type:size}
+main:has(#about:not([hidden])):before{display:none}
+#room{position:absolute;inset:0 0 0 auto;height:100%;width:min(100%,210cqh);object-fit:cover;object-position:right 47%;z-index:-2;mask-image:linear-gradient(90deg,transparent,#000 12%)}
+body:has(#about:not([hidden])) main:after{background:linear-gradient(90deg,#06090ef0,#06090ec9 24%,#06090e99 34%,transparent 52%),linear-gradient(#03070c65,transparent 18%)}
+#about{width:31%;max-width:740px}
+#aboutText{max-width:26em;text-shadow:0 1px 4px #0009}
+@container (aspect-ratio < 1.69){
+ #room{object-fit:fill;width:100%;height:auto;top:50%;transform:translateY(-50%);mask-image:linear-gradient(transparent,#000 8%,#000 89%,transparent)}
+}
+@media(max-width:740px),(max-aspect-ratio:11/10){
+ body:has(#about:not([hidden])) main:after{background:linear-gradient(#06090e88,transparent 13%,transparent 55%,#06090e66)}
+ #room{width:100%;height:auto;top:clamp(56px,8svh,88px);transform:none;mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+ #about{width:100%;align-items:center;text-align:center;max-width:560px;margin:clamp(10px,calc(56.25vw - 4px),57svh) auto 0;padding:0 6vw 22px}
+ #about h1:after{margin-inline:auto}
+ #about h1{margin-bottom:20px}
+ #aboutText{max-width:100%}
+}
+@media(max-height:560px) and (min-aspect-ratio:11/10){
+ #room{width:100%;height:100%;object-fit:cover;top:0;mask-image:none}
+ body:has(#about:not([hidden])) main:after{background:linear-gradient(90deg,#06090ef5,#06090ec9 33%,transparent 54%)}
+ #about{margin:10px 0 0;width:44%;padding:0 0 15px 5vw;text-align:left;align-items:flex-start}
+ #about h1:after{margin-inline:0}
+}
+nav{font:700 clamp(17px,1.28vw,21px)/1.1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.04em;gap:clamp(20px,2.45vw,48px)}
+nav>a,nav>button{position:relative;letter-spacing:inherit;white-space:nowrap;gap:5px;transition:color .16s}
+nav>a:not([target]):after{display:none}
+nav>a[aria-current]{color:#fffde0}
+nav>a:hover,nav>a:focus-visible,nav>button:hover{color:var(--gold)}
+nav>a[aria-current]:before{content:"";position:absolute;bottom:2px;left:0;width:2.15em;height:4px;background:var(--stripe);border-radius:1px}
+#socials{max-height:60svh;overflow:auto}
+@media(max-width:850px){nav{font-size:15px;gap:2.3vw}}
+@media(max-width:620px){
+ header{padding-block:10px}
+ .brand svg{width:42px}
+ nav{flex-wrap:wrap;justify-content:flex-end;width:min(85%,21em);font-size:clamp(12px,3.55vw,16px);column-gap:4.4vw;row-gap:1px}
+ nav>a,nav>button{padding:8px 0;gap:3px}
+ nav>a[aria-current]:before{height:3px;bottom:1px}
+ nav>a:nth-child(3){margin-left:0}
+ nav>a:nth-child(4){margin-left:20%}
+ #socials{top:calc(100% + 4px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .eye{animation:blink 6.2s infinite,colourEyes 19s infinite}
+ .eye-1{animation-duration:7.4s,19s;animation-delay:-1.1s,.13s}
+ .eye-2{animation-duration:6.8s,19s;animation-delay:.8s,.26s}
+ .eye-3{animation-duration:8s,19s;animation-delay:-2.2s,.39s}
+ .brand:hover .eye{animation:none}
+ .gaze{transform-box:fill-box;transform-origin:center;animation:look 12s ease-in-out infinite}
+ @keyframes look{0%,31%,47%,69%,77%,100%{transform:translateX(0)}33%,45%{transform:translateX(35%)}71%,75%{transform:translateX(-28%)}}
+ @keyframes colourEyes{0%,87%,98%,100%{fill:#fffde0}89%{fill:#e76b70}91%{fill:#fdb515}93%{fill:#8dbb78}95%{fill:#69b9b5}96%{fill:#8586cb}}
+ :root{view-transition-name:none}
+ main{view-transition-name:scene}
+ ::view-transition-old(scene),::view-transition-new(scene){animation-duration:250ms;animation-timing-function:ease-in-out}
+}
+body:has(#contact:not([hidden])) main{background:#0d1b2c;container-type:size}
+main:has(#contact:not([hidden])):before{display:none}
+#inbox{position:absolute;inset:0 0 0 auto;width:min(100%,215cqh);height:100%;object-fit:cover;object-position:right 17%;z-index:-2;mask-image:linear-gradient(90deg,transparent,black 11%)}
+body:has(#contact:not([hidden])) main:after{background:linear-gradient(90deg,#06090ef0,#06090eca 28%,transparent 54%),linear-gradient(#080b14cb,transparent 17%)}
+#contact{width:min(43%,640px);padding-right:1vw}
+#contact h1{margin-bottom:18px}
+#contactText{font-size:17px;margin-bottom:18px;white-space:normal}
+#contact-form{width:100%;display:grid;gap:14px 12px;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);text-align:left}
+#contact-form>*{grid-column:1/-1}
+#contact-form .field:nth-of-type(-n+2){grid-column:auto}
+.field span{font-weight:700;letter-spacing:-.025em;font-size:15px}
+.field input,.field textarea{appearance:none;display:block;cursor:text;margin:6px 0 0;min-width:0;width:100%;height:auto;border:1px solid #fffde046;background:#0c1320e6;border-radius:4px;color:#fffde0;font:400 16px/1.4 Helvetica,Arial,sans-serif;padding:10px 12px;box-sizing:border-box}
+.field textarea{resize:vertical;min-height:80px;height:clamp(84px,11vh,130px)}
+.field input:focus,.field textarea:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+.field :is(input,textarea)::placeholder{color:#b3b2b0}
+#contact-form .cta{justify-self:start;font-size:16px;gap:16px;padding:12px 18px}
+#contact-form .cta:after{content:'↗';font-size:18px}
+#contact-form .cta:disabled{opacity:.7}
+.form-status{margin:0;font:600 14px/1.4 Helvetica,Arial,sans-serif;color:var(--gold)}
+.form-status:empty,.cf-turnstile:empty{display:none}
+#contact .actions{margin:14px 0 0;gap:16px}
+#mail,#contact #copy{font-size:14px;color:#fffde0ba;text-decoration:underline;text-underline-offset:4px}
+#mail:hover,#contact #copy:hover{color:var(--gold)}
+#mail svg{display:none}
+#song,.name{overflow-wrap:anywhere}
+.trigger{min-width:0}
+#song{max-width:16em;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#gate{max-width:385px}
+@container (aspect-ratio < 1.69){
+ #inbox{height:auto;top:50%;transform:translateY(-50%);mask-image:linear-gradient(transparent,#000 6%,#000 90%,transparent)}
+}
+@media(max-width:1000px){#contact{width:48%}}
+@media(max-width:740px),(max-aspect-ratio:11/10){
+ #inbox{width:100%;height:auto;top:68px;transform:none;mask-image:linear-gradient(transparent,#000 7%,#000 87%,transparent)}
+ body:has(#contact:not([hidden])) main:after{background:linear-gradient(#0d1b2c99,transparent 24%,transparent 50%,#08090a99)}
+ #contact{width:100%;max-width:550px;align-items:center;text-align:center;margin:0 auto;padding: min(56.25vw,50svh) 6vw 32px;display:block;scroll-padding-top:15px}
+ #contact:not([hidden]){background:linear-gradient(transparent min(45vw,39svh),#0b1726 min(56vw,50svh));background-attachment:local}
+ #contact[hidden]{display:none}
+ #contact h1:after{margin-inline:auto}
+ #contact-form .cta{justify-self:center}
+ #contact .actions{justify-content:center}
+ #song{max-width:30vw}
+ #contact:focus-within{background-color:#081320b8}
+ #contact-form{gap:12px}
+ #contact-form .field:nth-of-type(-n+2){grid-column:1/-1}
+}
+@media(max-height:560px) and (min-aspect-ratio:11/10){#contact:not([hidden]){padding:4px 4vw 20px;margin:0;width:51%;text-align:left;background:#06090e94}#contact h1:after{margin-inline:0}}
+</style></head><body>
+<svg style="position:absolute;width:0;height:0"><defs>
+<path id="arrow" d="M4 5h15v15h-2V8.5L5 20.5 3.5 19 15.5 7H4Z"/>
+<path id="skip" d="M4 5v14l12-7zM17 5h3v14h-3z"/>
+</defs></svg>
+<main><img hidden id="inbox" alt="A 90s computer with a You’ve got mail popup and an unfinished beats floppy disk."><img id="room" hidden alt="A framed portrait on a wooden table beside a plant and a mug reading Currently Unsupervised."><header><a class="brand" href="#home" aria-label="PHUNK CULT home"><svg viewBox="0 0 243.0648 176.2171" aria-hidden="true"><g class="eye eye-0" fill="#FFFDE0"><path d="M174.3247,28.4128c-.2322-.3385-.4647-.6768-.7029-1.0102-.1725-.2417-.3489-.4799-.5246-.7189-.2387-.3248-.4783-.6486-.7225-.9683-.1829-.2394-.3689-.476-.5549-.7125-.2455-.3123-.4926-.6232-.7434-.9304-.1913-.2344-.385-.4664-.5794-.6979-.2537-.3021-.5093-.6022-.7682-.8992-.1991-.2285-.3999-.4554-.602-.6809-.2622-.2926-.527-.5826-.7942-.8701-.2054-.221-.4117-.441-.6199-.6589-.2727-.2854-.5485-.5674-.826-.8475-.2098-.2118-.42-.4233-.6326-.6321-.2837-.2786-.571-.5531-.8595-.8262-.2133-.202-.4263-.4044-.6422-.6035-.2963-.2731-.5968-.5413-.8979-.8087-.2151-.191-.4293-.3833-.6467-.5714-.3098-.2679-.6242-.5301-.9388-.7921-.2153-.1793-.4291-.3605-.6467-.537-.3292-.267-.6634-.5273-.9976-.7878-.2086-.1625-.415-.3279-.6254-.4879-.3597-.2735-.7249-.5392-1.0899-.8051-.191-.139-.3795-.2817-.5719-.4187-.4297-.306-.8655-.6031-1.3023-.8986-.132-.0892-.2614-.1822-.3939-.2704-1.1494-.7652-2.3226-1.4935-3.5173-2.1846-.1734-.1003-.35-.1948-.5242-.2935-.4235-.2398-.8473-.4791-1.2759-.7094-.2206-.1185-.4444-.231-.6664-.3469-.3864-.202-.7725-.4042-1.1628-.5985-.2472-.123-.4973-.2401-.7461-.36-.3695-.178-.7388-.3564-1.1117-.5276-.264-.1212-.5305-.2371-.7961-.3547-.363-.1609-.7262-.3214-1.0922-.4758-.274-.1155-.5502-.2263-.8258-.3382-.3616-.1467-.7235-.2924-1.0878-.4327-.2833-.109-.568-.214-.8528-.3192-.3615-.1335-.7238-.2653-1.0879-.3925-.2892-.101-.5797-.1987-.8704-.2957-.3633-.1212-.7275-.2399-1.0931-.3547-.2954-.0928-.5917-.1832-.8887-.2718-.365-.1089-.7311-.2146-1.0982-.3173-.2998-.0838-.6002-.166-.9013-.2456-.3679-.0972-.7371-.1902-1.107-.2811-.3032-.0744-.6066-.1482-.9111-.2183-.3733-.086-.748-.1669-1.1232-.2463-.3033-.0643-.6065-.1287-.9109-.1886-.3794-.0747-.7604-.1433-1.1415-.2113-.3035-.0541-.6067-.1094-.9112-.1593-.3878-.0635-.7773-.1199-1.1667-.1764-.2997-.0435-.5988-.0892-.8994-.1285-.4011-.0524-.8038-.0967-1.2064-.1417-.2915-.0326-.5823-.0684-.8746-.097-.4233-.0415-.8482-.0736-1.273-.1068-.2734-.0214-.546-.0471-.8201-.065-.4705-.0308-.9426-.0507-1.4147-.0712-.2306-.01-.4604-.0253-.6913-.0329-.7032-.023-1.4081-.0355-2.1145-.0355s-1.4113.0125-2.1146.0355c-.2306.0075-.4599.0228-.6901.0328-.4725.0205-.9452.0405-1.416.0713-.2735.0179-.5456.0435-.8185.0649-.4254.0333-.851.0654-1.2748.107-.2913.0286-.5811.0643-.8716.0967-.4037.0451-.8076.0895-1.2097.1421-.2992.0391-.597.0846-.8953.1279-.391.0567-.782.1133-1.1713.1771-.3032.0496-.6049.1047-.907.1586-.3826.0682-.7651.1371-1.1459.2122-.3029.0596-.6044.1237-.9062.1876-.3769.0798-.7534.1611-1.1285.2475-.3026.0697-.6043.143-.9057.217-.3721.0913-.7433.1849-1.1134.2827-.299.079-.5972.1606-.8948.2438-.3693.1033-.7377.2095-1.1049.3192-.2948.088-.5889.1777-.8823.2698-.3679.1155-.7343.235-1.0997.3569-.2888.0963-.5773.1934-.8645.2937-.3661.1279-.7304.2604-1.0941.3947-.2826.1043-.5652.2085-.8462.3167-.3671.1414-.7318.2882-1.0961.436-.2731.1108-.5466.2206-.8182.335-.3685.1554-.7343.3171-1.0998.4791-.2631.1166-.5272.2313-.7887.3514-.3769.173-.7502.3532-1.1236.5333-.2445.1179-.4904.233-.7334.3539-.3944.1962-.7845.4005-1.1748.6046-.2185.1143-.439.2249-.6562.3416-.4319.2321-.859.4731-1.2856.7148-.1711.0969-.3444.1898-.5146.2881-1.1947.691-2.3679,1.4193-3.5173,2.1844-.1369.0911-.2707.1871-.407.2794-.4324.2925-.8636.5866-1.2891.8895-.1968.1401-.3896.286-.585.4283-.3599.2622-.72.5242-1.0746.7938-.2166.1646-.4291.3347-.6437.5021-.3278.2557-.6558.5111-.9789.7731-.2231.1809-.4424.3667-.6631.5507-.3084.257-.6168.5139-.9207.7767-.2242.1938-.4449.392-.6666.589-.2937.261-.587.5226-.8762.7891-.2231.2056-.4432.4147-.6636.6235-.2806.2658-.5601.5328-.8362.8038-.2204.2163-.4382.4355-.6556.6552-.2693.272-.537.5458-.8018.8227-.2162.2262-.4303.4545-.6434.6839-.2577.2774-.5131.5571-.7662.8393-.2124.2369-.4234.4753-.6326.7155-.247.2837-.4911.5701-.7335.8585-.2058.2448-.4108.4905-.6132.7386-.238.2917-.4723.5867-.7055.8829-.1989.2526-.3976.5054-.5929.7613-.2286.2994-.4529.6027-.6766.9066-.1915.2601-.3836.5198-.5715.7831-.2189.3068-.4326.618-.6465.9291-.1839.2675-.3691.5339-.5493.8046-.0475.0715-.0929.1448-.1402.2166,12.0157,18.2056,32.557,29.3645,54.4966,29.3645s42.4806-11.1586,54.4968-29.3639c-.0524-.0794-.1025-.1606-.1553-.2398-.1619-.243-.3285-.4822-.4934-.7227Z"/><path class="gaze" fill="black" d="M120.4768,47.3043c-9.9051,0-17.9348-8.0297-17.9348-17.9348s8.0297-17.9348,17.9348-17.9348,17.9348,8.0297,17.9348,17.9348-8.0297,17.9348-17.9348,17.9348Z"/></g><g class="eye eye-1" fill="#FFFDE0"><path d="M54.501,58.7393c-21.9419,0-42.4849,11.1611-54.501,29.3701,12.0161,18.208,32.5596,29.3691,54.501,29.3691s42.4854-11.1611,54.501-29.3691c-12.0151-18.209-32.5586-29.3701-54.501-29.3701Z"/><path class="gaze" fill="black" d="M54.5011,106.0439c-9.9052,0-17.9348-8.0297-17.9348-17.9348s8.0297-17.9348,17.9348-17.9348,17.9348,8.0297,17.9348,17.9348-8.0297,17.9348-17.9348,17.9348Z"/></g><g class="eye eye-2" fill="#FFFDE0"><path d="M188.5638,58.7393c-21.9414,0-42.4844,11.1611-54.5,29.3701,12.0156,18.208,32.5586,29.3691,54.5,29.3691s42.4854-11.1611,54.501-29.3691c-12.0156-18.209-32.5586-29.3701-54.501-29.3701Z"/><path class="gaze" fill="black" d="M188.564,106.0439c-9.9051,0-17.9348-8.0297-17.9348-17.9348s8.0297-17.9348,17.9348-17.9348,17.9348,8.0297,17.9348,17.9348-8.0297,17.9348-17.9348,17.9348Z"/></g><g class="eye eye-3" fill="#FFFDE0"><path d="M174.3248,145.8915c-.2322-.3385-.4647-.6768-.7029-1.0102-.1725-.2417-.3489-.4799-.5246-.7189-.2387-.3248-.4783-.6486-.7225-.9683-.1829-.2394-.3689-.476-.5549-.7125-.2455-.3123-.4926-.6232-.7434-.9304-.1913-.2344-.385-.4664-.5794-.6979-.2537-.3021-.5093-.6022-.7682-.8992-.1991-.2285-.3999-.4554-.602-.6809-.2622-.2926-.527-.5826-.7942-.8701-.2054-.221-.4117-.441-.6199-.6589-.2727-.2854-.5485-.5674-.826-.8475-.2098-.2118-.42-.4233-.6326-.6321-.2837-.2786-.571-.5531-.8595-.8262-.2133-.202-.4263-.4044-.6422-.6035-.2963-.2731-.5968-.5413-.8979-.8087-.2151-.191-.4293-.3833-.6467-.5714-.3098-.2679-.6242-.5301-.9388-.7921-.2153-.1793-.4291-.3605-.6467-.537-.3292-.267-.6634-.5273-.9976-.7878-.2086-.1625-.415-.3279-.6254-.4879-.3597-.2735-.7249-.5392-1.0899-.8051-.191-.139-.3795-.2817-.5719-.4187-.4297-.306-.8655-.6031-1.3023-.8986-.132-.0892-.2614-.1822-.3939-.2704-1.1494-.7652-2.3226-1.4935-3.5173-2.1846-.1734-.1003-.35-.1948-.5242-.2935-.4235-.2398-.8473-.4791-1.2759-.7094-.2206-.1185-.4444-.231-.6664-.3469-.3864-.202-.7725-.4042-1.1628-.5985-.2472-.123-.4973-.2401-.7461-.36-.3695-.178-.7388-.3564-1.1117-.5276-.264-.1212-.5305-.2371-.7961-.3547-.363-.1609-.7262-.3214-1.0922-.4758-.274-.1155-.5502-.2263-.8258-.3382-.3616-.1467-.7235-.2924-1.0878-.4327-.2833-.109-.568-.214-.8528-.3192-.3615-.1335-.7238-.2653-1.0879-.3925-.2892-.101-.5797-.1987-.8704-.2957-.3633-.1212-.7275-.2399-1.0931-.3547-.2954-.0928-.5917-.1832-.8887-.2718-.365-.1089-.7311-.2146-1.0982-.3173-.2998-.0838-.6002-.166-.9013-.2456-.3679-.0972-.7371-.1902-1.107-.2811-.3032-.0744-.6066-.1482-.9111-.2183-.3733-.086-.748-.1669-1.1232-.2463-.3033-.0643-.6065-.1287-.9109-.1886-.3794-.0747-.7604-.1433-1.1415-.2113-.3035-.0541-.6067-.1094-.9112-.1593-.3878-.0635-.7773-.1199-1.1667-.1764-.2997-.0435-.5988-.0892-.8994-.1285-.4011-.0524-.8038-.0967-1.2064-.1417-.2915-.0326-.5823-.0684-.8746-.097-.4233-.0415-.8482-.0736-1.273-.1068-.2734-.0214-.546-.0471-.8201-.065-.4705-.0308-.9426-.0507-1.4147-.0712-.2306-.01-.4604-.0253-.6913-.0329-.7032-.023-1.4081-.0355-2.1145-.0355s-1.4113.0125-2.1146.0355c-.2306.0075-.4599.0228-.6901.0328-.4725.0205-.9452.0405-1.416.0713-.2735.0179-.5456.0435-.8185.0649-.4254.0333-.851.0654-1.2748.107-.2913.0286-.5811.0643-.8716.0967-.4037.0451-.8076.0895-1.2097.1421-.2992.0391-.597.0846-.8953.1279-.391.0567-.782.1133-1.1713.1771-.3032.0496-.6049.1047-.907.1586-.3826.0682-.7651.1371-1.1459.2122-.3029.0596-.6044.1237-.9062.1876-.3769.0798-.7534.1611-1.1285.2475-.3026.0697-.6043.143-.9057.217-.3721.0913-.7433.1849-1.1134.2827-.299.079-.5972.1606-.8948.2438-.3693.1033-.7377.2095-1.1049.3192-.2948.088-.5889.1777-.8823.2698-.3679.1155-.7343.235-1.0997.3569-.2888.0963-.5773.1934-.8645.2937-.3661.1279-.7304.2604-1.0941.3947-.2826.1043-.5652.2085-.8462.3167-.3671.1414-.7318.2882-1.0961.436-.2731.1108-.5466.2206-.8182.335-.3685.1554-.7343.3171-1.0998.4791-.2631.1166-.5272.2313-.7887.3514-.3769.173-.7502.3532-1.1236.5333-.2445.1179-.4904.233-.7334.3539-.3944.1962-.7845.4005-1.1748.6046-.2185.1143-.439.2249-.6562.3416-.4319.2321-.859.4731-1.2856.7148-.1711.0969-.3444.1898-.5146.2881-1.1947.691-2.3679,1.4193-3.5173,2.1844-.1369.0911-.2707.1871-.407.2794-.4324.2925-.8636.5866-1.2891.8895-.1968.1401-.3896.286-.585.4283-.3599.2622-.72.5242-1.0746.7938-.2166.1646-.4291.3347-.6437.5021-.3278.2557-.6558.5111-.9789.7731-.2231.1809-.4424.3667-.6631.5507-.3084.257-.6168.5139-.9207.7767-.2242.1938-.4449.392-.6666.589-.2937.261-.587.5226-.8762.7891-.2231.2056-.4432.4147-.6636.6235-.2806.2658-.5601.5328-.8362.8038-.2204.2163-.4382.4355-.6556.6552-.2693.272-.537.5458-.8018.8227-.2162.2262-.4303.4545-.6434.6839-.2577.2774-.5131.5571-.7662.8393-.2124.2369-.4234.4753-.6326.7155-.247.2837-.4911.5701-.7335.8585-.2058.2448-.4108.4905-.6132.7386-.238.2917-.4723.5867-.7055.8829-.1989.2526-.3976.5054-.5929.7613-.2286.2994-.4529.6027-.6766.9066-.1915.2601-.3836.5198-.5715.7831-.2189.3068-.4326.618-.6465.9291-.1839.2675-.3691.5339-.5493.8046-.0475.0715-.0929.1448-.1402.2166,12.0157,18.2056,32.557,29.3645,54.4966,29.3645s42.4806-11.1586,54.4968-29.3639c-.0524-.0794-.1025-.1606-.1553-.2398-.1619-.243-.3285-.4822-.4934-.7227Z"/><path class="gaze" fill="black" d="M120.4769,164.783c-9.9051,0-17.9348-8.0297-17.9348-17.9348s8.0297-17.9348,17.9348-17.9348,17.9348,8.0297,17.9348,17.9348-8.0297,17.9348-17.9348,17.9348Z"/></g></svg></a>
+<nav aria-label="Main"><a href="#beats">BEATS</a><a href="#about">ABOUT ME</a><a href="#contact">CONTACT</a><a href="https://open.spotify.com/playlist/538ftlOg069GGsk8dHBZVw?si=fdc461f7862647bf" target="_blank" rel="noopener noreferrer">PHUNK RADIO</a><button aria-expanded="false" aria-controls="socials" id="toggle">SOCIALS</button>
+<div id="socials" hidden><a target="_blank" rel="noopener" href="https://www.twitch.tv/strangesoul_">twitch <svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a><a target="_blank" rel="noopener" href="https://discord.gg/YbWP9Cayfq">discord <svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a><a target="_blank" rel="noopener" href="https://www.instagram.com/strangesoulmusic/">instagram <svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a><a target="_blank" rel="noopener" href="https://www.youtube.com/@strangesoulmusic">youtube <svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a><a target="_blank" rel="noopener" href="https://soundcloud.com/strgsl">soundcloud <svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a><a target="_blank" rel="noopener" href="https://strangesoulmusic.bandcamp.com/">bandcamp <svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a><a target="_blank" rel="noopener" href="https://open.spotify.com/playlist/6MjalpkReEJVIc2rivrljc">spotify <svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a></div></nav></header>
+<section id="home"><h1>[phunk cult.]</h1><p>the fridge is humming in E minor.<br>we put drums on it.</p><a id="evidence" class=cta href="#beats">hear the evidence <svg viewBox="0 0 24 24"><path d="M2 11h16l-6-6 1.6-1.6L22.2 12l-8.6 8.6L12 19l6-6H2z"/></svg></a></section>
+<section id="beats" hidden data-page><h1>[beats.]</h1><div class="labelrow"><span>TRACK</span><span>BPM</span><span>KEY</span><span></span></div><div class="catalog"></div><template id="rowTemplate"><div class="track"><button class="trigger"><svg viewBox="0 0 24 24"><path/></svg><span class="cover"><img  alt=""></span><span class="name"></span></button>
+ <div class="meta"><span><em> BPM</em></span><span>—</span></div>
+ <a class="fetch" ><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+ </div></template><div class="paging"><span class="note">loading beats…</span><div class="steps">
+<button id="backPage" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+<span id="pageCount" aria-live="polite"></span>
+<button id="forwardPage" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></div></section>
+<section id="about" hidden data-page><h1>[about me.]</h1><div class="gallery" id="aboutGallery"></div><div class="bio" id="aboutText"></div></section>
+<section id="contact" hidden data-page><h1>[contact.]</h1><div class="gallery" id="contactGallery"></div><div class="bio" id="contactText"></div><form
               id="contact-form"
               class="contact-form"
               action="#"
@@ -74,250 +328,302 @@
             >
               <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
               <label class="field">
-                <span>Name</span>
-                <input type="text" name="name" required autocomplete="name" placeholder="Your name" />
+                <span>name</span>
+                <input type="text" name="name" required autocomplete="name" placeholder="your name" />
               </label>
               <label class="field">
-                <span>Email</span>
+                <span>email</span>
                 <input type="email" name="email" required autocomplete="email" placeholder="you@email.com" />
               </label>
               <label class="field">
-                <span>Message</span>
-                <textarea name="message" rows="4" required placeholder="What are you after?"></textarea>
+                <span>message</span>
+                <textarea name="message" rows="4" required placeholder="what’s on your mind?"></textarea>
               </label>
-              <div class="cf-turnstile" data-sitekey="0x4AAAAAAGjg8KGAXzoDBj4l" data-theme="dark" data-action="contact"></div>
-              <button type="submit" class="btn-submit">Send message</button>
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAAGjg8KGAXzoDBj4l" data-theme="dark" data-size="flexible" data-action="contact"></div>
+              <button type="submit" class="cta">send message</button>
               <p class="form-status" role="status" aria-live="polite"></p>
             </form>
+<div class="actions"><a id="mail"><span id="mailLabel"></span><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a><button id="copy">copy email</button></div></section></main>
+<dialog id="editor" aria-labelledby="editHeading"><form id="draftForm">
+<h2 id="editHeading">[edit pages.]</h2>
+<p>Save a draft in this browser. Download a copy to keep it or send it back for publication.</p>
+<div class="photos"><label>Additional About Me pictures<input id="aboutFiles" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><div id="aboutList"></div><output id="aboutMsg"></output></div><label>About me<textarea name="about" rows="5" required maxlength="8000"></textarea></label>
+<div class="photos"><label>Contact pictures<input id="contactFiles" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><div id="contactList"></div><output id="contactMsg"></output></div><label>Contact<textarea name="contact" rows="3" required maxlength="4000"></textarea></label>
+<label>Email<input name="email" type="email" required maxlength="254"></label>
+<label>Button text<input name="label" required maxlength="32"></label>
+<div class="actions"><button class="cta" type="submit">save &amp; preview</button><button type="button" id="exportDraft">download copy</button><button type="button" id="cancelEdit">cancel</button></div><output id="status"></output>
+</form></dialog>
+<dialog id="gate"><form id="unlock"><h2 id="gateTitle"></h2><label>vault password<input id="pass" required type="password" autocomplete="off"></label><div class="actions"><button id="saveTrack" class="cta">download</button><button type="button" id="closeGate">cancel</button></div><output id="gateStatus"></output></form></dialog><footer><div class=info><div class="record"><div class="vinyl"><div class="vinyl-label"></div></div><span class="cover"><img id="art" alt="" src="after-hours/eye.svg"></span></div><div><small>[phunk radio.]</small><strong id=song aria-live=polite>tuning in…</strong></div></div>
+<div class=controls><button aria-label="Previous preview" id=prev><svg style="transform:rotate(180deg)" viewBox="0 0 24 24"><use href="#skip"/></svg></button><button id=play aria-label=Play><svg viewBox="0 0 24 24"><path id=icon d="M6 3v18l15-9z"/></svg></button><button id=next aria-label="Next preview"><svg viewBox="0 0 24 24"><use href="#skip"/></svg></button></div>
+<div class=progress><time id=clock>0:00</time><input aria-label="Track position" type=range id=seek min=0 max=30 step=.01 value=0><time id="duration">0:00</time></div>
+<div class=volume><button aria-label=Mute id=mute><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z"/><path id=waves stroke=currentColor fill=none stroke-width=2 d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><input type=range aria-label=Volume id=vol min=0 max=1 step=.01 value=.75></div></footer>
+<audio  preload=metadata></audio>
+<script src="js/supabase-config.js"></script><script src="js/tracks.js"></script><script src="after-hours/content.js"></script><script>
+const a=document.querySelector('audio'), get=id=>document.getElementById(id), seek=get('seek'),vol=get('vol');
+let i=0,last=.75;a.volume=last;
+function render(){let on=!a.paused;document.body.classList.toggle('playing',on);get('icon').setAttribute('d',on?'M5 4h5v16H5zM14 4h5v16h-5z':'M6 3v18l15-9z');get('play').ariaLabel=on?'Pause':'Play'}
+a.onplay=a.onpause=render;
+a.ontimeupdate=()=>{seek.value=a.currentTime;get('clock').textContent='0:'+String(Math.floor(a.currentTime)).padStart(2,'0')};
+seek.oninput=()=>a.currentTime=+seek.value;
+function volume(v){a.volume=v;vol.value=v;get('waves').style.display=v?'':'none';get('mute').ariaLabel=v?'Mute':'Unmute';if(v)last=v}
+vol.oninput=()=>volume(+vol.value);get('mute').onclick=()=>volume(a.volume?0:last);
+function start(){get('song').textContent=rows[i].querySelector('.name').textContent;a.play().catch(e=>{if(e.name!=='AbortError')get('song').textContent='Preview unavailable'})}
+get('play').onclick=()=>a.paused?start():a.pause();
+const toggle=get('toggle'), menu=get('socials'), rows=[...document.querySelectorAll('.trigger')];
+function socials(open){toggle.setAttribute('aria-expanded',String(open));menu.hidden=!open}
+toggle.onclick=()=>socials(menu.hidden);
+document.addEventListener('click',e=>{if(!toggle.contains(e.target))socials(false)});
+document.addEventListener('focusin',e=>{if(!menu.contains(e.target)&&e.target!==toggle)socials(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){socials(false);toggle.focus()}});
+const tracks=rows.map(row=>row.closest('.track'));
+const size=10;let pages=Math.max(1,Math.ceil(tracks.length/size));
+let current=0;
+function showPage(index){
+ current=Math.max(0,Math.min(index,pages-1));
+ tracks.forEach((el,j)=>el.hidden=Math.floor(j/size)!==current);
+ get('backPage').disabled=current===0;
+ get('forwardPage').disabled=current===pages-1;
+ get('pageCount').textContent=(current+1)+' / '+pages;
+ document.querySelector('.catalog').scrollTop=0;
+}
+get('backPage').onclick=()=>showPage(current-1);
+get('forwardPage').onclick=()=>showPage(current+1);
+showPage(0);
 
-          </div>
+const key='pc-copy-v1', editor=get('editor'), form=get('draftForm');
+let copy=window.pageCopy;
+try{const draft=JSON.parse(localStorage.getItem(key));if(draft){
+ copy={...window.pageCopy,...draft};
+ if(copy.about==="I make loops. Sometimes they turn into beats.\n\nExpect northern neo-soul, hip hop and the occasional appearance of my dulcet Mancunian tones.\n\nYou’ll usually find me on Twitch, chopping samples or trying to remember when I was good at games.")copy.about=window.pageCopy.about;
+ if(copy.contact==="Beat licences, custom work\nor just a hello.")copy.contact=window.pageCopy.contact;
+}}catch{}
 
-        </div>
-      </section>
-    </main>
+let pics={},working=false;
+const pagesWithArt=['about','contact'];
+function imagesFor(data,k){return (data[k+'Pics']??[]).filter(p=>!['school.webp','portrait.webp'].includes(p.src))}
+function drawPictures(k){
+ const list=get(k+'List');list.replaceChildren();
+ pics[k].forEach((pic,n)=>{
+ const item=document.createElement('div');item.className='pic';
+ const img=new Image();img.src=pic.src;img.alt=pic.alt;
+ const alt=document.createElement('input');alt.placeholder='Picture description';alt.value=pic.alt;alt.setAttribute('aria-label',k+' picture '+(n+1)+' description');alt.oninput=()=>pic.alt=alt.value;
+ item.append(img,alt);
+ function action(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{fn();drawPictures(k)};item.append(b)}
+ if(n)action('move up',()=>pics[k].splice(n-1,0,...pics[k].splice(n,1)));
+ action('remove',()=>pics[k].splice(n,1));list.append(item)
+ });
 
-    
-    <div class="corner-link-wrap" id="join-flyout">
-      <button class="join-eye-toggle" type="button" aria-label="Open the PHUNK CULT invitation" aria-expanded="false" aria-controls="join-flyer">
-        <span class="join-eye-mark" aria-hidden="true">
-          <img src="assets/eye-single.svg" alt="" />
-          <img src="assets/eye-single.svg" alt="" />
-          <img src="assets/eye-single.svg" alt="" />
-          <img src="assets/eye-single.svg" alt="" />
-        </span>
-      </button>
-      <section class="join-flyer" id="join-flyer" aria-hidden="true">
-        <button class="join-flyer-close" type="button" aria-label="Close invitation">×</button>
-        <p class="join-flyer-kicker">YOU'VE FOUND YOUR PEOPLE</p>
-        <h2>Join the<br><span>Phunk Cult.</span></h2>
-        <p class="join-flyer-copy">GOOD MUSIC. GOOD PEOPLE. NO RULES.</p>
-        <a id="discord-link" class="join-flyer-cta" href="https://discord.com/" target="_blank" rel="noopener noreferrer"><span class="join-flyer-cta-label">GET INVOLVED</span><svg class="join-flyer-discord" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.3a18.2 18.2 0 0 0-4.5-1.4l-.6 1.2a16.7 16.7 0 0 0-5.2 0l-.6-1.2a18.2 18.2 0 0 0-4.5 1.4C1.5 9.5.7 13.6 1.1 17.6a18.3 18.3 0 0 0 5.5 2.8l1.2-1.9-1.9-.9.5-.4c3.7 1.7 7.7 1.7 11.3 0l.5.4-1.9.9 1.2 1.9a18.3 18.3 0 0 0 5.5-2.8c.5-4.6-.8-8.7-3.3-12.3ZM8.7 14.7c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2Zm6.6 0c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2Z"/></svg></a>
-        <p class="join-flyer-foot">PHUNK CULT · THE MOVEMENT</p>
-      </section>
-    </div>
+}
+async function readPicture(file){
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Use a JPG, PNG or WebP image.');
+ const img=await createImageBitmap(file);
+ const scale=Math.min(1,1440/Math.max(img.width,img.height));
+ const canvas=document.createElement('canvas');
+ canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+ canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);img.close();
+ return {src:canvas.toDataURL('image/webp',.87),alt:''}
+}
+for(const k of pagesWithArt){
+ const input=get(k+'Files');
+ input.onchange=async()=>{
+ if(working)return;working=true;
+ const controls=[...form.querySelectorAll('button,input[type=file]')];controls.forEach(b=>b.disabled=true);
+ const msg=get(k+'Msg');msg.textContent='Preparing pictures…';
+ try{
+ const added=[];
+ for(const file of input.files)added.push(await readPicture(file));
+ pics[k].push(...added);msg.textContent='';
+ }catch(e){msg.textContent='Could not open that picture. Try a JPG, PNG or WebP.'}
+ finally{input.value='';controls.forEach(b=>b.disabled=false);working=false;drawPictures(k)}
+ }
+}
 
-    <div class="share-widget">
-      <div id="share-menu" class="share-menu hidden" aria-label="Share this site">
-        <div class="share-menu-head">
-          <span class="join-eye-mark share-eye-mark" aria-hidden="true">
-            <img src="assets/eye-single.svg" alt="" />
-            <img src="assets/eye-single.svg" alt="" />
-            <img src="assets/eye-single.svg" alt="" />
-            <img src="assets/eye-single.svg" alt="" />
-          </span>
-          <span><strong>PHUNK CULT</strong><small>SPREAD THE WORD</small></span>
-        </div>
-        <a id="share-facebook" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8z"/></svg><span>Facebook</span></a>
-        <a id="share-x" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.3-8.4L1.8 2h6.5l4.5 6.8zm-1.1 18h1.7L7.3 3.9H5.5z"/></svg><span>X</span></a>
-        <a id="share-whatsapp" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9 9 0 0 1-4.6-1.3l-.3-.2-3.5.9.9-3.4-.2-.4A9 9 0 1 1 12 21Zm5-6.7c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a7.4 7.4 0 0 1-2.2-1.4 8.3 8.3 0 0 1-1.5-1.9c-.2-.3 0-.5.1-.7l.5-.6.2-.5c.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a11.2 11.2 0 0 0 4.3 3.8c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.8-.7 2.1-1.4s.3-1.3.2-1.4-.2-.2-.5-.3Z"/></svg><span>WhatsApp</span></a>
-        <a id="share-telegram" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.8 3.2-3.3 17.1c-.2 1.2-.9 1.5-1.9.9l-5.2-3.8-2.5 2.4c-.3.3-.5.5-1 .5l.4-5.3 9.7-8.8c.4-.4-.1-.6-.6-.2L5.4 13.6.3 12c-1.1-.3-1.1-1 .2-1.5L20.4 2.9c.9-.3 1.7.2 1.4 1.3Z"/></svg><span>Telegram</span></a>
-        <a id="share-reddit" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.8 3.2a1.8 1.8 0 1 0 1.7 2.2l2.6.6-.9 3.5a9.4 9.4 0 0 0-12.4 0l-1.1-1a1.9 1.9 0 1 0-1 1.1l1.2 1.1a5.2 5.2 0 0 0-.9 2.9c0 3.4 3.6 6.2 8 6.2s8-2.8 8-6.2a5.2 5.2 0 0 0-.9-2.9l1-3.9a.8.8 0 0 0-.6-1l-3.9-.9a1.8 1.8 0 0 0-1.7-1.7ZM9 13.1a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm6.2 3.3a5.1 5.1 0 0 1-6.4 0 .6.6 0 0 1 .8-.9 3.9 3.9 0 0 0 4.8 0 .6.6 0 1 1 .8.9Zm-.2-3.3a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Z"/></svg><span>Reddit</span></a>
-        <a id="share-linkedin" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4ZM3.3 9h3.8v12H3.3zm6.2 0h3.6v1.6h.1a4 4 0 0 1 3.6-2c3.9 0 4.6 2.5 4.6 5.7V21h-3.8v-5.9c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V21H9.5z"/></svg><span>LinkedIn</span></a>
-        <button type="button" id="share-copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg><span>Copy link</span></button>
-      </div>
-      <button type="button" id="share-toggle" class="share-toggle" aria-label="Share this site" title="Share" aria-expanded="false" aria-controls="share-menu">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.7"/><circle cx="6" cy="12" r="2.7"/><circle cx="18" cy="19" r="2.7"/><path d="m8.4 10.7 7.2-4.3M8.4 13.3l7.2 4.3"/></svg>
-      </button>
-    </div>
+function formData(){return {...Object.fromEntries(new FormData(form)),aboutPics:pics.about,contactPics:pics.contact}}
 
-    <div class="player-spacer" aria-hidden="true"></div>
+function applyCopy(){
+ for(const k of pagesWithArt){
+ const g=get(k+'Gallery');g.replaceChildren();
+ for(const p of imagesFor(copy,k)){const img=new Image();img.alt=p.alt;img.src=p.src;g.append(img)}
+ }
 
-    <footer class="player" id="player" aria-label="Now playing">
-      <input
-        id="seek"
-        class="seek"
-        type="range"
-        min="0"
-        max="1000"
-        value="0"
-        step="1"
-        aria-label="Seek"
-      />
+ get('aboutText').textContent=copy.about;
+ get('contactText').textContent=copy.contact;
+ get('mail').href='mailto:'+encodeURIComponent(copy.email).replace('%40','@')+'?subject=PHUNK%20CULT';
+ get('mailLabel').textContent=copy.label==='get in touch'?'email directly':copy.label;
+}
+applyCopy();
+function openEditor(){
+ for(const k of pagesWithArt){pics[k]=imagesFor(copy,k).map(p=>({...p}));drawPictures(k)}
 
-      <div class="player-now">
-        <img id="np-art" class="np-art" src="assets/album-art/art-1.svg" alt="" width="40" height="40" />
-        <div class="np-meta">
-          <div id="np-title" class="np-title">Nightshift</div>
-          <div id="np-artist" class="np-artist">Strange Soul</div>
-        </div>
-      </div>
+ Object.keys(window.pageCopy).forEach(k=>form.elements.namedItem(k).value=copy[k]);
+ get('status').textContent='';
+ editor.showModal()
+}
+editor.oncancel=e=>{if(working)e.preventDefault()};editor.onclose=()=>{if(location.hash==='#edit')location.hash='#about'};
+get('cancelEdit').onclick=()=>editor.close();
+form.onsubmit=e=>{
+ e.preventDefault();
+ if(working)return;const data=formData();
+ try{localStorage.setItem(key,JSON.stringify(data))}catch{get('status').textContent='Browser storage unavailable. Use download copy to keep this draft.';return}
+ copy=data;applyCopy();editor.close()
+};
+get('exportDraft').onclick=()=>{
+ if(!form.reportValidity())return;
+ const file=new Blob([JSON.stringify(formData(),null,2)],{type:'application/json'});
+ const link=document.createElement('a');link.href=URL.createObjectURL(file);link.download='phunk-cult-pages.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+};
+function route(){
+ if(location.hash==='#edit'){openEditor();return}
+ if(editor.open)editor.close();
 
-      <div class="player-controls">
-        <button type="button" id="btn-shuffle" class="ctrl ctrl-ghost" aria-label="Shuffle" aria-pressed="false">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M16 3h5v5" /><path d="M4 20 21 3" /><path d="M21 16v5h-5" /><path d="M15 15l6 6" /><path d="M4 4l5 5" />
-          </svg>
-        </button>
-        <button type="button" id="btn-prev" class="ctrl" aria-label="Previous track">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-            <path d="M5 5h2.6v14H5zm4 7 10 7V5z" />
-          </svg>
-        </button>
-        <button type="button" id="btn-play" class="ctrl ctrl-play" aria-label="Play">
-          <svg id="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-            <path d="M8 5v14l11-7z" />
-          </svg>
-          <svg id="icon-pause" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-            <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
-          </svg>
-        </button>
-        <button type="button" id="btn-next" class="ctrl" aria-label="Next track">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-            <path d="M16.4 5H19v14h-2.6zM5 19l10-7L5 5z" />
-          </svg>
-        </button>
-        <button type="button" id="btn-repeat" class="ctrl ctrl-ghost" aria-label="Repeat" aria-pressed="false">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M17 2l4 4-4 4" /><path d="M3 11V9a3 3 0 0 1 3-3h15" /><path d="M7 22l-4-4 4-4" /><path d="M21 13v2a3 3 0 0 1-3 3H3" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="player-right">
-        <span class="time"><span id="time-current">0:00</span> / <span id="time-total">0:00</span></span>
-        <div class="player-volume">
-          <input
-            id="volume"
-            class="volume"
-            type="range"
-            min="0"
-            max="1"
-            step="0.01"
-            value="0.85"
-            aria-label="Volume"
-          />
-          <button type="button" id="btn-mute" class="ctrl ctrl-ghost" aria-label="Mute">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1-3.29-2.5-4.03v8.05c1.5-.74 2.5-2.26 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </footer>
-
-    <audio id="audio" preload="metadata"></audio>
-
-    <script src="js/tracks.js?v=20261206-bandcamp"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/supabase-config.js?v=20261205-vault-manager"></script>
-    <script>
-    (() => {
-      const tagline = document.querySelector(".site-brand .brand-tagline");
-      if (!tagline) return;
-      const tracks = [{"title":"Waves","emoji":"🌊","artist":"J Dilla"},{"title":"Time: The Donut of the Heart","emoji":"🍩","artist":"J Dilla"},{"title":"Donuts (Outro)","emoji":"🍩","artist":"J Dilla"},{"title":"Last Donut of the Night","emoji":"🌙","artist":"J Dilla"},{"title":"Love","emoji":"❤️","artist":"J Dilla"},{"title":"Stop","emoji":"🛑","artist":"J Dilla"},{"title":"So Far to Go","emoji":"☀️","artist":"J Dilla"},{"title":"Workinonit","emoji":"⚙️","artist":"J Dilla"},{"title":"Light My Fire","emoji":"🔥","artist":"J Dilla"},{"title":"The New","emoji":"✨","artist":"J Dilla"},{"title":"The Diff'rence","emoji":"🔀","artist":"J Dilla"},{"title":"Two Can Win","emoji":"🏆","artist":"J Dilla"},{"title":"Don't Cry","emoji":"💧","artist":"J Dilla"},{"title":"Airworks","emoji":"☁️","artist":"J Dilla"},{"title":"The Factory","emoji":"🏭","artist":"J Dilla"},{"title":"Glazed","emoji":"🍩","artist":"J Dilla"},{"title":"U-Love","emoji":"❤️","artist":"J Dilla"},{"title":"Hi.","emoji":"👋","artist":"J Dilla"},{"title":"Bye.","emoji":"👋","artist":"J Dilla"},{"title":"Gobstopper","emoji":"🍬","artist":"J Dilla"},{"title":"Electric Relaxation","emoji":"💡","artist":"A Tribe Called Quest"},{"title":"Bonita Applebum","emoji":"🍎","artist":"A Tribe Called Quest"},{"title":"Can I Kick It?","emoji":"👟","artist":"A Tribe Called Quest"},{"title":"Award Tour","emoji":"🏆","artist":"A Tribe Called Quest"},{"title":"Jazz (We've Got)","emoji":"🎷","artist":"A Tribe Called Quest"},{"title":"Buggin' Out","emoji":"🐛","artist":"A Tribe Called Quest"},{"title":"Check the Rhime","emoji":"🎤","artist":"A Tribe Called Quest"},{"title":"Scenario","emoji":"🎬","artist":"A Tribe Called Quest"},{"title":"Find a Way","emoji":"🧭","artist":"A Tribe Called Quest"},{"title":"Oh My God","emoji":"🙌","artist":"A Tribe Called Quest"},{"title":"Midnight","emoji":"🌙","artist":"A Tribe Called Quest"},{"title":"Excursions","emoji":"🗺️","artist":"A Tribe Called Quest"},{"title":"Butter","emoji":"🧈","artist":"A Tribe Called Quest"},{"title":"Verses from the Abstract","emoji":"🎨","artist":"A Tribe Called Quest"},{"title":"The Chase, Part II","emoji":"🏃","artist":"A Tribe Called Quest"},{"title":"Steve Biko (Stir It Up)","emoji":"🥄","artist":"A Tribe Called Quest"},{"title":"Stressed Out","emoji":"💭","artist":"A Tribe Called Quest"},{"title":"1nce Again","emoji":"🔁","artist":"A Tribe Called Quest"},{"title":"The Space Program","emoji":"🚀","artist":"A Tribe Called Quest"},{"title":"We the People....","emoji":"🌍","artist":"A Tribe Called Quest"},{"title":"Brown Sugar","emoji":"🌿","artist":"D'Angelo"},{"title":"Devil's Pie","emoji":"😈","artist":"D'Angelo"},{"title":"Send It On","emoji":"🕊️","artist":"D'Angelo"},{"title":"Feel Like Makin' Love","emoji":"❤️","artist":"D'Angelo"},{"title":"Spanish Joint","emoji":"🎸","artist":"D'Angelo"},{"title":"Really Love","emoji":"❤️","artist":"D'Angelo"},{"title":"Lady","emoji":"🌹","artist":"D'Angelo"},{"title":"Cruisin'","emoji":"🚗","artist":"D'Angelo"},{"title":"Me and Those Dreamin' Eyes of Mine","emoji":"💭","artist":"D'Angelo"},{"title":"Alright","emoji":"☀️","artist":"D'Angelo"},{"title":"Jonz in My Bonz","emoji":"🦴","artist":"D'Angelo"},{"title":"Smooth","emoji":"🌊","artist":"D'Angelo"},{"title":"Shit, Damn, Motherfucker","emoji":"💥","artist":"D'Angelo"},{"title":"Chicken Grease","emoji":"🍗","artist":"D'Angelo"},{"title":"The Root","emoji":"🌱","artist":"D'Angelo"},{"title":"Africa","emoji":"🌍","artist":"D'Angelo"},{"title":"One Mo'Gin","emoji":"🔁","artist":"D'Angelo"},{"title":"Untitled (How Does It Feel)","emoji":"🌙","artist":"D'Angelo"},{"title":"Sugah Daddy","emoji":"🍬","artist":"D'Angelo"},{"title":"Betray My Heart","emoji":"💔","artist":"D'Angelo"},{"title":"One Beer","emoji":"🍺","artist":"MF DOOM"},{"title":"Deep Fried Frenz","emoji":"🍟","artist":"MF DOOM"},{"title":"Rhinestone Cowboy","emoji":"💎","artist":"Madvillain (MF DOOM & Madlib)"},{"title":"Hoe Cakes","emoji":"🥞","artist":"MF DOOM"},{"title":"Doomsday","emoji":"🌈","artist":"MF DOOM"},{"title":"Figaro","emoji":"🎭","artist":"Madvillain (MF DOOM & Madlib)"},{"title":"Accordion","emoji":"🪗","artist":"Madvillain (MF DOOM & Madlib)"},{"title":"Rapp Snitch Knishes","emoji":"🥟","artist":"MF DOOM"},{"title":"Beef Rapp","emoji":"🥩","artist":"MF DOOM"},{"title":"Potholderz","emoji":"🧤","artist":"MF DOOM"},{"title":"Kon Karne","emoji":"🌶️","artist":"MF DOOM"},{"title":"Guinnesses","emoji":"🍺","artist":"MF DOOM"},{"title":"Kon Queso","emoji":"🧀","artist":"MF DOOM"},{"title":"Vomitspit","emoji":"💥","artist":"MF DOOM"},{"title":"Gas Drawls","emoji":"⛽","artist":"MF DOOM"},{"title":"Rhymes Like Dimes","emoji":"🪙","artist":"MF DOOM"},{"title":"Red and Gold","emoji":"🏅","artist":"MF DOOM"},{"title":"The Finest","emoji":"✨","artist":"MF DOOM"},{"title":"Tick, Tick...","emoji":"⏰","artist":"MF DOOM"},{"title":"Go with the Flow","emoji":"🌊","artist":"MF DOOM"}];
-      let previous = -1;
-      try { previous = Number(sessionStorage.getItem("phunk-track-tagline") ?? -1); } catch {}
-      const choices = tracks.map((_, i) => i).filter(i => i !== previous);
-      const index = choices[Math.floor(Math.random() * choices.length)];
-      const track = tracks[index];
-      tagline.textContent = (/love/i.test(track.title) ? "❤️" : track.emoji) + " " + track.title.toUpperCase();
-      tagline.title = track.artist;
-      try { sessionStorage.setItem("phunk-track-tagline", String(index)); } catch {}
-    })();
-    </script>
-    <script src="js/app.js?v=20261216-vault-restored"></script>
-    <script>
-      (() => {
-        const avatar = document.querySelector(".avatar");
-        if (!avatar) return;
-        let clicks = 0;
-        let resetTimer;
-        const launchNyan = () => {
-          const flight = document.createElement("div");
-          flight.className = "nyan-flight";
-          flight.setAttribute("aria-hidden", "true");
-          flight.innerHTML = '<span class="nyan-bubble">Đụ má</span><img src="assets/johnmoogif.gif" alt="">';
-          document.body.appendChild(flight);
-          // Animate from one viewport edge to the other using measured pixel positions.
-          const flightWidth = flight.getBoundingClientRect().width;
-          const viewportWidth = document.documentElement.clientWidth;
-          flight.style.left = `-${flightWidth}px`;
-          const travel = flight.animate(
-            [{ left: `-${flightWidth}px` }, { left: `${viewportWidth + flightWidth}px` }],
-            { duration: 12000, easing: "linear", fill: "forwards" }
-          );
-          travel.addEventListener("finish", () => flight.remove(), { once: true });
-        };
-        const countClick = () => {
-          clicks += 1;
-          clearTimeout(resetTimer);
-          if (clicks >= 4) {
-            clicks = 0;
-            launchNyan();
-          } else {
-            resetTimer = setTimeout(() => { clicks = 0; }, 1800);
-          }
-        };
-        avatar.addEventListener("click", countClick);
-        avatar.addEventListener("keydown", event => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            countClick();
-          }
+ const page=location.hash==='#connect'?'contact':['#beats','#about','#contact'].includes(location.hash)?location.hash.slice(1):'home';
+ document.querySelectorAll('section').forEach(el=>el.hidden=el.id!==page);
+ document.querySelectorAll('nav>a').forEach(el=>{if(el.hash==='#'+page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
+ document.title='PHUNK CULT'+(page==='home'?'':' — '+page.toUpperCase());
+ const inbox=get('inbox');
+ inbox.hidden=page!=='contact';
+ if(!inbox.hidden){
+  if(!inbox.src)inbox.src='after-hours/inbox.webp';
+  initChallenge()
+ }
+ const room=get('room');
+ room.hidden=page!=='about';
+ if(!room.hidden && !room.srcset){
+  room.sizes='100vw';
+  room.srcset='after-hours/about-hd.webp 1920w, after-hours/about-4k.webp 3840w';
+  room.src='after-hours/about-hd.webp';
+ }
+ get(page).scrollTop=0;socials(false);window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',()=>{
+ if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches||location.hash==='#edit'||editor.open){route();return}
+ document.startViewTransition(route);
+});route();
+get('copy').onclick=async()=>{const email=copy.email;try{await navigator.clipboard.writeText(email);get('copy').textContent='copied';setTimeout(()=>get('copy').textContent='copy email',1800)}catch{get('copy').textContent=email}};
+function syncRows(){
+ rows.forEach((row,j)=>{const on=i===j&&!a.paused;row.parentElement.classList.toggle('active',i===j);row.querySelector('path').setAttribute('d',on?'M5 4h5v16H5zM14 4h5v16h-5z':'M6 3v18l15-9z');row.setAttribute('aria-label',(on?'Pause ':'Play ')+row.innerText.replaceAll('\n',' '))})
+}
+const catalog=document.querySelector('.catalog'),note=document.querySelector('.note');
+const clockText=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+function displayTime(){get('clock').textContent=clockText(a.currentTime||0);seek.value=a.currentTime||0}
+a.ontimeupdate=displayTime;
+a.ondurationchange=()=>{if(Number.isFinite(a.duration)){seek.max=a.duration;get('duration').textContent=clockText(a.duration)}};
+function selectTrack(n){
+ i=n;const track=tracks[i];if(!track)return;
+ a.src=track.querySelector('.fetch').href;
+ get('art').src=rows[i].querySelector('img').src;
+ get('song').textContent=rows[i].querySelector('.name').textContent;
+ const seconds=Number(track.dataset.duration)||0;
+ get('duration').textContent=clockText(seconds);seek.max=seconds||1;displayTime();syncRows()
+}
+function choose(j){if(!rows.length)return;if(i!==j)selectTrack(j);start();syncRows()}
+function skip(delta){if(!rows.length)return;const j=(i+delta+rows.length)%rows.length;showPage(Math.floor(j/size));choose(j)}
+get('prev').onclick=()=>skip(-1);get('next').onclick=()=>skip(1);
+a.onended=()=>{if(i+1<rows.length)skip(1)};
+a.onerror=()=>{get('song').textContent='Audio unavailable'};
+a.addEventListener('play',syncRows);a.addEventListener('pause',syncRows);
+let pending=null;
+const gate=get('gate'),password=get('pass'),feedback=get('gateStatus');
+get('unlock').onsubmit=async event=>{
+ event.preventDefault();
+ if(!pending)return;
+ if(password.value!==window.ROOTS_CONFIG?.downloadPassword){feedback.textContent='That password didn’t work.';password.select();return}
+ const link=pending,button=get('saveTrack');
+ button.disabled=true;feedback.textContent='Preparing download…';
+ try{
+ const response=await fetch(link.href);
+ if(!response.ok)throw Error();
+ const blob=await response.blob(),url=URL.createObjectURL(blob);
+ const save=document.createElement('a');
+ save.download=link.download;save.href=url;
+ if(gate.open&&pending===link){document.body.append(save);save.click();save.remove();gate.close()}
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+ }catch{feedback.textContent='Download failed. Please try again.'}
+ finally{button.disabled=false}
+};
+gate.onclose=()=>{pending=null;password.value='';feedback.textContent=''};
+get('closeGate').onclick=()=>gate.close();
+function addTrack(item){
+ const el=get('rowTemplate').content.firstElementChild.cloneNode(true);
+ const title=item.title||'Untitled',trigger=el.querySelector('.trigger'),link=el.querySelector('.fetch');
+ el.dataset.duration=item.duration_seconds||0;
+ el.querySelector('.name').textContent=title;
+ const meta=el.querySelectorAll('.meta span');
+ meta[0].textContent=item.bpm??'—';meta[1].textContent=item.musical_key||'—';
+ const urlPart=p=>p.split('/').map(encodeURIComponent).join('/');
+ const base=window.PHUNK_SUPABASE.url+'/storage/v1/object/public/';
+ const img=el.querySelector('img');img.loading='lazy';img.src=item.artwork_path?base+'artwork/'+urlPart(item.artwork_path):'after-hours/eye.svg';
+ img.onerror=()=>{img.onerror=null;img.src='after-hours/eye.svg'};
+ link.href=item.r2_preview_key?'https://pub-4daf879ada6d492f86a551bb08a39981.r2.dev/'+urlPart(item.r2_preview_key):base+'music/'+urlPart(item.audio_path);
+ link.download=title.replace(/[^a-z0-9 -]/gi,'')+' - PHUNK CULT'+(new URL(link.href).pathname.match(/\.(wav|mp3|flac|m4a|ogg|aiff?)$/i)?.[0]||'.mp3');
+ link.setAttribute('aria-label','Download '+title);
+ link.onclick=e=>{e.preventDefault();pending=link;get('gateTitle').textContent=title;gate.showModal();password.focus()};
+ const j=rows.length;trigger.onclick=()=>i===j&&!a.paused?a.pause():choose(j);
+ catalog.append(el);rows.push(trigger);tracks.push(el)
+}
+function controls(enabled){for(const id of ['prev','next','seek','play'])get(id).disabled=!enabled}
+async function loadMusic(){
+ controls(false);
+ try{
+ const {url,key}=window.PHUNK_SUPABASE;
+ const res=await fetch(url+'/rest/v1/tracks?select=id,title,duration_seconds,bpm,musical_key,audio_path,artwork_path,r2_preview_key&is_published=eq.true&order=sort_order.asc,created_at.desc',{headers:{apikey:key,...(key.startsWith("eyJ")?{Authorization:"Bearer "+key}:{})}});
+ if(!res.ok)throw Error();
+ const data=await res.json();
+ data.filter(item=>item.r2_preview_key||item.audio_path).forEach(addTrack);
+ pages=Math.max(1,Math.ceil(tracks.length/size));showPage(0);
+ if(!rows.length){note.textContent='No beats published yet.';get('song').textContent='off air';return}
+ note.textContent='';selectTrack(0);controls(true)
+ }catch{note.textContent='Couldn’t load the beats. Refresh to retry.';get('song').textContent='off air'}
+}
+const ready=loadMusic();
+get('evidence').onclick=async e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;await ready;if(!rows.length)return;const n=Math.max(0,rows.findIndex(r=>r.querySelector('.name').textContent.toUpperCase()==='THA SLIME'));showPage(Math.floor(n/size));choose(n)};
+function initChallenge(){
+ if(get('challengeScript'))return;
+ const s=document.createElement('script');s.id='challengeScript';s.src='https://challenges.cloudflare.com/turnstile/v0/api.js';s.async=true;
+ s.onerror=()=>{document.querySelector('.form-status').textContent='Security check unavailable. Try the email link below.';s.remove()};
+ document.head.append(s)
+}
+const contactForm=get('contact-form');
+  if (contactForm) {
+    const status = contactForm.querySelector(".form-status");
+    const button = contactForm.querySelector('button[type="submit"]');
+    contactForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+      const label = button.textContent;
+      button.disabled = true;
+      button.textContent = "Sending...";
+      status.textContent = "Sending your message...";
+      try {
+        const settings = window.PHUNK_SUPABASE;
+        const data = Object.fromEntries(new FormData(contactForm));
+        if (!data["cf-turnstile-response"]) {
+          status.textContent = "Please complete the security check and try again.";
+          return;
+        }
+        const response = await fetch(settings.url + "/functions/v1/send-contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", apikey: settings.key },
+          body: JSON.stringify({ name: data.name, email: data.email, message: data.message, _honey: data._honey, token: data["cf-turnstile-response"] })
         });
-      })();
-    </script>
-  <script>
-(() => {
-  const brand = document.querySelector(".site-brand");
-  let rain, timer, keys = "", lastKey = 0, taps = 0, lastTap = 0;
-  function stopRain() { clearTimeout(timer); rain?.remove(); rain = null; }
-  function reveal() {
-    stopRain();
-    // Reserved for the original secret beat when it is ready.
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    rain = document.createElement("div");
-    rain.className = "doom-rain";
-    rain.setAttribute("aria-hidden", "true");
-    document.body.appendChild(rain);
-    for (let i = 0; i < 22; i++) {
-      const img = document.createElement("img");
-      img.src = "assets/doom.png"; img.alt = "";
-      img.style.width = (32 + Math.floor(Math.random()*4)*16) + "px";
-      img.style.left = Math.random()*100 + "%";
-      rain.appendChild(img);
-      img.animate([{transform:"translate(-50%, -120px)"},{transform:"translate(-50%, calc(100vh + 120px))"}], {duration:2800+Math.random()*1800,delay:Math.random()*1000,easing:"linear",fill:"both"});
-    }
-    timer = setTimeout(stopRain, 5700);
+        if (response.status === 429) {
+          status.textContent = "Too many messages. Please try again in 15 minutes.";
+          return;
+        }
+        const result = await response.json();
+        if (!response.ok || result.success !== true) throw new Error(result.error || "Unable to send message.");
+        contactForm.reset();
+        status.textContent = "Message sent — thanks for getting in touch!";
+      } catch (error) {
+        status.textContent = "Unable to send your message. Please try again.";
+        console.error("Contact submission failed", error);
+      } finally {
+        if (window.turnstile) try{window.turnstile.reset()}catch{}
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
   }
-  document.addEventListener("keydown", e => {
-    if (e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input, textarea, select, [contenteditable], dialog, .download-modal")) return;
-    if (e.key === "Escape") { stopRain(); return; }
-    if (e.key.length !== 1) return;
-    const now = Date.now();
-    if (now-lastKey > 1800) keys = "";
-    lastKey = now;
-    keys = (keys+e.key.toUpperCase()).slice(-4);
-    if (keys === "DOOM") { keys = ""; reveal(); }
-  });
-  brand?.addEventListener("click", e => {
-    if (!matchMedia("(pointer: coarse)").matches || e.detail === 0 || e.ctrlKey || e.metaKey) return;
-    e.preventDefault();
-    const now = Date.now();
-    taps = now-lastTap > 1800 ? 1 : taps+1;
-    lastTap = now;
-    if (taps === 5) { taps = 0; reveal(); }
-  });
-})();
-</script></body>
-</html>
+
+
+</script></body></html>
