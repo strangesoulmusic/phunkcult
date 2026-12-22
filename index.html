@@ -23,7 +23,7 @@
 a,button{color:inherit;text-decoration:none;cursor:pointer}button{background:none;border:none;padding:0;font:inherit}button:hover,a:hover{color:var(--gold)}svg{display:block;width:24px;fill:currentColor}
 main{position:relative;isolation:isolate;flex:1;display:flex;flex-direction:column;background:#060607;overflow:hidden}
 main:before,main:after{content:"";position:absolute;inset:0;z-index:-1}
-main:before{left:14%;background:url(assets/after-hours/night.webp) 40% center/cover}
+main:before{left:14%;background:var(--home-picture,url(assets/after-hours/night.webp)) 40% center/cover}
 main:after{background:linear-gradient(90deg,#060607 14%,rgba(6,6,7,.94) 21%,rgba(6,6,7,.68) 34%,transparent 61%),linear-gradient(#020207bd,transparent 25%,transparent 84%,#06060777)}
 header,nav,.brand,footer,.info,.controls,.progress,.volume{display:flex;align-items:center}
 header{justify-content:space-between;padding:30px var(--pad)}.brand{gap:13px;font-size:23px;letter-spacing:-1.3px}.brand svg{width:48px}.ring{animation:colour 4s linear infinite}.r1{animation-delay:-.6s}.r2{animation-delay:-1.2s}.r3{animation-delay:-1.8s}@keyframes colour{0%,100%{fill:#e76f82}20%{fill:#f0a56a}40%{fill:#fdb515}60%{fill:#86cd9c}80%{fill:#81cfd4}90%{fill:#a0a1e8}}
@@ -370,7 +370,7 @@ body:has(#socials:not([hidden])) main:after{background:linear-gradient(90deg,#06
 *{scrollbar-width:thin;scrollbar-color:#fffde052 #090909}
 #beats{width:min(46%,760px);padding-right:1vw}
 body:has(#beats:not([hidden])) main{background:#0d1b2c}
-main:has(#beats:not([hidden])):before{inset:0;background:url(assets/after-hours/deck.webp) right center/contain no-repeat;mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}
+main:has(#beats:not([hidden])):before{inset:0;background:var(--beats-picture,url(assets/after-hours/deck.webp)) right center/contain no-repeat;mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}
 body:has(#beats:not([hidden])) main:after{background:linear-gradient(90deg,#04080dfa,#050912d6 30%,transparent 55%),linear-gradient(#04081285,transparent 15%)}
 #beats h1{margin-bottom:18px}
 .find{width:100%;display:flex;align-items:center;gap:10px;margin-bottom:17px}
@@ -489,6 +489,11 @@ footer{--bars:26px;position:relative;border-top:var(--bars) solid transparent}
   color:#fffde0;font:700 11px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;
   letter-spacing:-.025em;white-space:nowrap
 }
+#home p,#socials p{white-space:pre-line}
+main a[hidden]{display:none!important}
+#socials .networks a svg:last-child{flex-shrink:0}
+#home h1,[data-page] h1,.networks a{overflow-wrap:anywhere;max-width:100%}
+.transmission span{overflow:hidden;text-overflow:ellipsis;max-width:80%}
 </style></head><body>
 <svg style="position:absolute;width:0;height:0"><defs>
 <path id="arrow" d="M4 5h15v15h-2V8.5L5 20.5 3.5 19 15.5 7H4Z"/>
@@ -537,21 +542,12 @@ footer{--bars:26px;position:relative;border-top:var(--bars) solid transparent}
               <p class="form-status" role="status" aria-live="polite"></p>
             </form>
 <div class="actions"><a id="mail"><span id="mailLabel"></span><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a><button id="copy" aria-live="polite">copy email</button></div></section></main>
-<dialog id="editor" aria-labelledby="editHeading"><form id="draftForm">
-<h2 id="editHeading">[edit pages.]</h2>
-<p>Save a draft in this browser. Download a copy to keep it or send it back for publication.</p>
-<div class="photos"><label>Additional About Me pictures<input id="aboutFiles" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><div id="aboutList"></div><output id="aboutMsg"></output></div><label>About me<textarea name="about" rows="5" required maxlength="8000"></textarea></label>
-<div class="photos"><label>Contact pictures<input id="contactFiles" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><div id="contactList"></div><output id="contactMsg"></output></div><label>Contact<textarea name="contact" rows="3" required maxlength="4000"></textarea></label>
-<label>Email<input name="email" type="email" required maxlength="254"></label>
-<label>Button text<input name="label" required maxlength="32"></label>
-<div class="actions"><button class="cta" type="submit">save &amp; preview</button><button type="button" id="exportDraft">download copy</button><button type="button" id="cancelEdit">cancel</button></div><output id="status"></output>
-</form></dialog>
 <dialog id="gate" aria-labelledby="gateTitle"><form id="unlock"><h2 id="gateTitle">[download.]</h2><div id="gateTrack"></div><label>vault password<input id="pass" required type="password" autocomplete="off"></label><div class="actions"><button id="saveTrack" class="cta">download</button><button type="button" id="closeGate">cancel</button></div><output id="gateStatus"></output></form></dialog><footer><div class="transmission" aria-hidden="true"><span>end of transmission.</span></div><div class=info><div class="record"><div class="vinyl"><div class="vinyl-label"></div></div><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="cover"><img id="art" alt="" src="assets/after-hours/eye.svg"></span></div><div><small>[phunk radio.]</small><strong id=song aria-live=polite>tuning in…</strong></div></div>
 <div class=controls><button id="shuffle" title="Shuffle" aria-label="Shuffle" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5h3c6 0 6 14 12 14h3m-3-3 3 3-3 3M3 19h3q2 0 4-4m4-6q2-4 4-4h3m-3-3 3 3-3 3"/></svg></button><button aria-label="Previous preview" id=prev><svg style="transform:rotate(180deg)" viewBox="0 0 24 24"><use href="#skip"/></svg></button><button id=play aria-label=Play><svg viewBox="0 0 24 24"><path id=icon d="M6 3v18l15-9z"/></svg></button><button id=next aria-label="Next preview"><svg viewBox="0 0 24 24"><use href="#skip"/></svg></button><button id="repeat" title="Repeat track" aria-label="Repeat track" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 12V9q0-4 4-4h13m-3-3 3 3-3 3M21 12v3q0 4-4 4H4m3-3-3 3 3 3"/></svg></button></div>
 <div class=progress><output id="seekHint" hidden></output><time id=clock>0:00</time><input aria-label="Track position" type=range id=seek min=0 max=30 step=.01 value=0><time id="duration">0:00</time></div>
 <div class=volume><button aria-label=Mute id=mute><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z"/><path id=waves stroke=currentColor fill=none stroke-width=2 d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><input type=range aria-label=Volume id=vol min=0 max=1 step=.01 value=.75></div></footer>
 <audio  preload=metadata></audio>
-<script src="js/supabase-config.js"></script><script src="js/tracks.js"></script><script src="assets/after-hours/content.js"></script><script>
+<script src="js/supabase-config.js"></script><script src="js/tracks.js"></script><script src="assets/after-hours/content.js"></script><script src="js/pages.js?v=1"></script><script>
 const a=document.querySelector('audio'), get=id=>document.getElementById(id), seek=get('seek'),vol=get('vol');
 let i=0,last=.75;a.volume=last;
 function render(){let on=!a.paused;document.body.classList.toggle('playing',on);get('icon').setAttribute('d',on?'M5 4h5v16H5zM14 4h5v16h-5z':'M6 3v18l15-9z');get('play').ariaLabel=on?'Pause':'Play'}
@@ -655,91 +651,87 @@ get('backPage').onclick=()=>showPage(current-1);
 get('forwardPage').onclick=()=>showPage(current+1);
 showPage(0);
 
-const key='pc-copy-v1', editor=get('editor'), form=get('draftForm');
-let copy=window.pageCopy;
-try{const draft=JSON.parse(localStorage.getItem(key));if(draft){
- copy={...window.pageCopy,...draft};
- if(copy.about==="I make loops. Sometimes they turn into beats.\n\nExpect northern neo-soul, hip hop and the occasional appearance of my dulcet Mancunian tones.\n\nYou’ll usually find me on Twitch, chopping samples or trying to remember when I was good at games.")copy.about=window.pageCopy.about;
- if(copy.contact==="Beat licences, custom work\nor just a hello.")copy.contact=window.pageCopy.contact;
-}}catch{}
-
-let pics={},working=false;
-const pagesWithArt=['about','contact'];
-function imagesFor(data,k){return (data[k+'Pics']??[]).filter(p=>!['school.webp','portrait.webp'].includes(p.src))}
-function drawPictures(k){
- const list=get(k+'List');list.replaceChildren();
- pics[k].forEach((pic,n)=>{
- const item=document.createElement('div');item.className='pic';
- const img=new Image();img.src=pic.src;img.alt=pic.alt;
- const alt=document.createElement('input');alt.placeholder='Picture description';alt.value=pic.alt;alt.setAttribute('aria-label',k+' picture '+(n+1)+' description');alt.oninput=()=>pic.alt=alt.value;
- item.append(img,alt);
- function action(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{fn();drawPictures(k)};item.append(b)}
- if(n)action('move up',()=>pics[k].splice(n-1,0,...pics[k].splice(n,1)));
- action('remove',()=>pics[k].splice(n,1));list.append(item)
- });
-
+const PC=window.PCpages;
+const preview=window.parent!==window&&new URLSearchParams(location.search).has('page-preview');
+let copy=PC.normal(),customGate=false;
+const socialList=document.querySelector('.networks');
+const builtIn=new Map(PC.networks.map((k,i)=>[k,socialList.children[i]]));
+function setLink(link,raw){
+ const address=PC.url(raw);
+ link.hidden=!address;
+ if(address)link.href=address;else link.removeAttribute('href')
 }
-async function readPicture(file){
- if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Use a JPG, PNG or WebP image.');
- const img=await createImageBitmap(file);
- const scale=Math.min(1,1440/Math.max(img.width,img.height));
- const canvas=document.createElement('canvas');
- canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
- canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);img.close();
- return {src:canvas.toDataURL('image/webp',.87),alt:''}
-}
-for(const k of pagesWithArt){
- const input=get(k+'Files');
- input.onchange=async()=>{
- if(working)return;working=true;
- const controls=[...form.querySelectorAll('button,input[type=file]')];controls.forEach(b=>b.disabled=true);
- const msg=get(k+'Msg');msg.textContent='Preparing pictures…';
- try{
- const added=[];
- for(const file of input.files)added.push(await readPicture(file));
- pics[k].push(...added);msg.textContent='';
- }catch(e){msg.textContent='Could not open that picture. Try a JPG, PNG or WebP.'}
- finally{input.value='';controls.forEach(b=>b.disabled=false);working=false;drawPictures(k)}
+function applyPages(data){
+ copy=PC.normal(data,preview);
+ for(const k of ['home','beats','about','contact','socials']){
+  get(k).querySelector('h1').textContent='['+copy[k+'Title']+'.]';
  }
-}
-
-function formData(){return {...Object.fromEntries(new FormData(form)),aboutPics:pics.about,contactPics:pics.contact}}
-
-function applyCopy(){
- for(const k of pagesWithArt){
- const g=get(k+'Gallery');g.replaceChildren();
- for(const p of imagesFor(copy,k)){const img=new Image();img.alt=p.alt;img.src=p.src;g.append(img)}
+ for(const k of ['home','socials'])get(k).querySelector('p').textContent=copy[k];
+ get('evidence').firstChild.nodeValue=copy.button+' ';
+ get('beatSearch').placeholder=copy.search;
+ get('gateTitle').textContent='['+copy.gateTitle+'.]';
+ get('pass').parentElement.firstChild.nodeValue=copy.gateLabel;
+ for(const k of ['about','contact']){
+  get(k+'Text').textContent=copy[k];
+  const gallery=get(k+'Gallery');gallery.replaceChildren();
+  for(const pic of copy[k+'Pics']){const img=new Image();img.alt=pic.alt;img.src=pic.src;gallery.append(img)}
  }
-
- get('aboutText').textContent=copy.about.replace(/\n+you can watch this happen live on twitch\.\s*$/i,'');
- get('contactText').textContent=copy.contact;
  get('mail').href='mailto:'+encodeURIComponent(copy.email).replace('%40','@')+'?subject=PHUNK%20CULT';
- get('mailLabel').textContent=copy.label==='get in touch'?'email directly':copy.label;
+ get('mailLabel').textContent=copy.label;
+ const send=get('contact-form').querySelector('button[type=submit]');
+ if(!send.disabled)send.textContent=copy.send;
+ document.querySelector('footer small').textContent='['+copy.player+'.]';
+ document.querySelector('.transmission span').textContent=copy.signoff;
+ setLink(document.querySelector('nav [aria-label="PHUNK RADIO"]'),copy.radio);
+ setLink(document.querySelector('.watch'),copy.twitch);
+ socialList.replaceChildren();
+ for(const k of copy.order){
+  const link=builtIn.get(k);if(!PC.url(copy[k]))continue;
+  setLink(link,copy[k]);link.querySelector('svg').nextSibling.nodeValue=copy[k+'Label']||k;socialList.append(link)
+ }
+ for(const item of copy.extra){
+  if(!item.url||!item.label)continue;
+  const l=document.createElement('a');l.target='_blank';l.rel='noopener noreferrer';l.href=item.url;
+  l.append(document.createTextNode(item.label),builtIn.get('twitch').lastElementChild.cloneNode(true));socialList.append(l)
+ }
+ for(const k of ['home','beats']){
+  const bg=copy[k+'BG'];const css=document.documentElement.style;
+  if(bg)css.setProperty('--'+k+'-picture','url("'+bg+'")');else css.removeProperty('--'+k+'-picture')
+ }
+ for(const [k,id] of [['contact','inbox'],['about','room'],['socials','tank']]){
+  const el=get(id),bg=copy[k+'BG'];
+  if(el.dataset.custom===(bg||'')||(!el.dataset.custom&&!bg))continue;
+  el.removeAttribute('srcset');el.removeAttribute('src');el.dataset.custom=bg;
+  if(bg)el.src=bg;
+  else if(!el.hidden){
+   if(id==='room'){el.srcset='assets/after-hours/about-hd.webp 1920w, assets/after-hours/about-4k.webp 3840w';el.src='assets/after-hours/about-hd.webp'}
+   else el.src='assets/after-hours/'+id+'.webp'
+  }
+ }
 }
-applyCopy();
-function openEditor(){
- for(const k of pagesWithArt){pics[k]=imagesFor(copy,k).map(p=>({...p}));drawPictures(k)}
-
- Object.keys(window.pageCopy).forEach(k=>form.elements.namedItem(k).value=copy[k]);
- get('status').textContent='';
- editor.showModal()
+function pageData(){
+ if(preview){
+  window.addEventListener('message',e=>{
+   if(e.origin!==location.origin||e.source!==parent||e.data?.type!=='pc-preview')return;
+   const page=e.data.page;
+   if(!['home','about','beats','contact','socials'].includes(page))return;
+   applyPages(e.data.content);
+   if(location.hash!=='#'+page)location.replace('#'+page)
+  });
+  parent.postMessage({type:'pc-ready'},location.origin);
+  document.addEventListener('click',e=>{if(e.target.closest('a[target],a[href^="mailto:"],.fetch')){e.preventDefault();e.stopPropagation()}},true);
+  get('contact-form').addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation()},true);
+  return Promise.resolve(true)
+ }
+ return PC.rpc('phunk_live_pages').then(state=>{
+  customGate=state.customGate;
+  if(state.revision)applyPages(state.content);
+  return true
+ }).catch(()=>false)
 }
-editor.oncancel=e=>{if(working)e.preventDefault()};editor.onclose=()=>{if(location.hash==='#edit')location.hash='#about'};
-get('cancelEdit').onclick=()=>editor.close();
-form.onsubmit=e=>{
- e.preventDefault();
- if(working)return;const data=formData();
- try{localStorage.setItem(key,JSON.stringify(data))}catch{get('status').textContent='Browser storage unavailable. Use download copy to keep this draft.';return}
- copy=data;applyCopy();editor.close()
-};
-get('exportDraft').onclick=()=>{
- if(!form.reportValidity())return;
- const file=new Blob([JSON.stringify(formData(),null,2)],{type:'application/json'});
- const link=document.createElement('a');link.href=URL.createObjectURL(file);link.download='phunk-cult-pages.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
-};
 function route(){
- if(location.hash==='#edit'){openEditor();return}
- if(editor.open)editor.close();
+ if(location.hash==='#edit'){location.replace('admin.html#pages');return}
+
 
  const page=location.hash==='#connect'?'contact':['#beats','#about','#contact','#socials'].includes(location.hash)?location.hash.slice(1):'home';
  document.querySelectorAll('section').forEach(el=>el.hidden=el.id!==page);
@@ -752,11 +744,11 @@ function route(){
  inbox.hidden=page!=='contact';
  if(!inbox.hidden){
   if(!inbox.src)inbox.src='assets/after-hours/inbox.webp';
-  initChallenge()
+  if(!preview)initChallenge()
  }
  const room=get('room');
  room.hidden=page!=='about';
- if(!room.hidden && !room.srcset){
+ if(!room.hidden && !room.srcset && !room.dataset.custom){
   room.sizes='100vw';
   room.srcset='assets/after-hours/about-hd.webp 1920w, assets/after-hours/about-4k.webp 3840w';
   room.src='assets/after-hours/about-hd.webp';
@@ -764,9 +756,10 @@ function route(){
  get(page).scrollTop=0;window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',()=>{
- if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches||location.hash==='#edit'||editor.open){route();return}
+ if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches||location.hash==='#edit'){route();return}
  document.startViewTransition(route);
 });route();
+const loadedPages=pageData();
 get('copy').onclick=async()=>{const email=copy.email;try{await navigator.clipboard.writeText(email);get('copy').textContent='✓ copied';get('copy').classList.add('copied');setTimeout(()=>{get('copy').textContent='copy email';get('copy').classList.remove('copied')},1800)}catch{get('copy').textContent=email}};
 function syncRows(){
  updateTitle();
@@ -797,7 +790,17 @@ const gate=get('gate'),password=get('pass'),feedback=get('gateStatus');
 get('unlock').onsubmit=async event=>{
  event.preventDefault();
  if(!pending)return;
- if(password.value!==window.ROOTS_CONFIG?.downloadPassword){feedback.textContent='That password didn’t work.';password.select();return}
+ if(preview||get('saveTrack').disabled)return;
+ const target=pending,phrase=password.value;
+ get('saveTrack').disabled=true;feedback.textContent='Checking…';
+ let valid=false;
+ try{
+  if(!await loadedPages)throw Error();
+  valid=customGate?await PC.rpc('phunk_gate_check',{phrase}):phrase===window.ROOTS_CONFIG?.downloadPassword;
+ }catch{feedback.textContent='Can’t check the password. Please retry.';return}
+ finally{get('saveTrack').disabled=false}
+ if(pending!==target||!gate.open)return;
+ if(!valid){feedback.textContent='That password didn’t work.';password.select();return}
  const link=pending,button=get('saveTrack');
  button.disabled=true;feedback.textContent='Preparing download…';
  try{

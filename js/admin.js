@@ -43,6 +43,7 @@
       }
       loginSection.hidden = true;
       dashboard.hidden = false;
+      window.mountPageEditor?.(client,session.user.id);
       await loadCatalogue();
     } catch {
       if (check === sessionCheck) loginStatus.textContent = "Unable to verify administrator access.";
@@ -620,6 +621,7 @@
       ++sessionCheck;
       dashboard.hidden = true;
       loginSection.hidden = false;
+      window.closePageEditor?.();
       catalogue = [];
       trackList.textContent = "";
     } else if (event === "SIGNED_IN" || event === "INITIAL_SESSION") {
@@ -628,4 +630,5 @@
   });
   refreshSession();
 })();
+
 

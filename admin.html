@@ -58,7 +58,7 @@
 #meter:indeterminate{background:var(--stripe);opacity:.65}
 #meter:indeterminate::-webkit-progress-bar{background:var(--stripe)}
 </style>
-</head>
+<link rel="stylesheet" href="css/pages.css?v=1"></head>
 <body class="admin-body"><main class="admin-shell">
     <a class="admin-back" href="./">← PHUNK CULT</a>
     <header class="admin-heading"><h1>[beat uploader.]</h1></header>
@@ -74,6 +74,41 @@
     </section>
     <section id="admin-dashboard" hidden>
       <div class="admin-toolbar"><button id="logout-button" class="admin-secondary" type="button">SIGN OUT</button></div>
+<div class="studio-switch" aria-label="Manage site">
+ <button id="toTracks" type="button">beats</button><button id="toPages" type="button">pages</button>
+</div>
+<section id="studio" hidden>
+ <div class="studio-actions">
+ <span id="edition"></span>
+ <button id="draft" type="button">save draft</button>
+ <button id="publish" type="button" disabled>save &amp; publish ↗</button>
+ </div>
+ <div id="studio-status" role="status"></div>
+ <div class="workspace">
+  <div class="desk">
+   <div class="tabs" id="pageTabs"></div>
+   <form id="pageForm"></form>
+   <details id="versions"><summary>history &amp; backups</summary>
+    <p>Load a version to preview it. Publishing creates a new version. The download password stays unchanged.</p>
+    <div id="history"></div>
+    <div class="stack"><button id="liveCopy">load live version</button><button id="factory">original design</button>
+    <button id="exportCopy">export draft</button><label>import draft<input id="importCopy" type="file" accept=".json,application/json"></label>
+    <button id="oldDraft" hidden>import old #edit draft</button></div>
+   </details>
+  </div>
+  <div class="proof">
+   <div class="sizes"><span>live preview</span><button id="desktopView" aria-pressed="true">desktop</button><button id="phoneView" aria-pressed="false">phone</button></div>
+   <div id="screen"><iframe title="Site preview" id="pagePreview"></iframe></div>
+   <p>Preview only. Changes go live when you publish. Drafts are saved in this browser.</p>
+  </div>
+ </div>
+ <dialog id="confirmPages">
+  <h2> [publish.] </h2>
+  <p id="changeList"></p>
+  <p>This updates phunkcult.com for everyone. Uploaded pictures will be public.</p>
+  <div class="stack"><button id="keepEditing">keep editing</button><button id="confirmLive">publish now ↗</button></div>
+ </dialog>
+</section>
       <section class="admin-panel">
         <h2><span id="editor-heading">ADD A NEW TRACK</span></h2>
         <form id="track-form" class="admin-form admin-grid">
@@ -118,7 +153,11 @@
   </dialog>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-config.js?v=20261205-vault-manager"></script>
-  <script src="js/admin.js?v=20261221-preview"></script>
+  <script src="assets/after-hours/content.js"></script>
+<script src="js/pages.js?v=1"></script>
+<script src="js/page-editor.js?v=1"></script>
+<script src="js/admin.js?v=20261222-pages"></script>
 </body>
 </html>
+
 
