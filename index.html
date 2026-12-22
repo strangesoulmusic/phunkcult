@@ -592,6 +592,24 @@ main a[hidden]{display:none!important}
 }
 
 @media(min-width:741px){.home-actions{display:contents}}
+@media(max-width:365px){
+ footer{padding-inline:2.5vw;column-gap:0}
+ footer .info{gap:5px}
+ footer .info small{font-size:11px}
+ footer .controls button{width:32px}
+ footer .controls #play{width:36px;height:36px}
+ .trigger{grid-template-columns:14px 38px minmax(0,1fr);column-gap:7px}
+ .trigger .cover{width:38px;height:38px}
+ .meta{margin-left:66px;gap:6px}
+ .meta span+span{padding-left:6px}
+}
+@media(max-width:740px){
+ .info>div:last-child{flex:1}
+ #song{letter-spacing:0}
+ #home .home-actions{flex-shrink:0}
+ .meta span:first-child:empty:after{content:none}
+ #beats[hidden] .meta span:after{content:none}
+}
 </style></head><body>
 <svg style="position:absolute;width:0;height:0"><defs>
 <path id="arrow" d="M4 5h15v15h-2V8.5L5 20.5 3.5 19 15.5 7H4Z"/>
