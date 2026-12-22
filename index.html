@@ -524,7 +524,7 @@ main a[hidden]{display:none!important}
  nav.open>a[target]:after{margin-left:auto}
  main:has(#home:not([hidden])):before{inset:0 0 31%;background-position:84% 50%}
  main:has(#home:not([hidden])):after{background:linear-gradient(#06060799,transparent 21% 33%,#060607cc 56%,#060607 69%)}
- #home{margin:0 auto;padding:clamp(42px,calc(100dvh - 436px),52dvh) 5vw 22px;flex:1;max-width:560px}
+ #home{margin:0 auto;padding:clamp(30px,calc(100dvh - 436px),52dvh) 5vw 22px;flex:1;max-width:560px}
  #home h1{font-size:clamp(36px,14.2vw,74px);letter-spacing:-.068em}
  #home p{line-height:1.35;margin:16px auto 21px;max-width:26em}
  #evidence,#roll{border-radius:7px;min-height:48px}
@@ -576,7 +576,7 @@ main a[hidden]{display:none!important}
  .progress time{font:500 11px Arial;font-variant-numeric:tabular-nums}
  .transmission span{padding-right:4vw}
 }
-@media(max-width:740px) and (max-height:570px){
+@media(max-width:740px) and (max-height:570px) and (orientation:landscape){
  #room,#inbox,#tank{width:88%;top:0}
  #about,#socials,#beats,#contact:not([hidden]){--scene:40px;background:#06090ed9}
  #home{padding-top:18px}
