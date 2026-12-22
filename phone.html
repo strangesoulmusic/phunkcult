@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PHUNK CULT — phone preview</title>
+<style>*{box-sizing:border-box}body{background:#111114;color:#fffde0;font:600 15px Helvetica,Arial,sans-serif;margin:0;display:grid;justify-items:center;gap:14px;padding:12px 0}label{display:flex;align-items:center;gap:14px;letter-spacing:-.04em}select{background:#060607;color:#fffde0;font:inherit;border:1px solid #fffde045;border-radius:4px;padding:6px}iframe{border:0;max-width:100vw;background:black;box-shadow:0 0 0 1px #fffde022}</style>
+<label>[phone preview.] <select aria-label="Screen size"><option>320 × 568</option><option>375 × 667</option><option selected>390 × 844</option><option>430 × 932</option><option>667 × 375</option></select></label>
+<iframe title="Phunk Cult" width="390" height="844" src="./?phone-check"></iframe>
+<script>document.querySelector('select').onchange=function(){const frame=document.querySelector('iframe');[frame.width,frame.height]=this.value.split(' × ')}</script></html>

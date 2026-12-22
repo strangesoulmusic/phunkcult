@@ -494,14 +494,112 @@ main a[hidden]{display:none!important}
 #socials .networks a svg:last-child{flex-shrink:0}
 #home h1,[data-page] h1,.networks a{overflow-wrap:anywhere;max-width:100%}
 .transmission span{overflow:hidden;text-overflow:ellipsis;max-width:80%}
+
+/* The player and the moving letters sample the same stripe as the headings. */
+@supports (background-clip:text) or (-webkit-background-clip:text){
+ .info small,nav .radio-wave span{
+  background:var(--stripe);background-clip:text;-webkit-background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;text-shadow:none
+ }
+ .info small{display:block;width:fit-content;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:1px}
+ nav .radio-wave span{background-size:1000% 100%;background-position:var(--at) center}
+}
+@media(forced-colors:active){
+ .info small,nav .radio-wave span{-webkit-text-fill-color:currentColor;color:CanvasText!important}
+}
+#roll{display:none}
+.home-actions{display:flex;align-items:center;gap:10px;max-width:100%}
+@media(max-width:740px){
+ body{height:100dvh}
+ header{padding:6px 5vw}
+ .brand{min-height:44px}
+ .brand svg{width:41px}
+ #burger{margin-right:-6px}
+ #burger[aria-expanded=true]:before,#burger[aria-expanded=true]:after{content:"";position:absolute;background:currentColor;height:2px;width:21px;transform:rotate(45deg)}
+ #burger[aria-expanded=true]:after{transform:rotate(-45deg)}
+ header nav.open{flex-wrap:nowrap;gap:0;width:min(300px,90vw);max-height:calc(100dvh - 64px);padding:6px 20px 10px;overflow-y:auto;border:1px solid #fffde024;border-radius:10px;background:#08090b;box-shadow:0 16px 36px #0009}
+ nav.open>a{flex:none;min-height:50px;font-size:18px;letter-spacing:-.045em}
+ nav.open>a+a{border-top:1px solid #fffde01c}
+ nav.open>a[aria-current]:before{left:auto;right:0;bottom:calc(50% - 2px);width:42px}
+ nav.open>a[target]:after{margin-left:auto}
+ main:has(#home:not([hidden])):before{inset:0 0 31%;background-position:84% 50%}
+ main:has(#home:not([hidden])):after{background:linear-gradient(#06060799,transparent 21% 33%,#060607cc 56%,#060607 69%)}
+ #home{margin:0 auto;padding:clamp(42px,calc(100dvh - 436px),52dvh) 5vw 22px;flex:1;max-width:560px}
+ #home h1{font-size:clamp(36px,14.2vw,74px);letter-spacing:-.068em}
+ #home p{line-height:1.35;margin:16px auto 21px;max-width:26em}
+ #evidence,#roll{border-radius:7px;min-height:48px}
+ #evidence{font-size:16px;gap:16px;padding:12px 17px}
+ #roll:not([hidden]){display:grid;place-items:center;flex:none;width:48px;color:#fffde0;background:#fffde010;border:1px solid #fffde044}
+ #roll svg{width:25px;transform:rotate(-12deg)}
+ #roll:active{color:var(--gold)}
+ #room,#tank,#inbox{width:125%;max-width:none;right:0;left:auto;height:auto;top:26px;transform:none;mask-image:linear-gradient(transparent,#000 19%,#000 78%,transparent)}
+ #about,#contact:not([hidden]),#socials,#beats{
+  --scene:min(59vw,32dvh);width:100%;flex:1;max-width:none;margin:0 auto;
+  padding:var(--scene) max(5.5vw,calc((100% - 460px)/2)) 32px;
+  background:linear-gradient(transparent calc(var(--scene) - 12vw),#0b1523 calc(var(--scene) + 5vw));background-attachment:local;
+  text-align:center;scroll-padding-block:12px 28px
+ }
+ main:has(#beats:not([hidden])):before{background-position:right 24px;background-size:125% auto}
+ #about h1,#socials h1,#contact h1,#beats h1{font-size:clamp(39px,11vw,54px);letter-spacing:-.063em;margin:0 auto 18px}
+ [data-page] h1:after,#home h1:after{margin:10px auto 0;height:4px;width:82px}
+ #home h1:after{width:100px;height:5px}
+ .bio,#socials p{font-size:16px;line-height:1.48}
+ .networks a{min-height:51px;font-size:18px;text-align:left}
+ #contact-form .cta{width:100%;justify-content:center;min-height:46px}
+ #contact .actions{gap:8px 18px}
+ #beatSearch,#liked{height:44px;border-radius:7px}
+ #liked{width:44px;border:1px solid #fffde033;background:#06060766}
+ .find{gap:8px;margin-bottom:6px}
+ #beats .labelrow{display:none}
+ .track{grid-template-columns:minmax(0,1fr) 44px 44px;grid-template-rows:23px 21px;padding:10px 0}
+ .trigger{grid-column:1;grid-row:1/3;display:grid;grid-template-columns:16px 44px minmax(0,1fr);grid-template-rows:23px 21px;gap:0 10px}
+ .trigger>svg,.trigger>.eq{grid-area:1/1/3/2}
+ .trigger .cover{display:block;grid-area:1/2/3/3;width:44px;height:44px;border-radius:3px}
+ .name{grid-area:1/3;font-size:16px;font-weight:600}
+ .meta{grid-area:2/1;display:flex;gap:8px;align-items:center;margin-left:80px;pointer-events:none;color:#c1c6cc;overflow:hidden}
+ .meta span{font:500 12px Arial,sans-serif;white-space:nowrap}
+ .meta span:first-child:after{content:" BPM"}
+ .meta span+span{padding-left:8px;border-left:1px solid #fffde044}
+ .heart,.track .fetch{grid-row:1/3;height:44px}
+ .heart{grid-column:2}
+ .track .fetch{grid-column:3}
+ .fetch:hover:after{display:none}
+ .steps button{padding:12px}
+ footer{padding:9px 4vw 4px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 4px;box-shadow:0 -1px #fffde018;z-index:1}
+ footer .info{max-width:none;gap:8px;min-width:0}
+ .info .record{font-size:clamp(28px,9vw,42px)}
+ .info small,#song{font-size:clamp(12px,3.3vw,14px);max-width:100%}
+ footer .controls button{width:clamp(32px,9.5vw,44px);height:44px;min-width:0}
+ footer .controls #play{width:40px;height:40px;padding:0}
+ .progress{grid-column:1/-1;min-height:26px}
+ #seek{height:26px;background:var(--stripe) center/100% 3px no-repeat}
+ .progress time{font:500 11px Arial;font-variant-numeric:tabular-nums}
+ .transmission span{padding-right:4vw}
+}
+@media(max-width:740px) and (max-height:570px){
+ #room,#inbox,#tank{width:88%;top:0}
+ #about,#socials,#beats,#contact:not([hidden]){--scene:40px;background:#06090ed9}
+ #home{padding-top:18px}
+ #home p{margin:10px auto 14px}
+ #home h1{font-size:38px}
+}
+@media(max-width:740px) and (prefers-reduced-motion:no-preference){
+ nav.open{animation:menu-in .19s ease-out}
+ @keyframes menu-in{from{opacity:0;transform:translateY(-7px)}}
+ .heart[aria-pressed=true] svg,#liked[aria-pressed=true] svg{animation:pop-heart .28s ease-out}
+ @keyframes pop-heart{50%{transform:scale(1.3) rotate(-9deg)}}
+ .cta:active,.controls button:active{transform:scale(.94)}
+}
+
+@media(min-width:741px){.home-actions{display:contents}}
 </style></head><body>
 <svg style="position:absolute;width:0;height:0"><defs>
 <path id="arrow" d="M4 5h15v15h-2V8.5L5 20.5 3.5 19 15.5 7H4Z"/>
 <path id="skip" d="M4 5v14l12-7zM17 5h3v14h-3z"/>
 </defs></svg>
 <main><img hidden id="tank" alt="A three-eyed goldfish staring out of a tank with a doughnut and a metal mask."><span class="film-grain" aria-hidden="true"></span><img hidden id="inbox" alt="A 90s computer with a You’ve got mail popup and an unfinished beats floppy disk."><img id="room" hidden alt="A framed portrait on a wooden table beside a plant and a mug reading Currently Unsupervised."><header><a class="brand" href="#home" aria-label="PHUNK CULT home"><svg viewBox="0 0 243.0648 176.2171" aria-hidden="true"><g class="eye eye-0" fill="#FFFDE0"><path d="M174.3247,28.4128c-.2322-.3385-.4647-.6768-.7029-1.0102-.1725-.2417-.3489-.4799-.5246-.7189-.2387-.3248-.4783-.6486-.7225-.9683-.1829-.2394-.3689-.476-.5549-.7125-.2455-.3123-.4926-.6232-.7434-.9304-.1913-.2344-.385-.4664-.5794-.6979-.2537-.3021-.5093-.6022-.7682-.8992-.1991-.2285-.3999-.4554-.602-.6809-.2622-.2926-.527-.5826-.7942-.8701-.2054-.221-.4117-.441-.6199-.6589-.2727-.2854-.5485-.5674-.826-.8475-.2098-.2118-.42-.4233-.6326-.6321-.2837-.2786-.571-.5531-.8595-.8262-.2133-.202-.4263-.4044-.6422-.6035-.2963-.2731-.5968-.5413-.8979-.8087-.2151-.191-.4293-.3833-.6467-.5714-.3098-.2679-.6242-.5301-.9388-.7921-.2153-.1793-.4291-.3605-.6467-.537-.3292-.267-.6634-.5273-.9976-.7878-.2086-.1625-.415-.3279-.6254-.4879-.3597-.2735-.7249-.5392-1.0899-.8051-.191-.139-.3795-.2817-.5719-.4187-.4297-.306-.8655-.6031-1.3023-.8986-.132-.0892-.2614-.1822-.3939-.2704-1.1494-.7652-2.3226-1.4935-3.5173-2.1846-.1734-.1003-.35-.1948-.5242-.2935-.4235-.2398-.8473-.4791-1.2759-.7094-.2206-.1185-.4444-.231-.6664-.3469-.3864-.202-.7725-.4042-1.1628-.5985-.2472-.123-.4973-.2401-.7461-.36-.3695-.178-.7388-.3564-1.1117-.5276-.264-.1212-.5305-.2371-.7961-.3547-.363-.1609-.7262-.3214-1.0922-.4758-.274-.1155-.5502-.2263-.8258-.3382-.3616-.1467-.7235-.2924-1.0878-.4327-.2833-.109-.568-.214-.8528-.3192-.3615-.1335-.7238-.2653-1.0879-.3925-.2892-.101-.5797-.1987-.8704-.2957-.3633-.1212-.7275-.2399-1.0931-.3547-.2954-.0928-.5917-.1832-.8887-.2718-.365-.1089-.7311-.2146-1.0982-.3173-.2998-.0838-.6002-.166-.9013-.2456-.3679-.0972-.7371-.1902-1.107-.2811-.3032-.0744-.6066-.1482-.9111-.2183-.3733-.086-.748-.1669-1.1232-.2463-.3033-.0643-.6065-.1287-.9109-.1886-.3794-.0747-.7604-.1433-1.1415-.2113-.3035-.0541-.6067-.1094-.9112-.1593-.3878-.0635-.7773-.1199-1.1667-.1764-.2997-.0435-.5988-.0892-.8994-.1285-.4011-.0524-.8038-.0967-1.2064-.1417-.2915-.0326-.5823-.0684-.8746-.097-.4233-.0415-.8482-.0736-1.273-.1068-.2734-.0214-.546-.0471-.8201-.065-.4705-.0308-.9426-.0507-1.4147-.0712-.2306-.01-.4604-.0253-.6913-.0329-.7032-.023-1.4081-.0355-2.1145-.0355s-1.4113.0125-2.1146.0355c-.2306.0075-.4599.0228-.6901.0328-.4725.0205-.9452.0405-1.416.0713-.2735.0179-.5456.0435-.8185.0649-.4254.0333-.851.0654-1.2748.107-.2913.0286-.5811.0643-.8716.0967-.4037.0451-.8076.0895-1.2097.1421-.2992.0391-.597.0846-.8953.1279-.391.0567-.782.1133-1.1713.1771-.3032.0496-.6049.1047-.907.1586-.3826.0682-.7651.1371-1.1459.2122-.3029.0596-.6044.1237-.9062.1876-.3769.0798-.7534.1611-1.1285.2475-.3026.0697-.6043.143-.9057.217-.3721.0913-.7433.1849-1.1134.2827-.299.079-.5972.1606-.8948.2438-.3693.1033-.7377.2095-1.1049.3192-.2948.088-.5889.1777-.8823.2698-.3679.1155-.7343.235-1.0997.3569-.2888.0963-.5773.1934-.8645.2937-.3661.1279-.7304.2604-1.0941.3947-.2826.1043-.5652.2085-.8462.3167-.3671.1414-.7318.2882-1.0961.436-.2731.1108-.5466.2206-.8182.335-.3685.1554-.7343.3171-1.0998.4791-.2631.1166-.5272.2313-.7887.3514-.3769.173-.7502.3532-1.1236.5333-.2445.1179-.4904.233-.7334.3539-.3944.1962-.7845.4005-1.1748.6046-.2185.1143-.439.2249-.6562.3416-.4319.2321-.859.4731-1.2856.7148-.1711.0969-.3444.1898-.5146.2881-1.1947.691-2.3679,1.4193-3.5173,2.1844-.1369.0911-.2707.1871-.407.2794-.4324.2925-.8636.5866-1.2891.8895-.1968.1401-.3896.286-.585.4283-.3599.2622-.72.5242-1.0746.7938-.2166.1646-.4291.3347-.6437.5021-.3278.2557-.6558.5111-.9789.7731-.2231.1809-.4424.3667-.6631.5507-.3084.257-.6168.5139-.9207.7767-.2242.1938-.4449.392-.6666.589-.2937.261-.587.5226-.8762.7891-.2231.2056-.4432.4147-.6636.6235-.2806.2658-.5601.5328-.8362.8038-.2204.2163-.4382.4355-.6556.6552-.2693.272-.537.5458-.8018.8227-.2162.2262-.4303.4545-.6434.6839-.2577.2774-.5131.5571-.7662.8393-.2124.2369-.4234.4753-.6326.7155-.247.2837-.4911.5701-.7335.8585-.2058.2448-.4108.4905-.6132.7386-.238.2917-.4723.5867-.7055.8829-.1989.2526-.3976.5054-.5929.7613-.2286.2994-.4529.6027-.6766.9066-.1915.2601-.3836.5198-.5715.7831-.2189.3068-.4326.618-.6465.9291-.1839.2675-.3691.5339-.5493.8046-.0475.0715-.0929.1448-.1402.2166,12.0157,18.2056,32.557,29.3645,54.4966,29.3645s42.4806-11.1586,54.4968-29.3639c-.0524-.0794-.1025-.1606-.1553-.2398-.1619-.243-.3285-.4822-.4934-.7227Z"/><path class="gaze" fill="black" d="M120.4768,47.3043c-9.9051,0-17.9348-8.0297-17.9348-17.9348s8.0297-17.9348,17.9348-17.9348,17.9348,8.0297,17.9348,17.9348-8.0297,17.9348-17.9348,17.9348Z"/></g><g class="eye eye-1" fill="#FFFDE0"><path d="M54.501,58.7393c-21.9419,0-42.4849,11.1611-54.501,29.3701,12.0161,18.208,32.5596,29.3691,54.501,29.3691s42.4854-11.1611,54.501-29.3691c-12.0151-18.209-32.5586-29.3701-54.501-29.3701Z"/><path class="gaze" fill="black" d="M54.5011,106.0439c-9.9052,0-17.9348-8.0297-17.9348-17.9348s8.0297-17.9348,17.9348-17.9348,17.9348,8.0297,17.9348,17.9348-8.0297,17.9348-17.9348,17.9348Z"/></g><g class="eye eye-2" fill="#FFFDE0"><path d="M188.5638,58.7393c-21.9414,0-42.4844,11.1611-54.5,29.3701,12.0156,18.208,32.5586,29.3691,54.5,29.3691s42.4854-11.1611,54.501-29.3691c-12.0156-18.209-32.5586-29.3701-54.501-29.3701Z"/><path class="gaze" fill="black" d="M188.564,106.0439c-9.9051,0-17.9348-8.0297-17.9348-17.9348s8.0297-17.9348,17.9348-17.9348,17.9348,8.0297,17.9348,17.9348-8.0297,17.9348-17.9348,17.9348Z"/></g><g class="eye eye-3" fill="#FFFDE0"><path d="M174.3248,145.8915c-.2322-.3385-.4647-.6768-.7029-1.0102-.1725-.2417-.3489-.4799-.5246-.7189-.2387-.3248-.4783-.6486-.7225-.9683-.1829-.2394-.3689-.476-.5549-.7125-.2455-.3123-.4926-.6232-.7434-.9304-.1913-.2344-.385-.4664-.5794-.6979-.2537-.3021-.5093-.6022-.7682-.8992-.1991-.2285-.3999-.4554-.602-.6809-.2622-.2926-.527-.5826-.7942-.8701-.2054-.221-.4117-.441-.6199-.6589-.2727-.2854-.5485-.5674-.826-.8475-.2098-.2118-.42-.4233-.6326-.6321-.2837-.2786-.571-.5531-.8595-.8262-.2133-.202-.4263-.4044-.6422-.6035-.2963-.2731-.5968-.5413-.8979-.8087-.2151-.191-.4293-.3833-.6467-.5714-.3098-.2679-.6242-.5301-.9388-.7921-.2153-.1793-.4291-.3605-.6467-.537-.3292-.267-.6634-.5273-.9976-.7878-.2086-.1625-.415-.3279-.6254-.4879-.3597-.2735-.7249-.5392-1.0899-.8051-.191-.139-.3795-.2817-.5719-.4187-.4297-.306-.8655-.6031-1.3023-.8986-.132-.0892-.2614-.1822-.3939-.2704-1.1494-.7652-2.3226-1.4935-3.5173-2.1846-.1734-.1003-.35-.1948-.5242-.2935-.4235-.2398-.8473-.4791-1.2759-.7094-.2206-.1185-.4444-.231-.6664-.3469-.3864-.202-.7725-.4042-1.1628-.5985-.2472-.123-.4973-.2401-.7461-.36-.3695-.178-.7388-.3564-1.1117-.5276-.264-.1212-.5305-.2371-.7961-.3547-.363-.1609-.7262-.3214-1.0922-.4758-.274-.1155-.5502-.2263-.8258-.3382-.3616-.1467-.7235-.2924-1.0878-.4327-.2833-.109-.568-.214-.8528-.3192-.3615-.1335-.7238-.2653-1.0879-.3925-.2892-.101-.5797-.1987-.8704-.2957-.3633-.1212-.7275-.2399-1.0931-.3547-.2954-.0928-.5917-.1832-.8887-.2718-.365-.1089-.7311-.2146-1.0982-.3173-.2998-.0838-.6002-.166-.9013-.2456-.3679-.0972-.7371-.1902-1.107-.2811-.3032-.0744-.6066-.1482-.9111-.2183-.3733-.086-.748-.1669-1.1232-.2463-.3033-.0643-.6065-.1287-.9109-.1886-.3794-.0747-.7604-.1433-1.1415-.2113-.3035-.0541-.6067-.1094-.9112-.1593-.3878-.0635-.7773-.1199-1.1667-.1764-.2997-.0435-.5988-.0892-.8994-.1285-.4011-.0524-.8038-.0967-1.2064-.1417-.2915-.0326-.5823-.0684-.8746-.097-.4233-.0415-.8482-.0736-1.273-.1068-.2734-.0214-.546-.0471-.8201-.065-.4705-.0308-.9426-.0507-1.4147-.0712-.2306-.01-.4604-.0253-.6913-.0329-.7032-.023-1.4081-.0355-2.1145-.0355s-1.4113.0125-2.1146.0355c-.2306.0075-.4599.0228-.6901.0328-.4725.0205-.9452.0405-1.416.0713-.2735.0179-.5456.0435-.8185.0649-.4254.0333-.851.0654-1.2748.107-.2913.0286-.5811.0643-.8716.0967-.4037.0451-.8076.0895-1.2097.1421-.2992.0391-.597.0846-.8953.1279-.391.0567-.782.1133-1.1713.1771-.3032.0496-.6049.1047-.907.1586-.3826.0682-.7651.1371-1.1459.2122-.3029.0596-.6044.1237-.9062.1876-.3769.0798-.7534.1611-1.1285.2475-.3026.0697-.6043.143-.9057.217-.3721.0913-.7433.1849-1.1134.2827-.299.079-.5972.1606-.8948.2438-.3693.1033-.7377.2095-1.1049.3192-.2948.088-.5889.1777-.8823.2698-.3679.1155-.7343.235-1.0997.3569-.2888.0963-.5773.1934-.8645.2937-.3661.1279-.7304.2604-1.0941.3947-.2826.1043-.5652.2085-.8462.3167-.3671.1414-.7318.2882-1.0961.436-.2731.1108-.5466.2206-.8182.335-.3685.1554-.7343.3171-1.0998.4791-.2631.1166-.5272.2313-.7887.3514-.3769.173-.7502.3532-1.1236.5333-.2445.1179-.4904.233-.7334.3539-.3944.1962-.7845.4005-1.1748.6046-.2185.1143-.439.2249-.6562.3416-.4319.2321-.859.4731-1.2856.7148-.1711.0969-.3444.1898-.5146.2881-1.1947.691-2.3679,1.4193-3.5173,2.1844-.1369.0911-.2707.1871-.407.2794-.4324.2925-.8636.5866-1.2891.8895-.1968.1401-.3896.286-.585.4283-.3599.2622-.72.5242-1.0746.7938-.2166.1646-.4291.3347-.6437.5021-.3278.2557-.6558.5111-.9789.7731-.2231.1809-.4424.3667-.6631.5507-.3084.257-.6168.5139-.9207.7767-.2242.1938-.4449.392-.6666.589-.2937.261-.587.5226-.8762.7891-.2231.2056-.4432.4147-.6636.6235-.2806.2658-.5601.5328-.8362.8038-.2204.2163-.4382.4355-.6556.6552-.2693.272-.537.5458-.8018.8227-.2162.2262-.4303.4545-.6434.6839-.2577.2774-.5131.5571-.7662.8393-.2124.2369-.4234.4753-.6326.7155-.247.2837-.4911.5701-.7335.8585-.2058.2448-.4108.4905-.6132.7386-.238.2917-.4723.5867-.7055.8829-.1989.2526-.3976.5054-.5929.7613-.2286.2994-.4529.6027-.6766.9066-.1915.2601-.3836.5198-.5715.7831-.2189.3068-.4326.618-.6465.9291-.1839.2675-.3691.5339-.5493.8046-.0475.0715-.0929.1448-.1402.2166,12.0157,18.2056,32.557,29.3645,54.4966,29.3645s42.4806-11.1586,54.4968-29.3639c-.0524-.0794-.1025-.1606-.1553-.2398-.1619-.243-.3285-.4822-.4934-.7227Z"/><path class="gaze" fill="black" d="M120.4769,164.783c-9.9051,0-17.9348-8.0297-17.9348-17.9348s8.0297-17.9348,17.9348-17.9348,17.9348,8.0297,17.9348,17.9348-8.0297,17.9348-17.9348,17.9348Z"/></g></svg></a>
-<button id="burger" aria-expanded="false" aria-controls="links" aria-label="Open menu"></button><nav id="links" aria-label="Main"><a class="mobile-home" href="#home">HOME</a><a href="#beats">BEATS</a><a href="#about">ABOUT ME</a><a href="#contact">CONTACT</a><a href="#socials">SOCIALS</a><a aria-label="PHUNK RADIO" href="https://open.spotify.com/playlist/538ftlOg069GGsk8dHBZVw?si=fdc461f7862647bf" target="_blank" rel="noopener noreferrer"><span class="radio-wave" aria-hidden="true"><span style="--tone:#ef8888;--delay:-2.53s">P</span><span style="--tone:#f7a271;--delay:-2.30s">H</span><span style="--tone:#fcc05c;--delay:-2.07s">U</span><span style="--tone:#f4d773;--delay:-1.84s">N</span><span style="--tone:#b2ca86;--delay:-1.61s">K</span><span style="--tone:#90c299;--delay:-1.38s"> </span><span style="--tone:#7ac9bf;--delay:-1.15s">R</span><span style="--tone:#83bfde;--delay:-0.92s">A</span><span style="--tone:#9da5ee;--delay:-0.69s">D</span><span style="--tone:#c39bdb;--delay:-0.46s">I</span><span style="--tone:#e095bf;--delay:-0.23s">O</span></span></a></nav></header>
-<section id="home"><h1>[phunk cult.]</h1><p>the fridge is humming in E minor.<br>we put drums on it.</p><a id="evidence" class=cta href="#beats">hear the evidence <svg viewBox="0 0 24 24"><path d="M2 11h16l-6-6 1.6-1.6L22.2 12l-8.6 8.6L12 19l6-6H2z"/></svg></a></section>
+<button id="burger" aria-expanded="false" aria-controls="links" aria-label="Open menu"></button><nav id="links" aria-label="Main"><a class="mobile-home" href="#home">HOME</a><a href="#beats">BEATS</a><a href="#about">ABOUT ME</a><a href="#contact">CONTACT</a><a href="#socials">SOCIALS</a><a aria-label="PHUNK RADIO" href="https://open.spotify.com/playlist/538ftlOg069GGsk8dHBZVw?si=fdc461f7862647bf" target="_blank" rel="noopener noreferrer"><span class="radio-wave" aria-hidden="true"><span style="--tone:#fffde0;--at:0%;--delay:-2.53s">P</span><span style="--tone:#fffde0;--at:11%;--delay:-2.30s">H</span><span style="--tone:#fffde0;--at:22%;--delay:-2.07s">U</span><span style="--tone:#fffde0;--at:33%;--delay:-1.84s">N</span><span style="--tone:#fffde0;--at:44%;--delay:-1.61s">K</span><span style="--tone:#fffde0;--at:50%;--delay:-1.38s"> </span><span style="--tone:#fffde0;--at:56%;--delay:-1.15s">R</span><span style="--tone:#fffde0;--at:67%;--delay:-0.92s">A</span><span style="--tone:#fffde0;--at:78%;--delay:-0.69s">D</span><span style="--tone:#fffde0;--at:89%;--delay:-0.46s">I</span><span style="--tone:#fffde0;--at:100%;--delay:-0.23s">O</span></span></a></nav></header>
+<section id="home"><h1>[phunk cult.]</h1><p>the fridge is humming in E minor.<br>we put drums on it.</p><div class="home-actions"><a id="evidence" class=cta href="#beats">hear the evidence <svg viewBox="0 0 24 24"><path d="M2 11h16l-6-6 1.6-1.6L22.2 12l-8.6 8.6L12 19l6-6H2z"/></svg></a><button id="roll" hidden aria-label="Play a random beat" title="Play a random beat"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="7" r="1.6"/><circle cx="17" cy="7" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg></button></div></section>
 <section id="beats" hidden data-page><h1>[beats.]</h1><div class="find"><input type="search" id="beatSearch" placeholder="search title, bpm or key" aria-label="Search title, BPM or key"><button id="liked" title="Favourites" aria-label="Show favourites" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 5 6-2 12 6c6-8 15-1 9 6Z"/></svg></button></div><div class="labelrow"><span>TRACK</span><span>BPM</span><span>KEY</span><span></span><span></span></div><div class="catalog"></div><template id="rowTemplate"><div class="track"><button class="trigger"><svg viewBox="0 0 24 24"><path/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="cover"><img  alt=""></span><span class="name"></span></button>
  <div class="meta"><span><em> BPM</em></span><span>—</span></div>
  <button class="heart" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 5 6-2 12 6c6-8 15-1 9 6Z"/></svg></button><a class="fetch" ><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
@@ -861,6 +959,16 @@ async function loadMusic(){
  }catch{note.textContent='Couldn’t load the beats. Refresh to retry.';get('song').textContent='off air'}
 }
 const ready=loadMusic();
+const roll=get('roll');
+ready.then(()=>roll.hidden=preview||rows.length<2);
+roll.onclick=()=>{
+ if(rows.length<2)return;
+ const next=(i+1+Math.floor(Math.random()*(rows.length-1)))%rows.length;
+ search.value='';liked.setAttribute('aria-pressed','false');
+ showPage(Math.floor(next/size));choose(next);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+ roll.firstElementChild.animate([{transform:'rotate(-12deg)'},{transform:'rotate(348deg)'}],{duration:440,easing:'ease-out'})
+};
 get('evidence').onclick=async e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;await ready;if(!rows.length)return;const n=i;search.value='';liked.setAttribute('aria-pressed','false');showPage(Math.floor(n/size));choose(n)};
 function initChallenge(){
  if(get('challengeScript'))return;
