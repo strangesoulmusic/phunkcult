@@ -465,16 +465,15 @@ body:has(#beats:not([hidden])) main:after{background:linear-gradient(90deg,#0408
  .info{gap:6px}
 }
 @media(max-height:530px){#beats{background:#06090ec2}}
-/* End-of-content test pattern */
+/* Test bars form the top edge of the persistent player. */
+footer{--bars:26px;position:relative;border-top:var(--bars) solid transparent}
 .transmission{
   --ink:#09090b;
   display:flex;
   align-items:flex-end;
   justify-content:flex-end;
-  flex:none;
-  width:min(100%,365px);
-  height:clamp(31px,2.5vw,36px);
-  margin-top:clamp(22px,3.2vh,36px);
+  position:absolute;inset:calc(-1 * var(--bars)) 0 auto;
+  height:var(--bars);pointer-events:none;
   background:
     linear-gradient(90deg,#e76b70 14.285%,#151519 14.285% 28.57%,#fdb515 28.57% 42.855%,#111114 42.855% 57.14%,#69b9b5 57.14% 71.425%,#131316 71.425% 85.71%,#c084b8 85.71%) top/100% 34% no-repeat,
     var(--ink);
@@ -486,18 +485,9 @@ body:has(#beats:not([hidden])) main:after{background:linear-gradient(90deg,#0408
   background:linear-gradient(90deg,#213457 26%,#fffde0 26% 52%,#564d88 52% 78%,#17171b 78% 90%,#050507 90% 96%,#222126 96%);
 }
 .transmission span{
-  display:flex;align-items:center;height:67%;padding:0 9px;
+  display:flex;align-items:center;height:67%;padding:0 clamp(10px,5vw,78px) 0 12px;
   color:#fffde0;font:700 11px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;
   letter-spacing:-.025em;white-space:nowrap
-}
-#beats:not(.catalogue-end) .transmission{display:none}
-#beats .transmission,#contact .transmission{width:100%}
-@media(max-width:740px),(max-aspect-ratio:11/10){
-  .transmission{margin-inline:auto}
-  #contact .transmission,#beats .transmission{max-width:365px}
-}
-@media(max-height:530px) and (min-aspect-ratio:11/10){
-  .transmission{margin-top:16px}
 }
 </style></head><body>
 <svg style="position:absolute;width:0;height:0"><defs>
@@ -513,12 +503,8 @@ body:has(#beats:not([hidden])) main:after{background:linear-gradient(90deg,#0408
  </div></template><div class="paging"><span class="note" role="status">loading beats…</span><div class="steps">
 <button id="backPage" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
 <span id="pageCount" aria-live="polite"></span>
-<button id="forwardPage" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></div>
-<div class="transmission" aria-hidden="true"><span>end of transmission.</span></div>
-</section>
-<section id="about" hidden data-page><h1>[about me.]</h1><div class="gallery" id="aboutGallery"></div><div class="bio" id="aboutText"></div><a class="watch" aria-label="Watch on Twitch" target="_blank" rel="noopener" href="https://www.twitch.tv/strangesoul_"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 1h20v14l-6 6h-5l-3 3H6v-3H1V5zm2 2v14h5v3l3-3h4l4-4V3zm5 3h2v6h-2zm5 0h2v6h-2z"/></svg><span class="radio-wave" aria-hidden="true"><span style="--tone:#ef8888;--delay:-2.70s">w</span><span style="--tone:#f7a271;--delay:-2.52s">a</span><span style="--tone:#fcc05c;--delay:-2.34s">t</span><span style="--tone:#f4d773;--delay:-2.16s">c</span><span style="--tone:#b2ca86;--delay:-1.98s">h</span><span style="--tone:#90c299;--delay:-1.80s"> </span><span style="--tone:#7ac9bf;--delay:-1.62s">o</span><span style="--tone:#83bfde;--delay:-1.44s">n</span><span style="--tone:#9da5ee;--delay:-1.26s"> </span><span style="--tone:#c39bdb;--delay:-1.08s">t</span><span style="--tone:#e095bf;--delay:-0.90s">w</span><span style="--tone:#f08d91;--delay:-0.72s">i</span><span style="--tone:#f6af6b;--delay:-0.54s">t</span><span style="--tone:#ffd65e;--delay:-0.36s">c</span><span style="--tone:#98ceac;--delay:-0.18s">h</span></span><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
-<div class="transmission" aria-hidden="true"><span>end of transmission.</span></div>
-</section>
+<button id="forwardPage" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></div></section>
+<section id="about" hidden data-page><h1>[about me.]</h1><div class="gallery" id="aboutGallery"></div><div class="bio" id="aboutText"></div><a class="watch" aria-label="Watch on Twitch" target="_blank" rel="noopener" href="https://www.twitch.tv/strangesoul_"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 1h20v14l-6 6h-5l-3 3H6v-3H1V5zm2 2v14h5v3l3-3h4l4-4V3zm5 3h2v6h-2zm5 0h2v6h-2z"/></svg><span class="radio-wave" aria-hidden="true"><span style="--tone:#ef8888;--delay:-2.70s">w</span><span style="--tone:#f7a271;--delay:-2.52s">a</span><span style="--tone:#fcc05c;--delay:-2.34s">t</span><span style="--tone:#f4d773;--delay:-2.16s">c</span><span style="--tone:#b2ca86;--delay:-1.98s">h</span><span style="--tone:#90c299;--delay:-1.80s"> </span><span style="--tone:#7ac9bf;--delay:-1.62s">o</span><span style="--tone:#83bfde;--delay:-1.44s">n</span><span style="--tone:#9da5ee;--delay:-1.26s"> </span><span style="--tone:#c39bdb;--delay:-1.08s">t</span><span style="--tone:#e095bf;--delay:-0.90s">w</span><span style="--tone:#f08d91;--delay:-0.72s">i</span><span style="--tone:#f6af6b;--delay:-0.54s">t</span><span style="--tone:#ffd65e;--delay:-0.36s">c</span><span style="--tone:#98ceac;--delay:-0.18s">h</span></span><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a></section>
 <section id="socials" hidden data-page><h1>[socials.]</h1><p>i’m not very social.<br>i’ve made seven accounts about it.</p><div class="networks"><a target="_blank" rel="noopener" href="https://www.twitch.tv/strangesoul_"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 1h20v14l-6 6h-5l-3 3H6v-3H1V5zm2 2v14h5v3l3-3h4l4-4V3zm5 3h2v6h-2zm5 0h2v6h-2z"/></svg>twitch<svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
 <a target="_blank" rel="noopener" href="https://discord.gg/YbWP9Cayfq"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 4l4-1 1 2h4l1-2 4 1q4 5 4 13l-5 3-2-3 2-1q-6 3-12 0l2 1-2 3-5-3Q1 9 5 4M8 10a1.8 2.2 0 1 0 .01 0m8 0a1.8 2.2 0 1 0 .01 0"/></svg>discord<svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
 <a target="_blank" rel="noopener" href="https://www.instagram.com/strangesoulmusic/"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8 1h8q7 0 7 7v8q0 7-7 7H8q-7 0-7-7V8q0-7 7-7m0 2q-5 0-5 5v8q0 5 5 5h8q5 0 5-5V8q0-5-5-5zm4 3a6 6 0 1 0 .01 0m0 2a4 4 0 1 0 .01 0m6-3.5a1.4 1.4 0 1 0 .01 0"/></svg>instagram<svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
@@ -526,9 +512,7 @@ body:has(#beats:not([hidden])) main:after{background:linear-gradient(90deg,#0408
 <a target="_blank" rel="noopener" href="https://soundcloud.com/strgsl"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M0 13h1v4H0zm2-2h1v7H2zm2 0h1v7H4zm2-2h1v9H6zm2-1h1v10H8zm2-2h1v12h-1zm2 0a6 6 0 0 1 8 5 3.5 3.5 0 1 1 0 7h-8z"/></svg>soundcloud<svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
 <a target="_blank" rel="noopener" href="https://strangesoulmusic.bandcamp.com/"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1a11 11 0 1 0 .01 0M4 16l5-8h11l-5 8z"/></svg>bandcamp<svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
 <a target="_blank" rel="noopener" href="https://open.spotify.com/playlist/6MjalpkReEJVIc2rivrljc"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1a11 11 0 1 0 .01 0M5 8Q13 5 20 9l-1 2Q12 7 5.5 10zm1 4q7-2.8 13 1l-1 1.6Q12 11 6.5 13.7zm1 3.4q5-2 10 1l-.8 1.4Q12 15 7.5 17z"/></svg>spotify<svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
-</div>
-<div class="transmission" aria-hidden="true"><span>end of transmission.</span></div>
-</section>
+</div></section>
 <section id="contact" hidden data-page><h1>[contact.]</h1><div class="gallery" id="contactGallery"></div><div class="bio" id="contactText"></div><form
               id="contact-form"
               class="contact-form"
@@ -552,9 +536,7 @@ body:has(#beats:not([hidden])) main:after{background:linear-gradient(90deg,#0408
               <button type="submit" class="cta">send message</button>
               <p class="form-status" role="status" aria-live="polite"></p>
             </form>
-<div class="actions"><a id="mail"><span id="mailLabel"></span><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a><button id="copy" aria-live="polite">copy email</button></div>
-<div class="transmission" aria-hidden="true"><span>end of transmission.</span></div>
-</section></main>
+<div class="actions"><a id="mail"><span id="mailLabel"></span><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a><button id="copy" aria-live="polite">copy email</button></div></section></main>
 <dialog id="editor" aria-labelledby="editHeading"><form id="draftForm">
 <h2 id="editHeading">[edit pages.]</h2>
 <p>Save a draft in this browser. Download a copy to keep it or send it back for publication.</p>
@@ -564,7 +546,7 @@ body:has(#beats:not([hidden])) main:after{background:linear-gradient(90deg,#0408
 <label>Button text<input name="label" required maxlength="32"></label>
 <div class="actions"><button class="cta" type="submit">save &amp; preview</button><button type="button" id="exportDraft">download copy</button><button type="button" id="cancelEdit">cancel</button></div><output id="status"></output>
 </form></dialog>
-<dialog id="gate" aria-labelledby="gateTitle"><form id="unlock"><h2 id="gateTitle">[download.]</h2><div id="gateTrack"></div><label>vault password<input id="pass" required type="password" autocomplete="off"></label><div class="actions"><button id="saveTrack" class="cta">download</button><button type="button" id="closeGate">cancel</button></div><output id="gateStatus"></output></form></dialog><footer><div class=info><div class="record"><div class="vinyl"><div class="vinyl-label"></div></div><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="cover"><img id="art" alt="" src="assets/after-hours/eye.svg"></span></div><div><small>[phunk radio.]</small><strong id=song aria-live=polite>tuning in…</strong></div></div>
+<dialog id="gate" aria-labelledby="gateTitle"><form id="unlock"><h2 id="gateTitle">[download.]</h2><div id="gateTrack"></div><label>vault password<input id="pass" required type="password" autocomplete="off"></label><div class="actions"><button id="saveTrack" class="cta">download</button><button type="button" id="closeGate">cancel</button></div><output id="gateStatus"></output></form></dialog><footer><div class="transmission" aria-hidden="true"><span>end of transmission.</span></div><div class=info><div class="record"><div class="vinyl"><div class="vinyl-label"></div></div><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="cover"><img id="art" alt="" src="assets/after-hours/eye.svg"></span></div><div><small>[phunk radio.]</small><strong id=song aria-live=polite>tuning in…</strong></div></div>
 <div class=controls><button id="shuffle" title="Shuffle" aria-label="Shuffle" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5h3c6 0 6 14 12 14h3m-3-3 3 3-3 3M3 19h3q2 0 4-4m4-6q2-4 4-4h3m-3-3 3 3-3 3"/></svg></button><button aria-label="Previous preview" id=prev><svg style="transform:rotate(180deg)" viewBox="0 0 24 24"><use href="#skip"/></svg></button><button id=play aria-label=Play><svg viewBox="0 0 24 24"><path id=icon d="M6 3v18l15-9z"/></svg></button><button id=next aria-label="Next preview"><svg viewBox="0 0 24 24"><use href="#skip"/></svg></button><button id="repeat" title="Repeat track" aria-label="Repeat track" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 12V9q0-4 4-4h13m-3-3 3 3-3 3M21 12v3q0 4-4 4H4m3-3-3 3 3 3"/></svg></button></div>
 <div class=progress><output id="seekHint" hidden></output><time id=clock>0:00</time><input aria-label="Track position" type=range id=seek min=0 max=30 step=.01 value=0><time id="duration">0:00</time></div>
 <div class=volume><button aria-label=Mute id=mute><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z"/><path id=waves stroke=currentColor fill=none stroke-width=2 d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button><input type=range aria-label=Volume id=vol min=0 max=1 step=.01 value=.75></div></footer>
@@ -611,7 +593,6 @@ function showPage(index){
  tracks.forEach(t=>t.hidden=!visible.has(t));
  get('backPage').disabled=current===0;
  get('forwardPage').disabled=current===pages-1;
- get('beats').classList.toggle('catalogue-end',results.length>0&&current===pages-1);
  get('pageCount').textContent=(current+1)+' / '+pages;
  if(tracks.length)document.querySelector('.note').textContent=results.length?'':pressed(liked)?'No matching favourites.':'No matches.';
  document.querySelector('.catalog').scrollTop=0
