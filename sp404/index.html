@@ -74,21 +74,57 @@ main:before,main:after{opacity:.46}
 .grid,.solo,.bottom{gap:min(6vw,96px)}
 }
 @media(max-width:760px){.hero,.reader{width:min(94vw,630px)}.hero h1{font-size:min(13.6vw,90px)}main{padding:20px 0 34px}.intro{margin:18px 0 22px}}
+.list details{border-bottom:1px solid #383838}.list summary{cursor:pointer;font-size:17px;font-weight:bold;padding:15px 2px}.list summary::marker{color:var(--gold)}.list small{float:right;color:#bab9ad;font-weight:400}.list details[open] summary,.list summary:hover,.route{color:var(--gold)}.list p{font-size:15px;color:#cccac2;line-height:1.5;margin-bottom:12px}.list a{font-size:15px;line-height:1.35;padding-left:12px}.list{max-height:60svh}.route{display:inline-block;font-weight:bold;margin:18px 18px 0 0;font-size:15px;text-decoration:underline;text-underline-offset:4px}.route:hover{color:var(--paper)}
+.reader .small{text-align:left;max-width:46%}.reader .small:hover{text-decoration:underline}.step{font-size:clamp(16px,1.14vw,18px);line-height:1.45}.reader .flex:first-child{align-items:flex-start}#status{text-align:right;font-size:13px}.reader h1{overflow-wrap:anywhere}
+@media(max-width:760px){.reader .small{max-width:62%}#status{font-size:11px;max-width:34%}.bottom{flex-wrap:wrap}.reader .bottom a,.reader .bottom button{font-size:12px}.bottom .cta{padding:10px 7px}.list summary{font-size:15px}.list small{font-size:11px}.reader .flex{gap:8px}.reader .ref{overflow-wrap:anywhere}.hero .saved{line-height:1.4}}
 </style>
 <header><a href="#" class=brand>[phunk cult.]<span class=stripe></span></a><nav><button onclick="contents(true)"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5L18 18"/></svg>Search</button><button onclick="contents()"><svg width="17" height="14" viewBox="0 0 17 14"><path stroke="currentColor" stroke-width="2" d="M0 2h17M0 7h17M0 12h17"/></svg>Contents</button></nav></header>
-<main></main><footer><a href="https://phunkcult.com/">← phunkcult.com</a><div class="transmission"><span>end of transmission.</span></div><a href="manual.pdf" download>Download PDF ↓</a></footer>
+<main></main><footer><a href="https://phunkcult.com/">← phunkcult.com</a><div class="transmission"><span>end of transmission.</span></div><a href="manual.pdf?v=parts2" download>Download PDF ↓</a></footer>
 <dialog><div class=flex><strong id=heading>Contents</strong><button onclick="box.close()" aria-label="Close" style="font-size:26px">×</button></div><section></section></dialog>
-<script src="guide.js"></script><script>
+<script src="guide.js?v=parts2"></script><script>
 const main=document.querySelector('main'),box=document.querySelector('dialog'),area=document.querySelector('section'),key='phunk-guide-01',num=i=>String(i).padStart(2,'0')
 let state={last:0,done:[],ticks:{}},i=0
 try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
-const intros=["A project keeps your samples and patterns together. Back up your work first, then give this beat its own empty slot.", "A bank is a set of 16 pads. Giving each bank a job makes it easy to find your drums and keeps the original recording handy if you want to chop it again.", "You’re turning a short piece of audio from another device into a sound you can play on a pad. Pick a phrase and leave a little extra at both ends for trimming.", "Already have a WAV? Import it from the card. If you just played something you liked and missed Record, try Skip Back first.", "Trimming sets where a recording starts and stops. Chopping splits it into smaller pieces you can play in a different order, like turning one piano phrase into four separate chords.", "A mute group lets each new chop cut off the last one. Listen for how a short silence before the final chop changes the rhythm.", "Pitch is how high or low a sound is. Speed is how fast it plays. Try slowing a sample in Vinyl mode and listen for both changes together.", "Decide what happens when you lift your finger. A drum hit might ring out, while a vocal chop might sound better if it stops the instant you let go.", "A pattern remembers which pads you hit and when. You’ll record two bars of drums that repeat while you work out what to play over them.", "In TR-REC, the pads stand for moments in time. Each one marks a sixteenth of a bar, so you can place the kick, snare and hats one at a time.", "You’ll build a one-bar loop in DOOM OS. Each track holds a sound, and the lit steps show when that sound plays.", "You’ll play several chops over your drums in one take. The blinking REC light gives you a chance to practise before the SP starts keeping your hits.", "One hit sticking out? Change how hard it lands, how long it lasts or when it plays without recording the rest of the pattern again.", "A perfectly even loop can feel stiff. Try alternating loud and soft hats, then move one snare slightly late and listen for a more relaxed feel.", "You can turn one bass sound into several notes. Start with a note that fits the sample and play it alongside the kick.", "An instrument gives you a sound you can play at different pitches and shape as you go. Preview a few and pick one that leaves room for your sample.", "You’re deciding which sounds sit up front. Get the kick and snare working together, then bring up the sample until you can hear it clearly without losing the drums.", "The kick, bass and sample can all crowd the low end. Try clearing some bass from the sample or letting the bass dip briefly each time the kick hits.", "An effects bus sends selected sounds through the same effect. Try adding texture to the sample while leaving the drums clean so the kick still hits hard.", "Automation remembers a change to an effect and repeats it with the pattern. Try a brief stutter at the end of a bar to lead into the next one.", "Resampling records what you play, effects included, onto a new pad. You can then chop, reverse or pitch the whole performance as one sound.", "Bouncing turns your DOOM mix into a single recording. Choose a tight ending for a repeating loop, or leave room for the last echo to fade.", "A chain tells the SP which patterns to play in order. Try a sparse intro, bring in the full beat, then drop the drums out for a break.", "A finished sample lets you bring the whole beat into Ableton in one go. Export separate sounds if you want to keep adjusting the balance there.", "Pick one idea and make a short loop. The aim is to hear how one choice, like leaving a gap or pitching a phrase down, changes the feel.", "Find the symptom that matches what you hear and start there. Change one setting at a time, then play the same pad or loop again.", "If a recording is silent, check what the SP was listening to. If a saved pattern won’t let you edit it, start with the DOOM section below.", "Use this page when you know what you want to do on the Roland screen but can’t remember the buttons. A plus sign means to hold the first button while pressing the second.", "These shortcuts cover the DOOM grid and its editing tools. Pay attention to VALUE here. Turning it and pressing it do different jobs.", "If a screen or button behaves differently on your SP, check which version you’re using. The links below take you to the full manuals for more detail."];
+const order=parts.flatMap(part=>part[2])
+const indexOf=id=>order.indexOf(id)
+const label=id=>num(indexOf(id)+1)
+const jump=id=>{location.hash=id||''}
+if(!state.partsEdition){
+ const mapping={15:[null,null,null,null,0,1,2,3,4],27:[null,null,null,null,0,1,2,3,4,5,6]}
+ const old={...state.ticks}
+ for(const id of [15,27,18]){
+   for(const k of Object.keys(old))if(k.startsWith(id+'-'))delete state.ticks[k]
+   for(const [j,dest] of (mapping[id]||[0,1,1,2,2,3,4,5,5,5,6]).entries()){
+     if(dest!=null&&old[id+'-'+j])state.ticks[id+'-'+dest]=true
+   }
+   if(state.done.includes(id))pages[id-1].rows.forEach((r,j)=>state.ticks[id+'-'+j]=true)
+ }
+ for(const [id,dest] of [[15,39],[27,50]])for(let j=1;j<=3;j++)if(old[id+'-'+j])state.ticks[dest+'-'+j]=true
+ state.partsEdition=true;save()
+}
 function contents(search=false){
- heading.textContent=search?'[search.]':'[contents.]';area.innerHTML='<input type=search placeholder="Search tasks or controls" aria-label="Search handbook"><div class=list></div>'
- let input=area.firstChild
- input.oninput=()=>area.lastChild.innerHTML=pages.map((p,j)=>[p.title,p.mode,intros[j],...p.rows.flat()].join(' ').replace(/<[^>]*>/g,'').toLowerCase().includes(input.value.trim().toLowerCase())?'<a onclick="box.close()" href="#'+(j+1)+'"><i>'+num(j+1)+'</i>'+p.title+' '+(state.done.includes(j+1)?'✓':'')+'</a>':'').join('')||'No matching tasks.'
- input.hidden=!search;input.oninput();box.showModal();if(search)input.focus()
+ heading.textContent=search?'[search.]':'[contents.]'
+ area.innerHTML='<input type=search placeholder="Search tasks or controls" aria-label="Search handbook"><div class=list></div>'
+ const [input,list]=area.children
+ const normal=s=>s.toLowerCase().replace(/<[^>]*>/g,'').replace(/[^a-z0-9]/g,'')
+ const group={11:'Grid & recording',13:'Edit the groove',15:'Bass & instruments',17:'Mix & effects',48:'Bounce, save & help'}
+ const link=id=>'<a onclick="box.close()" href="#'+id+'"><i>'+label(id)+'</i>'+pages[id-1].title+(state.done.includes(id)?' ✓':'')+'</a>'
+ input.hidden=!search
+ input.oninput=()=>{
+ const q=normal(input.value)
+ list.innerHTML=parts.map(([title,desc,ids],j)=>{
+ const matches=ids.filter(id=>{let p=pages[id-1];return normal([title,p.title,p.intro,p.end,...p.rows.flat()].join(' ')).includes(q)})
+ if(!matches.length)return ''
+ let name=num(j+1)+' / '+title
+ if(search)return '<h2>'+name+'</h2>'+matches.map(link).join('')
+ const n=ids.filter(id=>state.done.includes(id)).length
+ return '<details '+(ids.includes(i)?'open':'')+'><summary>'+name+'<small>'+n+' / '+ids.length+'</small></summary><p>'+desc+'</p>'+ids.map(id=>(group[id]?'<h2>'+group[id]+'</h2>':'')+link(id)).join('')+'</details>'
+ }).join('')||'No matching lessons.'
+ }
+ input.oninput();box.showModal()
+ if(search)input.focus()
+ else list.querySelector('details[open]')?.scrollIntoView({block:'nearest'})
 }
 function zoom(){heading.textContent=pages[i-1].cap;area.innerHTML='<img alt="Enlarged reference" class="'+(i===1?'':'screen')+'" src="'+pages[i-1].pic+'">';box.showModal()}
 function tick(btn,j){let k=i+'-'+j;state.ticks[k]=!state.ticks[k];btn.setAttribute('aria-pressed',state.ticks[k]);btn.firstChild.textContent=state.ticks[k]?'✓':pages[i-1].rows[j][1];save()}
@@ -99,19 +135,21 @@ function spread(){
  let left=container.firstElementChild,right=document.createElement('div')
  let heads=[...left.querySelectorAll('h2')],split=heads[Math.ceil(heads.length/2)]
  if(split){while(split){let n=split.nextElementSibling;right.append(split);split=n}}
- else right.append(left.lastElementChild)
+ else right.append(...Array.from(left.children).slice(1))
  container.append(right)
 }
 function render(){
  box.close();i=Number(location.hash.slice(1));if(!pages[i-1])i=0
  let p=pages[i-1],done=state.done.includes(i)
  document.title=(p?p.title:'[sp-404mk2.]')+' — phunk cult.'
- if(!i){main.innerHTML=`<div class=hero><div><div class=small>Operating instructions &nbsp; / &nbsp; Vol. 01</div><h1>[sp-404mk2.]</h1><p class=sub>and how to use this thing.</p><div class=actions><a class=cta href="#${state.last||1}">${state.last?'Resume':'Start here'} <span>→</span></a><button onclick="contents()">All topics</button></div><p class=saved>${state.last?num(state.last)+' / '+pages[state.last-1].title:'Roland SP-404MK2 + DOOM OS'}</p></div><aside><img src=sp.webp alt="Painted SP-404MK2 with the PHUNK CULT rainbow eye"></aside></div>`;return}
+ if(!i){main.innerHTML=`<div class=hero><div><div class=small>Operating instructions &nbsp; / &nbsp; Vol. 02</div><h1>[sp-404mk2.]</h1><p class=sub>and how to use this thing.</p><div class=actions><a class=cta href="#${state.last||31}">${state.last?'Resume':'Start here'} <span>→</span></a><button onclick="contents()">Browse parts</button></div><p class=saved>${state.last?label(state.last)+' / '+pages[state.last-1].title:'8 parts   /   51 lessons   /   Roland + DOOM OS'}</p></div><aside><img src=sp.webp alt="Painted SP-404MK2 with the PHUNK CULT rainbow eye"></aside></div>`;return}
  state.last=i;save()
- main.innerHTML=`<article class=reader><div class=flex><span class=small>${p.mode} &nbsp; / &nbsp; ${num(i)}</span><span id=status aria-live=polite>${state.done.length} of 30 complete</span></div><h1>${p.title}</h1><div class=track><div style="width:${state.done.length/30*100}%"></div></div><div class="${p.pic?'grid':'solo'}"><div><p class=intro>${intros[i-1]}</p>${p.rows.map(([type,t,v],j)=>type==='head'?'<h2>'+t+'</h2>':type==='step'?`<button class=step aria-pressed="${!!state.ticks[i+'-'+j]}" onclick="tick(this,${j})"><i>${state.ticks[i+'-'+j]?'✓':t}</i><span>${v}</span></button>`:type==='link'?'<a class=link href="'+v+'">'+t+' ↗</a>':'<div class=ref>'+t.replace(/^(.+?) {2,}/,'<b>$1</b> ')+'</div>').join('')}<p class=end>${p.end}</p></div>${p.pic?`<button class=visual onclick="zoom()" aria-label="Enlarge ${p.cap}"><img class="${i===1?'device':''}" src="${p.pic}" alt="${p.cap}"><span class=caption>${p.cap} &nbsp; ⤢</span></button>`:''}</div>
- <div class="flex bottom"><a href="#${i-1||''}">← ${i===1?'Home':'Back'}</a><button id=finish class="${done?'done':'cta'}" onclick="finish()">${done?'✓ Completed · Undo':'Mark complete'}</button><a href="#${i===30?'':i+1}" class="${done?'cta':''}">${i===30?'Home':'Next'} →</a></div></article>`;spread()
+ const section=parts[p.part-1][2],at=indexOf(i),next=order[at+1]||'',prev=order[at-1]||''
+ const count=section.filter(id=>state.done.includes(id)).length
+ main.innerHTML=`<article class=reader><div class=flex><button class=small onclick="contents()">Part ${num(p.part)} &nbsp; / &nbsp; ${p.mode}</button><span id=status aria-live=polite>${count} of ${section.length} complete in this part</span></div><h1>${p.title}</h1><div class=track><div style="width:${count/section.length*100}%"></div></div><div class="${p.pic?'grid':'solo'}"><div><p class=intro>${p.intro}</p>${p.rows.map(([type,t,v],j)=>type==='head'?'<h2>'+t+'</h2>':type==='step'?`<button class=step aria-pressed="${!!state.ticks[i+'-'+j]}" onclick="tick(this,${j})"><i>${state.ticks[i+'-'+j]?'✓':t}</i><span>${v}</span></button>`:type==='link'?'<a class=link href="'+v+'">'+t+' ↗</a>':'<div class=ref>'+t.replace(/^(.+?) {2,}/,'<b>$1</b> ')+'</div>').join('')}<p class=end>${p.end}</p>${(p.links||[]).map(([id,title])=>`<a class=route href="#${id}">${title} →</a>`).join('')}</div>${p.pic?`<button class=visual onclick="zoom()" aria-label="Enlarge ${p.cap}"><img class="${i===1?'device':''}" src="${p.pic}" alt="${p.cap}"><span class=caption>${p.cap} &nbsp; ⤢</span></button>`:''}</div>
+ <div class="flex bottom"><a href="#${prev}">← ${!prev?'Home':'Back'}</a><button id=finish class="${done?'done':'cta'}" onclick="finish()">${done?'✓ Completed · Undo':'Mark complete'}</button><a href="#${next}" class="${done?'cta':''}">${!next?'Home':p.part!==pages[next-1].part?'Next part':'Next'} →</a></div></article>`;spread()
 }
 onhashchange=()=>{render();scrollTo(0,0)}
-onkeydown=e=>{if(box.open)return;if(e.key==='ArrowRight'&&i<30)location.hash=i+1;if(e.key==='ArrowLeft'&&i)location.hash=i-1||''}
+onkeydown=e=>{if(box.open)return;if(e.key==='ArrowRight'&&indexOf(i)<order.length-1)jump(order[indexOf(i)+1]);if(e.key==='ArrowLeft'&&i)jump(order[indexOf(i)-1])}
 render()
 </script></html>
