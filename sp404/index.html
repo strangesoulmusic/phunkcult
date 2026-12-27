@@ -26,12 +26,12 @@
 }
 
 body{--gold:#fdb515;background:#0b1018}
-main{min-height:calc(100svh - 156px);display:grid;place-items:center;background:url(table.webp) center top/100% 100% no-repeat;padding:clamp(62px,10vh,118px) 0 clamp(43px,6.5vh,96px)}
+main{min-height:calc(100svh - 156px);display:grid;place-items:center;background:#0b1424;padding:clamp(62px,10vh,118px) 0 clamp(43px,6.5vh,96px)}
 footer{background:#09090b;height:48px;position:relative;--bars:26px;text-transform:none;font-size:12px;letter-spacing:0;margin-bottom:26px}
 .transmission span{text-transform:none}
 .hero,.reader{width:min(79vw,1110px);position:relative;min-height:0;isolation:isolate;padding:0;border-radius:6px 9px 9px 6px;box-shadow:0 1px #8e8369,0 3px #e3daba,0 4px #766b58,0 6px #ddd1b7,0 8px #908573,0 10px #151b26,0 12px 0 3px #080e19,0 20px 20px #0b0301bb,0 38px 52px #1a090999}
 .hero:after,.reader:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(90deg,#0001,transparent 2%,transparent 42%,#0000000a 45%,#0002 48.5%,#0005 49.8%,#000a 50%,#0003 50.5%,transparent 55%,transparent 98%,#fff1);z-index:3}
-.hero{grid-template-columns:1fr 1fr;align-items:stretch;background:#fffde0;color:var(--ink);min-height:clamp(480px,65svh,760px);transform:rotate(-1deg)}
+.hero{grid-template-columns:1fr 1fr;align-items:stretch;background:#fffde0;color:var(--ink);min-height:clamp(480px,65svh,760px);transform:none}
 .hero>div{display:flex;flex-direction:column;align-items:flex-start;text-align:left;justify-content:center;padding:clamp(24px,3.2vw,55px);position:relative;min-width:0}
 .hero .small{color:var(--ink);position:absolute;top:8%;width:86%;border-bottom:1px solid;padding:0 0 12px;letter-spacing:1px;font-size:clamp(10px,.87vw,13px)}
 .hero h1{font-size:min(6vw,84px);letter-spacing:-.045em;white-space:nowrap;margin:0 0 6px -.05em}
@@ -50,8 +50,17 @@ footer{background:#09090b;height:48px;position:relative;--bars:26px;text-transfo
 .hero,.reader{width:min(89vw,510px);transform:none;display:block}.hero:after,.reader:after{background:linear-gradient(90deg,#0004,transparent 3%,transparent 99%,#0002)}
 .hero{min-height:0;overflow:visible}.hero>div{padding:23px 6vw 20px;display:block;text-align:center}.hero .small{position:static;width:100%}.hero h1{font-size:min(13vw,74px);margin:23px 0 6px}.hero .sub{font-size:min(5.6vw,28px)}.hero .actions{margin-top:20px}.hero .saved{position:static;margin-top:16px}.hero aside{border-radius:0 0 6px 6px;padding:22px 0 40px;border-top:2px solid #131313}.hero img{width:min(40%,18svh)}
 .reader{padding:26px 6vw;background:#171718}.reader h1{max-width:none}.grid,.solo{display:block}.bottom{display:flex;gap:8px}.bottom .cta{padding:12px 8px}.bottom button,.bottom a{font-size:13px}.visual img.device{width:155px}.step{padding:7px 0}footer{font-size:11px}}
+header{background:#0a0a0c;color:var(--paper);height:82px;border-bottom:1px solid #ffffff12}
+header a:hover,header button:hover{color:var(--gold)}.stripe{display:block;margin:5px auto 0;height:5px;width:98%}
+main{position:relative;isolation:isolate;padding:clamp(36px,6vh,90px) 0 clamp(50px,7vh,100px)}
+main:before,main:after{content:"";position:absolute;inset:0 50% 0 0;background:linear-gradient(#04091955,#04091822 50%,#03071588),url(deck.webp) left top/max(365%,1550px) auto repeat-y;z-index:-1}
+main:after{inset:0 0 0 50%;transform:scaleX(-1)}
+.hero aside{background-color:#101b2a}
+.hero .sub{text-align:center;width:100%}
+input[hidden]{display:none}
+@media(max-width:760px){header{height:70px;padding:0 4vw;gap:8px}.brand{font-size:clamp(18px,5.8vw,24px);letter-spacing:-1px}nav{font-size:13px;gap:13px}main{padding:30px 0 44px}}
 </style>
-<header><a href="#" class=brand>phunk cult.</a><nav><button onclick="contents()"><svg width="17" height="14" viewBox="0 0 17 14"><path stroke="currentColor" stroke-width="2" d="M0 2h17M0 7h17M0 12h17"/></svg>Contents</button><a href="#28">Shortcuts</a></nav></header><div class=stripe></div>
+<header><a href="#" class=brand>[phunk cult.]<span class=stripe></span></a><nav><button onclick="contents(true)"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5L18 18"/></svg>Search</button><button onclick="contents()"><svg width="17" height="14" viewBox="0 0 17 14"><path stroke="currentColor" stroke-width="2" d="M0 2h17M0 7h17M0 12h17"/></svg>Contents</button></nav></header>
 <main></main><footer><a href="https://phunkcult.com/">← phunkcult.com</a><div class="transmission"><span>end of transmission.</span></div><a href="manual.pdf" download>Download PDF ↓</a></footer>
 <dialog><div class=flex><strong id=heading>Contents</strong><button onclick="box.close()" aria-label="Close" style="font-size:26px">×</button></div><section></section></dialog>
 <script src="guide.js"></script><script>
@@ -59,11 +68,11 @@ const main=document.querySelector('main'),box=document.querySelector('dialog'),a
 let state={last:0,done:[],ticks:{}},i=0
 try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
-function contents(){
- heading.textContent='[contents.]';area.innerHTML='<input type=search placeholder="Search tasks or controls" aria-label="Search handbook"><div class=list></div>'
+function contents(search=false){
+ heading.textContent=search?'[search.]':'[contents.]';area.innerHTML='<input type=search placeholder="Search tasks or controls" aria-label="Search handbook"><div class=list></div>'
  let input=area.firstChild
  input.oninput=()=>area.lastChild.innerHTML=pages.map((p,j)=>[p.title,p.mode,...p.rows.flat()].join(' ').replace(/<[^>]*>/g,'').toLowerCase().includes(input.value.trim().toLowerCase())?'<a onclick="box.close()" href="#'+(j+1)+'"><i>'+num(j+1)+'</i>'+p.title+' '+(state.done.includes(j+1)?'✓':'')+'</a>':'').join('')||'No matching tasks.'
- input.oninput();box.showModal();input.focus()
+ input.hidden=!search;input.oninput();box.showModal();if(search)input.focus()
 }
 function zoom(){heading.textContent=pages[i-1].cap;area.innerHTML='<img alt="Enlarged reference" class="'+(i===1?'':'screen')+'" src="'+pages[i-1].pic+'">';box.showModal()}
 function tick(btn,j){let k=i+'-'+j;state.ticks[k]=!state.ticks[k];btn.setAttribute('aria-pressed',state.ticks[k]);btn.firstChild.textContent=state.ticks[k]?'✓':pages[i-1].rows[j][1];save()}
