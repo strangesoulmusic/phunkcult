@@ -1,0 +1,92 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>phunk cult. — SP-404MK2</title><link rel=icon href="PHUNK-Eye.ico">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101011;color:#fffde0;font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;--gold:#ffca46;--ink:#101b2a;--paper:#fffde0}a,button{font:inherit;color:inherit;cursor:pointer;text-decoration:none;background:none;border:0;padding:0}button:hover,a:hover{color:var(--gold)}:focus-visible{outline:3px solid #e98837;outline-offset:4px}header,footer,nav,.flex{display:flex;align-items:center;justify-content:space-between;gap:18px}header{background:var(--paper);color:var(--ink);padding:0 6vw;height:76px;font-weight:700}header a:hover,header button:hover{color:#975100}.brand{letter-spacing:-1.6px;font-size:28px}.stripe{height:6px;background:linear-gradient(90deg,#e33d49 16.66%,#ee8234 0 33.33%,#fdb515 0 50%,#269966 0 66.66%,#438acf 0 83.33%,#a16ccb 0)}nav{gap:32px;font-size:15px}nav button{display:flex;gap:9px;align-items:center}.hero{display:grid;grid-template-columns:60% 40%;align-items:center;min-height:calc(100svh - 146px);padding:48px 7vw;background:linear-gradient(90deg,#08172999,transparent),url(deck.webp) left top/355% auto repeat-y}.hero img{width:min(85%,38svh,360px);justify-self:center;filter:drop-shadow(0 16px 16px #0007)}h1,h2,p{margin:0}h1{font-size:clamp(32px,4vw,60px);letter-spacing:-.05em;line-height:1.08}.hero h1{font-size:8.55vw;letter-spacing:-.035em;margin:33px 0 6px -.035em}.sub{font-size:3vw;font-weight:700;letter-spacing:-.045em}.small,footer{font:bold 12px/1.4 Arial;letter-spacing:1.35px;text-transform:uppercase}.small,h2{color:var(--gold)}.cta{display:inline-flex;align-items:center;justify-content:space-between;gap:36px;background:var(--gold);color:#101011;padding:16px 23px;border-radius:6px;font-weight:750;letter-spacing:-.3px}.cta:hover{background:var(--paper);color:#101011}.actions{display:flex;gap:26px;align-items:center;margin-top:46px;font-weight:bold}.saved{margin-top:20px;font-size:14px;color:#dddccf}footer{padding:0 6vw;height:64px;color:#b6b6af;font-size:10px}footer a{color:var(--paper)}.reader{max-width:1140px;margin:auto;padding:42px 5vw;min-height:calc(100svh - 146px)}.reader h1{margin:12px 0 22px}.track{height:4px;background:#353537}.track div{height:100%;background:var(--gold)}.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:5vw;align-items:center}.solo{max-width:740px}h2{font-size:16px;margin:24px 0 8px;text-transform:uppercase}.step,.ref{display:flex;text-align:left;align-items:baseline;gap:16px;padding:7px 0;color:#c9c9bf;line-height:1.4;font-size:15px;width:100%}.step b,.ref b{color:var(--paper)}.step i{font: bold 13px monospace;color:#aaa;width:24px;flex:none}.step[aria-pressed=true] i,.done{color:#60dba0}.step[aria-pressed=true]{color:#999}.step:hover{background:#222}.end{margin:22px 0 0;font-weight:bold;line-height:1.45}.visual{display:grid;justify-items:center;align-content:center;text-align:center;padding:36px 0;gap:28px}.visual img{width:min(100%,320px);display:block;image-rendering:pixelated}.visual img.device{width:190px;image-rendering:auto}.caption{color:#b7b7af;font-size:13px}.bottom{border-top:1px solid #404040;padding-top:22px;margin-top:32px;font-weight:bold}.bottom button{font-size:15px}dialog{width:min(580px,94vw);background:#171719;color:var(--paper);border:1px solid #555;border-radius:10px;padding:22px;max-height:85svh}dialog::backdrop{background:#000b}dialog input{width:100%;padding:14px;background:#28282a;color:white;border:0;font:inherit;margin:18px 0}.list{max-height:52svh;overflow:auto}.list a{display:flex;gap:15px;padding:13px 4px;border-bottom:1px solid #353535;font-weight:bold}.list i{font:14px monospace;color:var(--gold)}dialog img{max-width:100%;max-height:65svh;display:block;margin:22px auto}.screen{width:100%;image-rendering:pixelated}.link{display:block;padding:10px 0;text-decoration:underline}#status{font-size:13px}
+@media(max-width:760px){header{height:64px}.brand{font-size:23px}nav{gap:14px;font-size:14px}nav svg{display:none}.hero{grid-template-columns:1fr;text-align:center;gap:30px;padding:36px 4vw;min-height:calc(100svh - 128px)}.hero h1{font-size:14.6vw;margin:20px 0 5px}.sub{font-size:6vw}.hero img{width:min(46vw,23svh)}.actions{margin-top:28px;justify-content:center;gap:18px;font-size:15px}.cta{gap:14px;padding:14px 16px}.grid{display:block}.reader{padding:25px 6vw}.bottom{gap:10px}.bottom button{font-size:14px}.small{font-size:10px}footer{font-size:9px;letter-spacing:.5px}.visual{padding:35px 0 4px}#status{font-size:11px}.step{gap:7px}.ref{flex-wrap:wrap;gap:7px}}
+.transmission{
+  --ink:#09090b;
+  display:flex;
+  align-items:flex-end;
+  justify-content:flex-end;
+  position:absolute;inset:auto 0 calc(-1 * var(--bars));
+  height:var(--bars);pointer-events:none;
+  background:
+    linear-gradient(90deg,#e76b70 14.285%,#151519 14.285% 28.57%,#fdb515 28.57% 42.855%,#111114 42.855% 57.14%,#69b9b5 57.14% 71.425%,#131316 71.425% 85.71%,#c084b8 85.71%) top/100% 34% no-repeat,
+    var(--ink);
+}
+.transmission::before{
+  content:"";
+  flex:1;
+  height:67%;
+  background:linear-gradient(90deg,#213457 26%,#fffde0 26% 52%,#564d88 52% 78%,#17171b 78% 90%,#050507 90% 96%,#222126 96%);
+}
+.transmission span{
+  display:flex;align-items:center;height:67%;padding:0 clamp(10px,5vw,78px) 0 12px;
+  color:#fffde0;font:700 11px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;
+  letter-spacing:-.025em;white-space:nowrap
+}
+
+body{--gold:#fdb515;background:#0b1018}
+main{min-height:calc(100svh - 156px);display:grid;place-items:center;background:url(table.webp) center top/100% 100% no-repeat;padding:clamp(62px,10vh,118px) 0 clamp(43px,6.5vh,96px)}
+footer{background:#09090b;height:48px;position:relative;--bars:26px;text-transform:none;font-size:12px;letter-spacing:0;margin-bottom:26px}
+.transmission span{text-transform:none}
+.hero,.reader{width:min(79vw,1110px);position:relative;min-height:0;isolation:isolate;padding:0;border-radius:6px 9px 9px 6px;box-shadow:0 1px #8e8369,0 3px #e3daba,0 4px #766b58,0 6px #ddd1b7,0 8px #908573,0 10px #151b26,0 12px 0 3px #080e19,0 20px 20px #0b0301bb,0 38px 52px #1a090999}
+.hero:after,.reader:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(90deg,#0001,transparent 2%,transparent 42%,#0000000a 45%,#0002 48.5%,#0005 49.8%,#000a 50%,#0003 50.5%,transparent 55%,transparent 98%,#fff1);z-index:3}
+.hero{grid-template-columns:1fr 1fr;align-items:stretch;background:#fffde0;color:var(--ink);min-height:clamp(480px,65svh,760px);transform:rotate(-1deg)}
+.hero>div{display:flex;flex-direction:column;align-items:flex-start;text-align:left;justify-content:center;padding:clamp(24px,3.2vw,55px);position:relative;min-width:0}
+.hero .small{color:var(--ink);position:absolute;top:8%;width:86%;border-bottom:1px solid;padding:0 0 12px;letter-spacing:1px;font-size:clamp(10px,.87vw,13px)}
+.hero h1{font-size:min(6vw,84px);letter-spacing:-.045em;white-space:nowrap;margin:0 0 6px -.05em}
+.hero .sub{font-size:min(2.25vw,31px);letter-spacing:-.04em}
+.hero .actions{margin-top:40px;font-size:15px;gap:20px}.hero .cta{background:var(--ink);color:var(--paper)}.hero .cta:hover{color:var(--gold)}.hero button:hover{color:#995012}
+.hero .saved{position:absolute;bottom:8%;font-weight:bold;color:#454639;font-size:13px}
+.hero aside{background:url(deck.webp) left center/360% auto;display:grid;place-items:center;border-radius:0 8px 8px 0;position:relative}
+.hero aside:after{content:"PHUNK CULT.     /     PC–404";font:bold 10px Arial;letter-spacing:1px;white-space:pre;position:absolute;bottom:6%;color:#fffde0}
+.hero img{width:56%;max-height:49svh;object-fit:contain;max-width:312px}
+.reader{background:linear-gradient(90deg,#1a1a1b 50%,#151516 50%);padding:34px 3vw;min-height:60svh;display:flex;flex-direction:column}
+.reader h1{font-size:clamp(28px,3vw,43px);max-width:46%;margin-bottom:15px}.grid,.solo{display:grid;grid-template-columns:1fr 1fr;gap:6vw;flex:1;max-width:none;align-items:center}.grid>div,.solo>div{min-width:0}
+.step{padding:5px 0;font-size:14px;gap:9px}.step i{width:23px}.visual{width:100%;align-self:stretch;align-content:center;gap:30px}.visual img{max-width:100%}.visual img.device{width:min(64%,245px)}.reader h2{margin-top:19px;font-size:15px}
+.bottom{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:6vw}.bottom a:last-child{grid-area:1/2;justify-self:end}.bottom button{grid-area:1/1;justify-self:end}.bottom a:first-child{grid-area:1/1;justify-self:start}.bottom .cta{padding:12px 15px}.end{line-height:1.5}
+@media(max-width:980px){.hero,.reader{width:88vw}.hero h1{font-size:6.7vw}.hero .actions{gap:13px}.hero .cta{gap:15px}.reader h1{max-width:46%}}
+@media(max-width:760px){main{min-height:calc(100svh - 144px);padding:54px 0 42px;background-size:auto 100%;background-position:49% top}
+.hero,.reader{width:min(89vw,510px);transform:none;display:block}.hero:after,.reader:after{background:linear-gradient(90deg,#0004,transparent 3%,transparent 99%,#0002)}
+.hero{min-height:0;overflow:visible}.hero>div{padding:23px 6vw 20px;display:block;text-align:center}.hero .small{position:static;width:100%}.hero h1{font-size:min(13vw,74px);margin:23px 0 6px}.hero .sub{font-size:min(5.6vw,28px)}.hero .actions{margin-top:20px}.hero .saved{position:static;margin-top:16px}.hero aside{border-radius:0 0 6px 6px;padding:22px 0 40px;border-top:2px solid #131313}.hero img{width:min(40%,18svh)}
+.reader{padding:26px 6vw;background:#171718}.reader h1{max-width:none}.grid,.solo{display:block}.bottom{display:flex;gap:8px}.bottom .cta{padding:12px 8px}.bottom button,.bottom a{font-size:13px}.visual img.device{width:155px}.step{padding:7px 0}footer{font-size:11px}}
+</style>
+<header><a href="#" class=brand>phunk cult.</a><nav><button onclick="contents()"><svg width="17" height="14" viewBox="0 0 17 14"><path stroke="currentColor" stroke-width="2" d="M0 2h17M0 7h17M0 12h17"/></svg>Contents</button><a href="#28">Shortcuts</a></nav></header><div class=stripe></div>
+<main></main><footer><a href="https://phunkcult.com/">← phunkcult.com</a><div class="transmission"><span>end of transmission.</span></div><a href="manual.pdf" download>Download PDF ↓</a></footer>
+<dialog><div class=flex><strong id=heading>Contents</strong><button onclick="box.close()" aria-label="Close" style="font-size:26px">×</button></div><section></section></dialog>
+<script src="guide.js"></script><script>
+const main=document.querySelector('main'),box=document.querySelector('dialog'),area=document.querySelector('section'),key='phunk-guide-01',num=i=>String(i).padStart(2,'0')
+let state={last:0,done:[],ticks:{}},i=0
+try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+function contents(){
+ heading.textContent='[contents.]';area.innerHTML='<input type=search placeholder="Search tasks or controls" aria-label="Search handbook"><div class=list></div>'
+ let input=area.firstChild
+ input.oninput=()=>area.lastChild.innerHTML=pages.map((p,j)=>[p.title,p.mode,...p.rows.flat()].join(' ').replace(/<[^>]*>/g,'').toLowerCase().includes(input.value.trim().toLowerCase())?'<a onclick="box.close()" href="#'+(j+1)+'"><i>'+num(j+1)+'</i>'+p.title+' '+(state.done.includes(j+1)?'✓':'')+'</a>':'').join('')||'No matching tasks.'
+ input.oninput();box.showModal();input.focus()
+}
+function zoom(){heading.textContent=pages[i-1].cap;area.innerHTML='<img alt="Enlarged reference" class="'+(i===1?'':'screen')+'" src="'+pages[i-1].pic+'">';box.showModal()}
+function tick(btn,j){let k=i+'-'+j;state.ticks[k]=!state.ticks[k];btn.setAttribute('aria-pressed',state.ticks[k]);btn.firstChild.textContent=state.ticks[k]?'✓':pages[i-1].rows[j][1];save()}
+function finish(){let done=state.done.includes(i);state.done=done?state.done.filter(v=>v!==i):[...state.done,i];pages[i-1].rows.forEach((r,j)=>state.ticks[i+'-'+j]=!done);save();let y=scrollY;render();scrollTo(0,y);document.querySelector('#finish').focus({preventScroll:true})}
+function spread(){
+ let container=main.querySelector('.solo')
+ if(!container)return
+ let left=container.firstElementChild,right=document.createElement('div')
+ let heads=[...left.querySelectorAll('h2')],split=heads[Math.ceil(heads.length/2)]
+ if(split){while(split){let n=split.nextElementSibling;right.append(split);split=n}}
+ else right.append(left.lastElementChild)
+ container.append(right)
+}
+function render(){
+ box.close();i=Number(location.hash.slice(1));if(!pages[i-1])i=0
+ let p=pages[i-1],done=state.done.includes(i)
+ document.title=(p?p.title:'[sp-404mk2.]')+' — phunk cult.'
+ if(!i){main.innerHTML=`<div class=hero><div><div class=small>Operating instructions &nbsp; / &nbsp; Vol. 01</div><h1>[sp-404mk2.]</h1><p class=sub>and how to use this thing.</p><div class=actions><a class=cta href="#${state.last||1}">${state.last?'Resume':'Start here'} <span>→</span></a><button onclick="contents()">All topics</button></div><p class=saved>${state.last?num(state.last)+' / '+pages[state.last-1].title:'Roland SP-404MK2 + DOOM OS'}</p></div><aside><img src=sp.webp alt="Painted SP-404MK2 with the PHUNK CULT rainbow eye"></aside></div>`;return}
+ state.last=i;save()
+ main.innerHTML=`<article class=reader><div class=flex><span class=small>${p.mode} &nbsp; / &nbsp; ${num(i)}</span><span id=status aria-live=polite>${state.done.length} of 30 complete</span></div><h1>${p.title}</h1><div class=track><div style="width:${state.done.length/30*100}%"></div></div><div class="${p.pic?'grid':'solo'}"><div>${p.rows.map(([type,t,v],j)=>type==='head'?'<h2>'+t+'</h2>':type==='step'?`<button class=step aria-pressed="${!!state.ticks[i+'-'+j]}" onclick="tick(this,${j})"><i>${state.ticks[i+'-'+j]?'✓':t}</i><span>${v}</span></button>`:type==='link'?'<a class=link href="'+v+'">'+t+' ↗</a>':'<div class=ref>'+t.replace(/^(.+?) {2,}/,'<b>$1</b> ')+'</div>').join('')}<p class=end>${p.end}</p></div>${p.pic?`<button class=visual onclick="zoom()" aria-label="Enlarge ${p.cap}"><img class="${i===1?'device':''}" src="${p.pic}" alt="${p.cap}"><span class=caption>${p.cap} &nbsp; ⤢</span></button>`:''}</div>
+ <div class="flex bottom"><a href="#${i-1||''}">← ${i===1?'Home':'Back'}</a><button id=finish class="${done?'done':'cta'}" onclick="finish()">${done?'✓ Completed · Undo':'Mark complete'}</button><a href="#${i===30?'':i+1}" class="${done?'cta':''}">${i===30?'Home':'Next'} →</a></div></article>`;spread()
+}
+onhashchange=()=>{render();scrollTo(0,0)}
+onkeydown=e=>{if(box.open)return;if(e.key==='ArrowRight'&&i<30)location.hash=i+1;if(e.key==='ArrowLeft'&&i)location.hash=i-1||''}
+render()
+</script></html>
