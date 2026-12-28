@@ -77,60 +77,50 @@ main:before,main:after{opacity:.46}
 .list details{border-bottom:1px solid #383838}.list summary{cursor:pointer;font-size:17px;font-weight:bold;padding:15px 2px}.list summary::marker{color:var(--gold)}.list small{float:right;color:#bab9ad;font-weight:400}.list details[open] summary,.list summary:hover,.route{color:var(--gold)}.list p{font-size:15px;color:#cccac2;line-height:1.5;margin-bottom:12px}.list a{font-size:15px;line-height:1.35;padding-left:12px}.list{max-height:60svh}.route{display:inline-block;font-weight:bold;margin:18px 18px 0 0;font-size:15px;text-decoration:underline;text-underline-offset:4px}.route:hover{color:var(--paper)}
 .reader .small{text-align:left;max-width:46%}.reader .small:hover{text-decoration:underline}.step{font-size:clamp(16px,1.14vw,18px);line-height:1.45}.reader .flex:first-child{align-items:flex-start}#status{text-align:right;font-size:13px}.reader h1{overflow-wrap:anywhere}
 @media(max-width:760px){.reader .small{max-width:62%}#status{font-size:11px;max-width:34%}.bottom{flex-wrap:wrap}.reader .bottom a,.reader .bottom button{font-size:12px}.bottom .cta{padding:10px 7px}.list summary{font-size:15px}.list small{font-size:11px}.reader .flex{gap:8px}.reader .ref{overflow-wrap:anywhere}.hero .saved{line-height:1.4}}
-.switch{display:flex;gap:10px;margin:18px 0 12px}.switch button{flex:1;color:var(--paper);font-weight:bold;border-radius:4px;padding:11px;background:#303034}.switch button[aria-pressed=true]{background:var(--paper);color:var(--ink)}.list{max-height:53svh}.list summary{line-height:1.4;font-size:16px}.list small{margin-left:6px}.source{margin-top:16px;color:#bcbcb5;font-size:12px;align-self:flex-end}.hero .actions{flex-wrap:wrap}.reader h2{letter-spacing:.03em}.step,.ref{overflow-wrap:anywhere}.ref{align-items:baseline;flex-wrap:wrap;gap:5px 12px}.ref b{min-width:85px}.reader h1{line-height:1.1}.reader .visual img.screen{max-width:100%}.list h2{margin:18px 0 4px}.list p{margin-top:12px}
-@media(max-width:760px){.list summary{font-size:14px}.list summary small{font-size:11px}.hero .actions{gap:15px;font-size:14px}.source{display:block;text-align:center}.list{max-height:47svh}.reader .bottom{display:flex;justify-content:space-between}.reader .small{letter-spacing:.7px}.reader .bottom button{padding:12px 5px}.reader .ref{font-size:15px}}
-</style>
-<header><a href="#" class=brand>[phunk cult.]<span class=stripe></span></a><nav><button onclick="contents(true)"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5L18 18"/></svg>Search</button><button onclick="contents()"><svg width="17" height="14" viewBox="0 0 17 14"><path stroke="currentColor" stroke-width="2" d="M0 2h17M0 7h17M0 12h17"/></svg>Contents</button></nav></header>
-<main></main><footer><a href="https://phunkcult.com/">← phunkcult.com</a><div class="transmission"><span>end of transmission.</span></div><a href="manual.pdf?v=vol3" download>Download PDF ↓</a></footer>
+.hero .actions{flex-wrap:wrap;align-items:center}.hero .saved{position:static;margin:22px 0 0}.visual svg,dialog section svg{width:min(96%,316px,38svh);display:block;margin:auto}dialog section svg{width:min(100%,48svh)}.visual{gap:14px;min-width:0}.step{font-size:clamp(16px,1.2vw,19px);line-height:1.5;padding:9px 0}.step span{min-width:0;overflow-wrap:anywhere}.route{display:inline-block;margin:10px 15px 0 0}.reader h1{overflow-wrap:anywhere}.reader .small{white-space:normal;text-align:left}.grid .end{line-height:1.45}nav>a{font-weight:700}a:focus-visible,button:focus-visible{outline:2px solid #ffca46}
+@media(max-width:760px){.visual svg{width:min(85%,275px)}.visual{padding:18px 0 8px}.grid{display:flex;flex-direction:column;gap:0}.grid>div{display:contents}.intro{order:-2}.visual{order:-1}.grid h2,.grid .step,.grid .end,.grid .route{align-self:stretch}nav{gap:10px}nav>a{display:none}.reader .bottom>*{font-size:12px}.hero .actions{justify-content:center}}
+.visual svg{max-width:100%}.hero .small{position:static;margin-bottom:18px}.hero .actions{margin-top:24px}.step[aria-pressed=true]{color:#bdbdb5} .grid .step{line-height:1.5} @media(max-width:760px){.hero h1{font-size:min(12.6vw,80px)}.hero .small{margin-bottom:0}.grid .intro{margin-bottom:0}.grid .visual{flex-shrink:0}} </style>
+<header><a href="#" class=brand title="Course home">[phunk cult.]<span class=stripe></span></a><nav><button onclick="contents(true)"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5L18 18"/></svg>Search</button><button onclick="contents()"><svg width="17" height="14" viewBox="0 0 17 14"><path stroke="currentColor" stroke-width="2" d="M0 2h17M0 7h17M0 12h17"/></svg>Contents</button></nav></header>
+<main></main><footer><a href="https://phunkcult.com/">← phunkcult.com</a><div class="transmission"><span>end of transmission.</span></div><a href="manual.pdf?v=firstbeat4" download>Download PDF ↓</a></footer>
 <dialog><div class=flex><strong id=heading>Contents</strong><button onclick="box.close()" aria-label="Close" style="font-size:26px">×</button></div><section></section></dialog>
-<script src="guide.js?v=vol3"></script><script>
-const main=document.querySelector('main'),box=document.querySelector('dialog'),area=document.querySelector('section'),key='phunk-guide-01',num=i=>String(i).padStart(2,'0')
+<script src="guide.js?v=firstbeat4"></script><script>
+const main=document.querySelector('main'),box=document.querySelector('dialog'),area=document.querySelector('section'),key='phunk-first-beat-04',num=i=>String(i).padStart(2,'0')
 let state={last:0,done:[],ticks:{}},i=0
 try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
 const order=parts.flatMap(part=>part[2])
 const indexOf=id=>order.indexOf(id)
 const label=id=>num(indexOf(id)+1)
-const jump=id=>{location.hash=id||''}
-if(!state.partsEdition){
- const mapping={15:[null,null,null,null,0,1,2,3,4],27:[null,null,null,null,0,1,2,3,4,5,6]}
- const old={...state.ticks}
- for(const id of [15,27,18]){
-   for(const k of Object.keys(old))if(k.startsWith(id+'-'))delete state.ticks[k]
-   for(const [j,dest] of (mapping[id]||[0,1,1,2,2,3,4,5,5,5,6]).entries()){
-     if(dest!=null&&old[id+'-'+j])state.ticks[id+'-'+dest]=true
-   }
-   if(state.done.includes(id))pages[id-1].rows.forEach((r,j)=>state.ticks[id+'-'+j]=true)
- }
- for(const [id,dest] of [[15,39],[27,50]])for(let j=1;j<=3;j++)if(old[id+'-'+j])state.ticks[dest+'-'+j]=true
- state.partsEdition=true;save()
-}
-function contents(search=false,doom=!!pages[i-1]?.doom){
+const jump=id=>{location.hash=id?'lesson-'+id:''}
+function contents(search=false){
  heading.textContent=search?'[search.]':'[contents.]'
- area.innerHTML='<div class=switch><button type=button>Roland</button><button type=button>DOOM OS</button></div><input type=search placeholder="Search tasks or controls" aria-label="Search handbook"><div class=list></div>'
- const [tabs,input,list]=area.children
+ area.innerHTML='<input type=search placeholder="Search tasks or controls" aria-label="Search handbook"><div class=list></div>'
+ const [input,list]=area.children
  const normal=s=>s.toLowerCase().replace(/<[^>]*>/g,'').replace(/[^a-z0-9]/g,'')
- const link=id=>'<a onclick="box.close()" href="#'+id+'"><i>'+label(id)+'</i>'+pages[id-1].title+(state.done.includes(id)?' ✓':'')+'</a>'
+ const group={}
+ const link=id=>'<a onclick="box.close()" href="#lesson-'+id+'"><i>'+label(id)+'</i>'+pages[id-1].title+(state.done.includes(id)?' ✓':'')+'</a>'
  input.hidden=!search
  input.oninput=()=>{
  const q=normal(input.value)
- ;[...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(Boolean(j)===doom)))
  list.innerHTML=parts.map(([title,desc,ids],j)=>{
- if(pages[ids[0]-1].doom!==doom)return ''
  const matches=ids.filter(id=>{let p=pages[id-1];return normal([title,p.title,p.intro,p.end,...p.rows.flat()].join(' ')).includes(q)})
  if(!matches.length)return ''
- let name=num(j+1)+' / '+title.replace('DOOM OS • ','')
+ let name=num(j+1)+' / '+title
  if(search)return '<h2>'+name+'</h2>'+matches.map(link).join('')
  const n=ids.filter(id=>state.done.includes(id)).length
- return '<details name="chapters" '+(ids.includes(i)?'open':'')+'><summary>'+name+'<small>'+n+' / '+ids.length+'</small></summary><p>'+desc+'</p>'+ids.map(link).join('')+'</details>'
- }).join('')||'<p>No matches here. Try the other manual above.</p>'
- list.scrollTop=0
+ return '<details '+(ids.includes(i)?'open':'')+'><summary>'+name+'<small>'+n+' / '+ids.length+'</small></summary><p>'+desc+'</p>'+ids.map(id=>(group[id]?'<h2>'+group[id]+'</h2>':'')+link(id)).join('')+'</details>'
+ }).join('')||'No matching lessons.'
  }
- ;[...tabs.children].forEach((b,j)=>b.onclick=()=>{doom=!!j;input.oninput();if(search)input.focus()})
- input.oninput();box.showModal();if(search)input.focus()
- else list.querySelector('details[open] summary')?.scrollIntoView({block:'nearest'})
+ input.oninput();box.showModal()
+ if(search)input.focus()
+ else list.querySelector('details[open]')?.scrollIntoView({block:'nearest'})
 }
-function zoom(){heading.textContent=pages[i-1].cap;area.innerHTML='<img alt="Enlarged reference" class="'+(pages[i-1].pic==='sp.webp'?'':'screen')+'" src="'+pages[i-1].pic+'">';box.showModal()}
+function figure(p,id){
+ if(!p.rect.length)return '<img class=screen src="'+p.pic+'" alt="'+p.cap+'">'
+ const rs=p.rect.map(([x,y,w,h])=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="15"/>').join('')
+ return '<svg viewBox="0 0 1024 1536" role="img" aria-label="'+p.cap+'"><defs><mask id="'+id+'"><rect width="1024" height="1536" fill="white"/><g fill="black">'+rs+'</g></mask></defs><image href="sp.webp" width="1024" height="1536"/><rect width="1024" height="1536" fill="#09090b" opacity=".63" mask="url(#'+id+')"/><g fill="none" stroke="#ffca46" stroke-width="8">'+rs+'</g></svg>'
+}
+function zoom(){const p=pages[i-1];heading.textContent=p.cap;area.innerHTML=figure(p,'zoomed');box.showModal()}
 function tick(btn,j){let k=i+'-'+j;state.ticks[k]=!state.ticks[k];btn.setAttribute('aria-pressed',state.ticks[k]);btn.firstChild.textContent=state.ticks[k]?'✓':pages[i-1].rows[j][1];save()}
 function finish(){let done=state.done.includes(i);state.done=done?state.done.filter(v=>v!==i):[...state.done,i];pages[i-1].rows.forEach((r,j)=>state.ticks[i+'-'+j]=!done);save();let y=scrollY;render();scrollTo(0,y);document.querySelector('#finish').focus({preventScroll:true})}
 function spread(){
@@ -143,15 +133,15 @@ function spread(){
  container.append(right)
 }
 function render(){
- box.close();i=Number(location.hash.slice(1));if(!pages[i-1])i=0
+ box.close();if(/^#\d+$/.test(location.hash)){location.replace('reference/'+location.hash);return}i=Number(location.hash.slice(8));if(!pages[i-1])i=0
  let p=pages[i-1],done=state.done.includes(i)
  document.title=(p?p.title:'[sp-404mk2.]')+' — phunk cult.'
- if(!i){main.innerHTML=`<div class=hero><div><div class=small>Operating instructions &nbsp; / &nbsp; Vol. 03</div><h1>[sp-404mk2.]</h1><p class=sub>and how to use this thing.</p><div class=actions><a class=cta href="#${state.last||31}">${state.last?'Resume':'Start here'} <span>→</span></a><button onclick="contents()">Contents</button><button onclick="contents(false,true)">DOOM OS</button></div><p class=saved>${state.last?label(state.last)+' / '+pages[state.last-1].title:'20 parts   /   183 lessons   /   Roland + DOOM OS'}</p></div><aside><img src=sp.webp alt="Painted SP-404MK2 with the PHUNK CULT rainbow eye"></aside></div>`;return}
+ if(!i){main.innerHTML=`<div class=hero><div><div class=small>Beginner course &nbsp; / &nbsp; Vol. 04</div><h1>[sp-404mk2.]</h1><p class=sub>and how to use this thing.</p><div class=actions><a class=cta href="#lesson-${state.last||1}">${state.last?'Resume':'Start here'} <span>→</span></a><button onclick="contents()">Contents</button><a href="reference/">Full reference ↗</a></div><p class=saved>${state.last?label(state.last)+' / '+pages[state.last-1].title:'61 lessons   /   Roland 4.00 + DOOM OS 0.7'}</p></div><aside><img src=sp.webp alt="Painted SP-404MK2 with the PHUNK CULT rainbow eye"></aside></div>`;return}
  state.last=i;save()
  const section=parts[p.part-1][2],at=indexOf(i),next=order[at+1]||'',prev=order[at-1]||''
  const count=section.filter(id=>state.done.includes(id)).length
- main.innerHTML=`<article class=reader><div class=flex><button class=small onclick="contents()">Part ${num(p.part)} &nbsp; / &nbsp; ${p.mode}</button><span id=status aria-live=polite>${count} of ${section.length} complete in this part</span></div><h1>${p.title}</h1><div class=track><div style="width:${count/section.length*100}%"></div></div><div class="${p.pic?'grid':'solo'}"><div><p class=intro>${p.intro}</p>${p.rows.map(([type,t,v],j)=>type==='head'?'<h2>'+t+'</h2>':type==='step'?`<button class=step aria-pressed="${!!state.ticks[i+'-'+j]}" onclick="tick(this,${j})"><i>${state.ticks[i+'-'+j]?'✓':t}</i><span>${v}</span></button>`:type==='link'?'<a class=link href="'+v+'">'+t+' ↗</a>':'<div class=ref>'+t.replace(/^(.+?) {2,}/,'<b>$1</b> ')+'</div>').join('')}<p class=end>${p.end}</p>${(p.links||[]).map(([id,title])=>`<a class=route href="#${id}">${title} →</a>`).join('')}</div>${p.pic?`<button class=visual onclick="zoom()" aria-label="Enlarge ${p.cap}"><img class="${p.pic==='sp.webp'?'device':''}" src="${p.pic}" alt="${p.cap}"><span class=caption>${p.cap} &nbsp; ⤢</span></button>`:''}</div>
- <div class="flex bottom"><a href="#${prev}">← ${!prev?'Home':'Back'}</a><button id=finish class="${done?'done':'cta'}" onclick="finish()">${done?'✓ Completed · Undo':'Mark complete'}</button><a href="#${next}" class="${done?'cta':''}">${!next?'Home':next===11?'DOOM OS':p.part!==pages[next-1].part?'Next part':'Next'} →</a></div><a class=source href="${p.url}" target="_blank" rel="noopener">${p.doom?"Klangfeld Labs 0.7":"Roland 4.00"} &nbsp; / &nbsp; p. ${p.ref} ↗</a></article>`;spread()
+ main.innerHTML=`<article class=reader><div class=flex><button class=small onclick="contents()">${num(p.part)} &nbsp; / &nbsp; ${p.mode}</button><span id=status aria-live=polite>${count} / ${section.length} done</span></div><h1>${p.title}</h1><div class=track><div style="width:${count/section.length*100}%"></div></div><div class="${p.pic?'grid':'solo'}"><div><p class=intro>${p.intro}</p>${p.rows.map(([type,t,v],j)=>type==='head'?'<h2>'+t+'</h2>':type==='step'?`<button class=step aria-pressed="${!!state.ticks[i+'-'+j]}" onclick="tick(this,${j})"><i>${state.ticks[i+'-'+j]?'✓':t}</i><span>${v}</span></button>`:type==='link'?'<a class=link href="'+v+'">'+t+' ↗</a>':'<div class=ref>'+t.replace(/^(.+?) {2,}/,'<b>$1</b> ')+'</div>').join('')}<p class=end>${p.end}</p>${(p.links||[]).map(([id,title])=>`<a class=route href="#lesson-${id}">${title} →</a>`).join('')}</div>${p.pic?`<button class=visual onclick="zoom()" aria-label="Enlarge ${p.cap}">${figure(p,'focus')}<span class=caption>${p.cap} &nbsp; ⤢</span></button>`:''}</div>
+ <div class="flex bottom"><a href="#lesson-${prev}">← ${!prev?'Home':'Back'}</a><button id=finish class="${done?'done':'cta'}" onclick="finish()">${done?'✓ Completed · Undo':'Mark complete'}</button><a href="#lesson-${next}" class="${done?'cta':''}">${!next?'Home':p.part!==pages[next-1].part?'Next part':'Next'} →</a></div></article>`;spread()
 }
 onhashchange=()=>{render();scrollTo(0,0)}
 onkeydown=e=>{if(box.open)return;if(e.key==='ArrowRight'&&indexOf(i)<order.length-1)jump(order[indexOf(i)+1]);if(e.key==='ArrowLeft'&&i)jump(order[indexOf(i)-1])}
