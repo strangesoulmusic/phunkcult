@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="dark"><title>Edit — mixedincolour.</title><link rel="stylesheet" href="editor.css"></head><body>
+<header><a class="wordmark" aria-label="Mixedincolour home" href="../"></a><span class="editor-label">Site editor</span><a class="visit" href="../" target="_blank" rel="noopener">View site ↗</a><button id="signout" hidden>Sign out</button></header>
+<main>
+ <section id="login"><h1>Back in the room.</h1><p>Sign in with your existing PHUNK CULT admin account.</p><form id="login-form"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">Sign in</button></form><p id="login-status" role="status"></p></section>
+ <section id="workspace" hidden>
+ <div class="workspace-head"><div><h1>Make it yours.</h1><p id="revision">Loading content…</p></div><div class="actions"><button id="preview">Preview draft ↗</button><button id="publish" class="primary">Publish changes</button></div></div>
+ <div class="layout">
+  <nav aria-label="Editor sections" id="sections"></nav>
+  <section id="fields" aria-label="Settings"></section>
+ </div>
+ <div class="savebar"><p id="status" role="status">Nothing has changed yet.</p><button id="reload">Reload published version</button><button id="export">Export text backup</button></div>
+ </section>
+</main><footer><span>end of transmission.</span><i></i></footer>
+<script src="../../js/supabase-config.js" defer></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4" defer></script><script src="../content.js" defer></script><script src="../shared.js" defer></script><script src="editor.js" defer></script>
+</body></html>
