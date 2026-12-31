@@ -7,7 +7,7 @@
  const bucket=client.storage.from(mic.bucket);
  let draft,baseline,revision=0,group='Home',dirty=false,busy=false;
  const files=new Map(),urls=[];
- const groups=['Home','Listen','Audio examples','Rates','Contact','Navigation','Footer','Settings'];
+ const groups=['Home','Listen','Audio examples','Rates','FAQ','Contact','Navigation','Footer','Settings'];
  const mime={mp3:'audio/mpeg',wav:'audio/wav',flac:'audio/flac',m4a:'audio/mp4',aac:'audio/aac',ogg:'audio/ogg'};
  function node(tag,txt,cls){const el=document.createElement(tag);if(txt!==undefined)el.textContent=txt;if(cls)el.className=cls;return el}
  function btn(txt,fn,cls){const el=node('button',txt,cls);el.type='button';el.onclick=fn;return el}
@@ -55,6 +55,7 @@
   for(const g of groups){const b=btn(g,()=>{group=g;render()});if(g===group)b.setAttribute('aria-current','page');nav.append(b)}
   const panel=$('fields');panel.replaceChildren(node('h2',group));
   if(group==='Audio examples'){renderExamples(panel);return}
+  if(group==='FAQ'){renderFAQ(panel);return}
   if(group==='Settings'){
    const input=field(panel,'Business email',draft.contactEmail,v=>draft.contactEmail=v);input.type='email';input.maxLength=254;input.placeholder='you@example.com';
    panel.append(node('p','The contact form prepares an email draft to this address. Nothing is sent automatically.'));
@@ -64,6 +65,31 @@
    const label=row.label===row.value?(row.value.length>62?row.value.slice(0,62)+'…':row.label):row.label;
    field(panel,label,draft.copy[row.key]??row.value,v=>draft.copy[row.key]=v,row.value.length>65);
   }
+ }
+ function renderFAQ(panel){
+  panel.append(node('p','These questions appear beneath the rates. Add, edit, reorder or remove them here. Removing every question hides the FAQ section on the published site.'));
+  for(const row of window.MIC_SCHEMA.filter(x=>x.group==='FAQ')){
+   const input=field(panel,row.label,draft.copy[row.key]??row.value,v=>draft.copy[row.key]=v,row.key==='faq_intro');
+   input.maxLength=row.key==='faq_heading'?180:600;
+  }
+  const list=node('div',undefined,'faq-editor-list');panel.append(list);
+  const moveQuestion=(i,delta)=>{const [q]=draft.faq.splice(i,1);draft.faq.splice(i+delta,0,q);changed();render()};
+  for(const [i,item] of draft.faq.entries()){
+   const box=node('article',undefined,'pair faq-editor-item'),top=node('div',undefined,'pair-top');
+   top.append(node('h3',item.q||'New question'));
+   if(i>0)top.append(btn('Move up',()=>moveQuestion(i,-1),'small'));
+   if(i<draft.faq.length-1)top.append(btn('Move down',()=>moveQuestion(i,1),'small'));
+   top.append(btn('Remove',()=>{if(confirm('Remove this question from the next published version?')){draft.faq.splice(i,1);changed();render()}},'small'));
+   box.append(top);
+   const q=field(box,'Question',item.q,v=>{item.q=v;top.querySelector('h3').textContent=v||'New question'});q.maxLength=180;
+   const a=field(box,'Answer',item.a,v=>item.a=v,true);a.maxLength=3000;
+   list.append(box);
+  }
+  panel.append(btn('+ Add question',()=>{
+   if(draft.faq.length>=40){msg('Up to 40 questions are supported.','warning');return}
+   draft.faq.push({q:'',a:''});changed();render();
+   const inputs=document.querySelectorAll('.faq-editor-item input');inputs[inputs.length-1]?.focus();
+  },'primary'));
  }
  function renderExamples(panel){
   panel.append(node('p','Use two exports of the same performance, with the exact same start point and duration. Short MP3 excerpts keep loading fast. Supported: MP3, WAV, FLAC, M4A, AAC and OGG; up to 50 MB each.'));
@@ -113,7 +139,7 @@
   }
   try{
    sessionStorage.setItem('mic-preview',JSON.stringify(snapshot));
-   const target=group==='Listen'||group==='Audio examples'?'examples':group==='Rates'?'rates':group==='Contact'?'contact':'home';
+   const target=group==='Listen'||group==='Audio examples'?'examples':(group==='Rates'||group==='FAQ')?'rates':group==='Contact'?'contact':'home';
    const preview=window.open('../?preview=1#'+target,'_blank');
    if(!preview)msg('Allow pop-ups to open the draft preview.','warning');
    sessionStorage.removeItem('mic-preview');
@@ -124,6 +150,7 @@
   if(busy)return;
   if(!dirty){msg('Nothing to publish.');return}
   if(draft.contactEmail.trim()&&!/^[^\s@<>?#]+@[^\s@<>?#]+\.[^\s@<>?#]+$/.test(draft.contactEmail.trim())){msg('Enter a valid contact email in Settings.','warning');return}
+  if(draft.faq.some(item=>!item.q.trim()||!item.a.trim())){msg('Add a question and answer for every FAQ entry, or remove it.','warning');return}
   for(const e of draft.examples){
    if(!e.title.trim()){msg('Give every comparison a title.','warning');return}
    const before=e.before||files.has(e.id+':before'),after=e.after||files.has(e.id+':after');

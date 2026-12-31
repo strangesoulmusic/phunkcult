@@ -21,6 +21,13 @@
     return {id:string(e.id,'mix-'+i,80),title:string(e.title,'Mix',180),before:path(e.before),after:path(e.after)};
    });
   }
+  // Existing published content may not have FAQ data yet. An explicit empty array hides the section.
+  if(Array.isArray(input.faq)){
+   base.faq=input.faq.slice(0,40).map(item=>{
+    item=item&&typeof item==='object'?item:{};
+    return {q:string(item.q,'',180),a:string(item.a,'',3000)};
+   });
+  }
   return base;
  };
  const audioURL=p=>{

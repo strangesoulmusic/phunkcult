@@ -4,6 +4,21 @@
 const content=await window.MIC.load();
 const copy=content.copy, msg=(k)=>copy[k]??window.MIC_DEFAULTS.copy[k]??'';
 window.MIC.applyCopy(document,copy);
+
+// The FAQ is stored with the existing editable content, not embedded in a template.
+const faqSection=document.getElementById('rates-faq'),faqRows=document.getElementById('faq-rows'),faqTitle=document.getElementById('faq-title');
+if(faqSection&&faqRows&&faqTitle){
+ const title=msg('faq_heading');
+ faqTitle.textContent=title.endsWith('.')?title.slice(0,-1):title;
+ if(title.endsWith('.')){const dot=document.createElement('span');dot.className='faq-dot';dot.textContent='.';faqTitle.append(dot)}
+ const questions=content.faq.filter(item=>item.q.trim()&&item.a.trim());
+ questions.forEach((item,i)=>{
+  const detail=document.createElement('details'),question=document.createElement('summary'),answer=document.createElement('p');
+  question.textContent=item.q;answer.className='faq-answer';answer.textContent=item.a;
+  detail.open=i===0;detail.append(question,answer);faqRows.append(detail);
+ });
+ faqSection.hidden=questions.length===0;
+}
 const radioLink=document.querySelector('.phunk-radio-link');
 if(radioLink){try{const url=new URL(msg('navigation_radio_url'));if(url.protocol==='https:')radioLink.href=url.href}catch{}}
 
