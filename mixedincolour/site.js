@@ -4,6 +4,9 @@
 const content=await window.MIC.load();
 const copy=content.copy, msg=(k)=>copy[k]??window.MIC_DEFAULTS.copy[k]??'';
 window.MIC.applyCopy(document,copy);
+const radioLink=document.querySelector('.phunk-radio-link');
+if(radioLink){try{const url=new URL(msg('navigation_radio_url'));if(url.protocol==='https:')radioLink.href=url.href}catch{}}
+
 const template=document.getElementById('comparison-template'), deck=document.querySelector('.audition-deck'), tabs=document.querySelector('.audition-tabs');
 const examples={};
 for(const [i,e] of content.examples.entries()){
