@@ -1204,3 +1204,8 @@ body::after{
 .audition-tabs button:nth-child(5n+3){--tab-accent:var(--violet)}
 .audition-tabs button:nth-child(5n+4){--tab-accent:var(--yellow)}
 .audition-tabs button:nth-child(5n+5){--tab-accent:var(--red)}
+
+/* Quiet copyright line, aligned with the site identity. */
+footer .wrap{width:100%;max-width:none;margin:0;padding:15px var(--edge) 16px}
+footer .footer-copy{font:700 12px/1.5 Poppins,Arial,sans-serif;text-transform:none;letter-spacing:-.015em;color:var(--ink)}
+footer .footer-copy .year{color:var(--muted)}
