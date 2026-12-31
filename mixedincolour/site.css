@@ -1209,3 +1209,42 @@ body::after{
 footer .wrap{width:100%;max-width:none;margin:0;padding:15px var(--edge) 16px}
 footer .footer-copy{font:700 12px/1.5 Poppins,Arial,sans-serif;text-transform:none;letter-spacing:-.015em;color:var(--ink)}
 footer .footer-copy .year{color:var(--muted)}
+
+/* Split editorial rates — matches the selected mockup and stays part of the site. */
+nav a[data-nav=rates]{--nav-accent:var(--orange)}
+.rates-page{padding:38px 0 48px}
+.rate-studio.wrap{width:min(1120px,calc(100% - 108px));display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(35px,6vw,84px);align-items:start}
+.rate-intro h1{font:700 clamp(54px,6.5vw,87px)/1.02 Poppins,Arial,sans-serif;letter-spacing:-.064em;color:var(--ink);margin:0 0 22px}
+.rate-intro h1 .brand-punctuation{color:var(--orange)}
+.rate-intro .intro{font:400 25px/1.35 'Barlow Condensed',Arial,sans-serif;color:var(--soft-ink);max-width:340px;margin:0}
+.rate-intro .rate-scope{font:400 20px/1.35 'Barlow Condensed',Arial,sans-serif;color:var(--soft-ink);max-width:340px;margin:25px 0 0}
+.rate-intro .studio-route{margin-top:23px}
+.rate-entries{min-width:0}
+.rate-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;border-bottom:1px solid #555246;padding:21px 0}
+.rate-entry:first-child{border-top:1px solid #555246}
+.rate-entry h3{font:700 23px/1.24 Poppins,Arial,sans-serif;letter-spacing:-.037em;margin:0;color:var(--ink)}
+.rate-entry:nth-child(1) h3{color:var(--orange)}
+.rate-entry:nth-child(2) h3{color:var(--teal)}
+.rate-entry p{font:400 20px/1.35 'Barlow Condensed',Arial,sans-serif;color:var(--soft-ink);margin:5px 0 0}
+.rate-price{font:700 27px/1.08 Poppins,Arial,sans-serif;letter-spacing:-.04em;text-align:right;color:var(--ink);white-space:nowrap}
+.rate-price small{display:block;font:400 17px/1.12 'Barlow Condensed',Arial,sans-serif;color:var(--soft-ink);letter-spacing:0;margin:0 0 4px}
+.rate-price.quote-price{font-size:17px;line-height:1.2;color:var(--soft-ink)}
+/* End transmission: same quiet sign-off and 7px spectrum as the private editor. */
+footer.mic-footer{margin-top:auto;padding:0;border:0;background:#09090b;flex:0 0 auto}
+footer.mic-footer .footer-line{width:100%;max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding:20px var(--edge) 14px;margin:0;border:0}
+footer.mic-footer .footer-copy{font:700 12px/1.5 Poppins,Arial,sans-serif;letter-spacing:-.015em;text-transform:none;color:var(--ink)}
+footer.mic-footer .footer-signoff{font:400 12px/1.5 Arial,sans-serif;letter-spacing:0;color:#919083;text-align:center;text-transform:none}
+footer.mic-footer .footer-bars{display:block;height:7px;background:linear-gradient(90deg,#d35258 20%,#eb9a5b 20% 40%,#e9cd61 40% 60%,#70bfae 60% 80%,#7863c9 80%)}
+@media(max-width:950px){.rate-studio.wrap{width:calc(100% - 62px);gap:clamp(30px,5vw,50px)}}
+@media(max-width:720px){
+ .rates-page{padding:15px 0 35px}
+ .rate-studio.wrap{width:calc(100% - 40px);display:block}
+ .rate-intro h1{font-size:clamp(50px,12vw,78px);margin-bottom:13px}
+ .rate-intro .intro{font-size:23px;max-width:520px}
+ .rate-intro .rate-scope{margin:13px 0;max-width:520px}
+ .rate-intro .studio-route{margin:5px 0 26px}
+ .rate-entry h3{font-size:21px}.rate-entry p{font-size:19px}
+ .rate-price{font-size:23px}.rate-price.quote-price{font-size:15px}
+ footer.mic-footer .footer-line{display:flex;justify-content:space-between;gap:12px;padding:15px var(--edge) 13px}
+}
+@media(max-width:380px){.site-header nav{gap:1px}.site-header nav a{padding:8px 8px;font-size:12px}.rate-entry{gap:11px}.rate-price.quote-price{font-size:13px}footer.mic-footer .footer-line{flex-wrap:wrap;justify-content:center;column-gap:15px}}

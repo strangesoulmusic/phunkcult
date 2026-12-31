@@ -183,7 +183,7 @@ if(dialog){
 function route(){
  let name=location.hash.slice(1)||(preview?'examples':'home');
  if(name==='about')name='home';
- if(!['home','examples','contact'].includes(name))name='home';
+ if(!['home','examples','rates','contact'].includes(name))name='home';
  if(name!=='examples')stop();
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));
  document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===name?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
