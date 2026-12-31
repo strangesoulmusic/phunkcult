@@ -1258,18 +1258,19 @@ footer.mic-footer .footer-signoff{white-space:nowrap}
 
 /* PHUNK RADIO — the same spectrum used in the mixedincolour footer. */
 .phunk-radio-link{
- margin-left:auto;flex:0 0 auto;padding:8px 0;font:700 13px/1.3 Poppins,Arial,sans-serif;
+ margin-left:auto;flex:0 0 auto;padding:8px 0;font:700 18px/1.3 Poppins,Arial,sans-serif;
  letter-spacing:.015em;text-transform:uppercase;white-space:nowrap;color:var(--ink);
 }
 @supports ((background-clip:text) or (-webkit-background-clip:text)){
  .phunk-radio-link{background-image:linear-gradient(90deg,#d35258 0%,#eb9a5b 25%,#e9cd61 48%,#70bfae 70%,#7863c9 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 }
 .phunk-radio-link:hover{filter:brightness(1.23)}
+@media(min-width:721px) and (max-width:850px){.phunk-radio-link{font-size:15px}}
 @media(max-width:720px){
  .site-header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:8px 12px;align-items:center}
  .site-header .script-wordmark{grid-column:1;grid-row:1;width:min(225px,100%)}
  .site-header nav{grid-column:1/-1;grid-row:2;width:100%}
- .phunk-radio-link{grid-column:2;grid-row:1;justify-self:end;margin-left:0;font-size:12px}
+ .phunk-radio-link{grid-column:2;grid-row:1;justify-self:end;margin-left:0;font-size:15px}
  footer.mic-footer .footer-line{display:grid;grid-template-columns:1fr;justify-items:center;gap:10px;padding:14px var(--edge) 13px}
  footer.mic-footer .footer-center{grid-column:1;grid-row:1}
  footer.mic-footer .footer-copy{grid-column:1;grid-row:2}
