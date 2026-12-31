@@ -1,6 +1,6 @@
 (async function(){
  'use strict';
- const $=id=>document.getElementById(id),mic=window.MIC,settings=mic.settings;
+ const $=id=>document.getElementById(id),mic=window.MIC,settings=mic?.settings;
  const login=$('login'),workspace=$('workspace'),status=$('status'),loginStatus=$('login-status');
  if(!window.supabase||!settings){loginStatus.textContent='Unable to connect to the editor. Please refresh.';return}
  const client=window.supabase.createClient(settings.url,settings.key);
@@ -214,4 +214,9 @@
  };
  window.addEventListener('beforeunload',e=>{if(dirty||busy){e.preventDefault();e.returnValue=''}});
  await authorize();
-})();
+})().then(()=>{
+ window.MIC_BOOT?.ready();
+},err=>{
+ console.error('Mixedincolour initialisation failed:',err);
+ window.MIC_BOOT?.fail();
+});

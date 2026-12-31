@@ -1,5 +1,33 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="dark"><title>Edit — mixedincolour.</title><link rel="stylesheet" href="editor.css?v=20261231-availability-tab"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="icon" type="image/svg+xml" sizes="any" href="../assets/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png"></head><body>
+<html lang="en" data-mic-state="loading"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="dark"><title>Edit — mixedincolour.</title><style>
+/* First-paint guard: never display template copy while the published site is loading. */
+html[data-mic-state]{background:#0b0b0c;overflow:hidden}
+html[data-mic-state] body>:not(#mic-boot){display:none!important}
+#mic-boot{display:none;position:fixed;inset:0;z-index:1000;align-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;color:#fffde0;font:600 14px/1.5 Poppins,Arial,sans-serif}
+html[data-mic-state] #mic-boot{display:grid}
+#mic-boot-message{margin:0}
+html[data-mic-state="loading"] #mic-boot-message{opacity:0;animation:mic-wait 0s 500ms forwards}
+@keyframes mic-wait{to{opacity:1}}
+#mic-retry{padding:9px 16px;border:0;border-radius:6px;background:#fffde0;color:#0b0b0c;font:700 13px/1.4 Poppins,Arial,sans-serif;cursor:pointer}
+#mic-retry[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html[data-mic-state="loading"] #mic-boot-message{opacity:1;animation:none!important}}
+</style><noscript><style>#mic-boot-message{display:none!important}</style></noscript><link rel="stylesheet" href="editor.css?v=20261231-availability-tab"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="icon" type="image/svg+xml" sizes="any" href="../assets/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png"></head><body><div id="mic-boot"><p id="mic-boot-message" role="status">Loading…</p><button id="mic-retry" type="button" hidden>Try again</button><noscript><p>JavaScript is needed to load the current site content.</p></noscript></div><script>
+(function(){
+ var root=document.documentElement, message=document.getElementById('mic-boot-message'), retry=document.getElementById('mic-retry');
+ function fail(){
+  clearTimeout(timer);
+  root.setAttribute('data-mic-state','error');
+  message.textContent='Couldn’t load the site. Please try again.';
+  retry.hidden=false;
+ }
+ var timer=setTimeout(fail,12000);
+ retry.addEventListener('click',function(){location.reload()});
+ window.MIC_BOOT={
+  ready:function(){clearTimeout(timer);root.removeAttribute('data-mic-state')},
+  fail:fail
+ };
+})();
+</script>
 <header><a class="wordmark" aria-label="Mixedincolour home" href="../"></a><span class="editor-label">Site editor</span><a class="visit" href="../" target="_blank" rel="noopener">View site ↗</a><button id="signout" hidden>Sign out</button></header>
 <main>
  <section id="login"><h1>Back in the room.</h1><p>Sign in with your existing PHUNK CULT admin account.</p><form id="login-form"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">Sign in</button></form><p id="login-status" role="status"></p></section>
@@ -12,5 +40,5 @@
  <div class="savebar"><p id="status" role="status">Nothing has changed yet.</p><button id="reload">Reload published version</button><button id="export">Export text backup</button></div>
  </section>
 </main><footer><span>end of transmission.</span><i></i></footer>
-<script src="../../js/supabase-config.js" defer></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4" defer></script><script src="../content.js?v=20261231-availability" defer></script><script src="../shared.js?v=20261231-availability" defer></script><script src="editor.js?v=20261231-availability-tab" defer></script>
+<script src="../../js/supabase-config.js" defer></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4" defer></script><script src="../content.js?v=20261231-availability" defer></script><script src="../shared.js?v=20261231-firstpaint" defer></script><script src="editor.js?v=20261231-firstpaint" defer></script>
 </body></html>

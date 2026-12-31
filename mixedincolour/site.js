@@ -304,4 +304,9 @@ if(form){
   }
  });
 }
-})();
+})().then(()=>{
+ window.MIC_BOOT?.ready();
+},err=>{
+ console.error('Mixedincolour initialisation failed:',err);
+ window.MIC_BOOT?.fail();
+});
