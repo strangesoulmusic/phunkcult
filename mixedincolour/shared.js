@@ -21,6 +21,7 @@
     return {id:string(e.id,'mix-'+i,80),title:string(e.title,'Mix',180),before:path(e.before),after:path(e.after)};
    });
   }
+  if(['available','limited','booked','hidden'].includes(input.availability))base.availability=input.availability;
   // Existing published content may not have FAQ data yet. An explicit empty array hides the section.
   if(Array.isArray(input.faq)){
    base.faq=input.faq.slice(0,40).map(item=>{

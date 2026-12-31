@@ -5,6 +5,15 @@ const content=await window.MIC.load();
 const copy=content.copy, msg=(k)=>copy[k]??window.MIC_DEFAULTS.copy[k]??'';
 window.MIC.applyCopy(document,copy);
 
+// A quiet availability signal, shared on the home and contact pages.
+document.querySelectorAll('[data-availability]').forEach(indicator=>{
+ const state=content.availability;
+ const label=state==='hidden'?'':msg('availability_'+state);
+ indicator.dataset.state=state;
+ indicator.querySelector('.availability-label').textContent=label;
+ indicator.hidden=!label.trim();
+});
+
 // The FAQ is stored with the existing editable content, not embedded in a template.
 const faqSection=document.getElementById('rates-faq'),faqRows=document.getElementById('faq-rows'),faqTitle=document.getElementById('faq-title');
 if(faqSection&&faqRows&&faqTitle){

@@ -1314,3 +1314,12 @@ footer.mic-footer .footer-copyright{background:#09090b;padding:12px var(--edge);
 .contact-status[data-state=success]{color:var(--teal)}
 .contact-status[data-state=error],.contact-status[data-state=security]{color:var(--orange)}
 .contact-form .submit:disabled{opacity:.65;cursor:wait}
+
+/* Availability: one quiet status indicator, no badge or surrounding panel. */
+.availability-indicator{--availability-colour:#70bfae;display:flex;align-items:center;gap:9px;margin-top:17px;font:700 12px/1.5 Poppins,Arial,sans-serif;letter-spacing:.005em;color:var(--ink)}
+.availability-indicator[data-state=limited]{--availability-colour:#eb9a5b}
+.availability-indicator[data-state=booked]{--availability-colour:#d35258}
+.availability-dot{width:8px;height:8px;border-radius:50%;background:var(--availability-colour);flex:0 0 8px}
+.availability-indicator .availability-label{white-space:pre-line;overflow-wrap:anywhere}
+.contact-details .availability-indicator{margin-top:18px}
+@media(max-width:720px){.availability-indicator{margin-top:15px}}

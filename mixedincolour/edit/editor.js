@@ -7,7 +7,7 @@
  const bucket=client.storage.from(mic.bucket);
  let draft,baseline,revision=0,group='Home',dirty=false,busy=false;
  const files=new Map(),urls=[];
- const groups=['Home','Listen','Audio examples','Rates','FAQ','Contact','Navigation','Footer','Settings'];
+ const groups=['Home','Availability','Listen','Audio examples','Rates','FAQ','Contact','Navigation','Footer','Settings'];
  const mime={mp3:'audio/mpeg',wav:'audio/wav',flac:'audio/flac',m4a:'audio/mp4',aac:'audio/aac',ogg:'audio/ogg'};
  function node(tag,txt,cls){const el=document.createElement(tag);if(txt!==undefined)el.textContent=txt;if(cls)el.className=cls;return el}
  function btn(txt,fn,cls){const el=node('button',txt,cls);el.type='button';el.onclick=fn;return el}
@@ -56,6 +56,7 @@
   const panel=$('fields');panel.replaceChildren(node('h2',group));
   if(group==='Audio examples'){renderExamples(panel);return}
   if(group==='FAQ'){renderFAQ(panel);return}
+  if(group==='Availability'){renderAvailability(panel);return}
   if(group==='Settings'){
    const input=field(panel,'Business email',draft.contactEmail,v=>draft.contactEmail=v);input.type='email';input.maxLength=254;input.placeholder='you@example.com';
    panel.append(node('p','Optional public email link. The enquiry form sends to the configured private receiving address through the email service; changing this link does not change the delivery address.'));
@@ -65,6 +66,29 @@
    const label=row.label===row.value?(row.value.length>62?row.value.slice(0,62)+'…':row.label):row.label;
    field(panel,label,draft.copy[row.key]??row.value,v=>draft.copy[row.key]=v,row.value.length>65);
   }
+ }
+ function renderAvailability(panel){
+  panel.append(node('p','Show a small status on the home and contact pages. The enquiry form stays open in all states.'));
+  const states=[['available','Taking on mixes'],['limited','Limited availability'],['booked','Currently booked'],['hidden','Hide status']];
+  const options=node('div',undefined,'availability-options');options.setAttribute('role','group');options.setAttribute('aria-label','Availability status');
+  for(const [state,label] of states){
+   const button=btn(label,()=>{draft.availability=state;changed();render()},'availability-option');
+   button.dataset.state=state;button.setAttribute('aria-pressed',String(draft.availability===state));options.append(button);
+  }
+  panel.append(options);
+  const preview=node('div',undefined,'availability-editor-preview');
+  const dot=node('span',undefined,'availability-editor-dot');dot.setAttribute('aria-hidden','true');
+  const label=node('span');preview.append(dot,label);panel.append(preview);
+  function updatePreview(){
+   preview.dataset.state=draft.availability;
+   label.textContent=draft.availability==='hidden'?'':(draft.copy['availability_'+draft.availability]||'');
+   preview.hidden=draft.availability==='hidden'||!label.textContent.trim();
+  }
+  for(const row of window.MIC_SCHEMA.filter(x=>x.group==='Availability')){
+   const input=field(panel,row.label,draft.copy[row.key]??row.value,v=>{draft.copy[row.key]=v;updatePreview()});
+   input.maxLength=120;
+  }
+  updatePreview();
  }
  function renderFAQ(panel){
   panel.append(node('p','These questions appear beneath the rates. Add, edit, reorder or remove them here. Removing every question hides the FAQ section on the published site.'));
