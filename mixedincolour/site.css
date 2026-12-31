@@ -1276,3 +1276,8 @@ footer.mic-footer .footer-signoff{white-space:nowrap}
  footer.mic-footer .footer-copy{grid-column:1;grid-row:2}
  footer.mic-footer .footer-stereo{width:166px}
 }
+
+/* Copyright lives on the station's black transmission strip. */
+footer.mic-footer .footer-line{display:flex;justify-content:center;align-items:center;padding:16px var(--edge) 12px}
+footer.mic-footer .footer-copyright{background:#09090b;padding:12px var(--edge);width:100%;display:flex;align-items:center;min-height:39px}
+@media(max-width:720px){footer.mic-footer .footer-copyright{padding:10px var(--edge);min-height:34px}}
