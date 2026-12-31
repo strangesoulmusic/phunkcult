@@ -5,12 +5,13 @@ const content=await window.MIC.load();
 const copy=content.copy, msg=(k)=>copy[k]??window.MIC_DEFAULTS.copy[k]??'';
 window.MIC.applyCopy(document,copy);
 
-// A quiet availability signal, shared on the home and contact pages.
+// A single left-edge availability tab, shared across the site.
 document.querySelectorAll('[data-availability]').forEach(indicator=>{
  const state=content.availability;
  const label=state==='hidden'?'':msg('availability_'+state);
  indicator.dataset.state=state;
  indicator.querySelector('.availability-label').textContent=label;
+ indicator.title=label;
  indicator.hidden=!label.trim();
 });
 

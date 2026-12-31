@@ -1315,11 +1315,45 @@ footer.mic-footer .footer-copyright{background:#09090b;padding:12px var(--edge);
 .contact-status[data-state=error],.contact-status[data-state=security]{color:var(--orange)}
 .contact-form .submit:disabled{opacity:.65;cursor:wait}
 
-/* Availability: one quiet status indicator, no badge or surrounding panel. */
-.availability-indicator{--availability-colour:#70bfae;display:flex;align-items:center;gap:9px;margin-top:17px;font:700 12px/1.5 Poppins,Arial,sans-serif;letter-spacing:.005em;color:var(--ink)}
-.availability-indicator[data-state=limited]{--availability-colour:#eb9a5b}
-.availability-indicator[data-state=booked]{--availability-colour:#d35258}
-.availability-dot{width:8px;height:8px;border-radius:50%;background:var(--availability-colour);flex:0 0 8px}
-.availability-indicator .availability-label{white-space:pre-line;overflow-wrap:anywhere}
-.contact-details .availability-indicator{margin-top:18px}
-@media(max-width:720px){.availability-indicator{margin-top:15px}}
+/* Channel meter: an on-air tab, anchored flush to the left edge. */
+.availability-indicator{
+ --signal-spectrum:linear-gradient(180deg,#d35258 0 20%,#eb9a5b 20% 40%,#e9cd61 40% 60%,#70bfae 60% 80%,#7863c9 80% 100%);
+ --signal-tone:none;
+ position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:20;
+ display:flex;align-items:center;gap:12px;width:max-content;max-width:212px;
+ padding:13px 15px 13px 14px;border-radius:0 8px 8px 0;
+ background:#0b0c0af5;box-shadow:0 3px 16px #0005;
+ color:var(--ink);font:700 15px/1.4 Poppins,Arial,sans-serif;letter-spacing:-.02em;
+}
+.availability-indicator::before{
+ content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+ background:var(--signal-spectrum);filter:var(--signal-tone);
+}
+.availability-meter{display:flex;align-items:center;justify-content:center;gap:3px;height:32px;flex:0 0 auto;filter:var(--signal-tone)}
+.availability-meter i{display:block;width:4px;border-radius:3px;background:#d35258;height:12px}
+.availability-meter i:nth-child(2){background:#eb9a5b;height:19px}
+.availability-meter i:nth-child(3){background:#e9cd61;height:26px}
+.availability-meter i:nth-child(4){background:#70bfae;height:21px}
+.availability-meter i:nth-child(5){background:#7863c9;height:14px}
+.availability-indicator .availability-label{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.availability-indicator[data-state=limited]{--signal-tone:saturate(.52) brightness(.86);color:#d7d4bc}
+.availability-indicator[data-state=booked]{--signal-tone:grayscale(1) brightness(.74);color:#a5a498}
+/* The centre column remains untouched. Use the gutter rather than covering the music or form. */
+@media(min-width:1350px) and (max-width:1559px){
+ .availability-indicator{flex-direction:column;gap:4px;align-items:flex-start;max-width:min(156px,calc((100vw - 1120px) / 2 - 8px));padding:10px 12px 12px 13px;font-size:14px}
+}
+@media(min-width:721px) and (max-width:1349px){
+ .availability-indicator{flex-direction:column;gap:10px;max-width:44px;padding:12px 8px 14px 10px;font-size:13px}
+ .availability-indicator .availability-label{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;max-height:min(62svh,600px);overflow:hidden;text-overflow:ellipsis}
+ .availability-indicator .availability-meter{transform:rotate(-90deg)}
+}
+@media(min-width:721px) and (max-width:950px){
+ .availability-indicator{max-width:27px;padding:9px 4px 11px 5px;gap:5px;font-size:11px}
+ .availability-indicator .availability-meter{transform:rotate(-90deg) scale(.68);height:27px}
+}
+/* Very narrow or short displays: visible up top without obstructing a tap target. */
+@media(max-width:720px),(max-height:420px){
+ .availability-indicator{position:relative;top:auto;left:0;transform:none;align-self:flex-start;flex-direction:row;align-items:center;gap:11px;margin:0 0 8px;max-width:calc(100% - 20px);padding:8px 14px 8px 13px;font-size:13px}
+ .availability-indicator .availability-label{writing-mode:horizontal-tb;transform:none;white-space:normal;max-height:none;overflow:visible;text-overflow:clip}
+ .availability-indicator .availability-meter{height:29px;transform:none}
+}

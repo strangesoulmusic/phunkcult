@@ -68,7 +68,7 @@
   }
  }
  function renderAvailability(panel){
-  panel.append(node('p','Show a small status on the home and contact pages. The enquiry form stays open in all states.'));
+  panel.append(node('p','The left-edge channel meter appears across the site. The enquiry form stays open in all states.'));
   const states=[['available','Taking on mixes'],['limited','Limited availability'],['booked','Currently booked'],['hidden','Hide status']];
   const options=node('div',undefined,'availability-options');options.setAttribute('role','group');options.setAttribute('aria-label','Availability status');
   for(const [state,label] of states){
@@ -77,8 +77,9 @@
   }
   panel.append(options);
   const preview=node('div',undefined,'availability-editor-preview');
-  const dot=node('span',undefined,'availability-editor-dot');dot.setAttribute('aria-hidden','true');
-  const label=node('span');preview.append(dot,label);panel.append(preview);
+  const meter=node('span',undefined,'availability-editor-meter');meter.setAttribute('aria-hidden','true');
+  for(let i=0;i<5;i++)meter.append(node('i'));
+  const label=node('span');preview.append(meter,label);panel.append(preview);
   function updatePreview(){
    preview.dataset.state=draft.availability;
    label.textContent=draft.availability==='hidden'?'':(draft.copy['availability_'+draft.availability]||'');
