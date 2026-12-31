@@ -1195,3 +1195,12 @@ body::after{
 .audition-player .play:disabled{opacity:.45}
 .audition-player .wave-empty:disabled{cursor:default}
 [data-copy]{white-space:pre-line}
+
+/* Preserve original inline typography when the CMS wraps editable text. */
+.studio-intro h1 span[data-copy]{display:inline;white-space:normal}
+.studio-route span[data-copy]{color:inherit;white-space:normal}
+.audition-tabs button:nth-child(5n+1){--tab-accent:var(--orange)}
+.audition-tabs button:nth-child(5n+2){--tab-accent:var(--teal)}
+.audition-tabs button:nth-child(5n+3){--tab-accent:var(--violet)}
+.audition-tabs button:nth-child(5n+4){--tab-accent:var(--yellow)}
+.audition-tabs button:nth-child(5n+5){--tab-accent:var(--red)}
