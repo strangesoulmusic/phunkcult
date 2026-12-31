@@ -1282,9 +1282,10 @@ footer.mic-footer .footer-line{display:flex;justify-content:center;align-items:c
 footer.mic-footer .footer-copyright{background:#09090b;padding:12px var(--edge);width:100%;display:flex;align-items:center;min-height:39px}
 @media(max-width:720px){footer.mic-footer .footer-copyright{padding:10px var(--edge);min-height:34px}}
 
-/* Rates FAQ: a distinct full-bleed listening-room band, aligned to the editorial columns. */
+/* Rates FAQ: an open editorial section, separated by a short coloured signal and fine rule. */
 .rates-page{padding-bottom:0}
-.faq-band{margin-top:clamp(42px,5vw,68px);padding:clamp(34px,4.5vw,62px) 0 clamp(40px,5vw,65px);background:#171916f5;border-top:1px solid #3d443b;border-bottom:1px solid #fffde012}
+.faq-band{margin-top:clamp(35px,4vw,54px);padding:0 0 clamp(40px,5vw,65px);background:transparent;border:0}
+.faq-band::before{content:'';display:block;width:min(1120px,calc(100% - 108px));height:2px;margin:0 auto clamp(28px,3vw,42px);background:linear-gradient(90deg,var(--teal) 0 44px,#fffde030 44px 70%,#fffde012 100%);border-radius:2px}
 .faq-band .faq-split.wrap{width:min(1120px,calc(100% - 108px));display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(35px,6vw,84px);align-items:start}
 .faq-heading h2{font:700 clamp(36px,4.2vw,56px)/1.06 Poppins,Arial,sans-serif;letter-spacing:-.06em;color:var(--ink);margin:0;overflow-wrap:anywhere}
 .faq-heading .faq-dot{color:var(--teal)}
@@ -1301,5 +1302,5 @@ footer.mic-footer .footer-copyright{background:#09090b;padding:12px var(--edge);
 .faq-rows summary:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
 .faq-rows .faq-answer{font:400 21px/1.45 'Barlow Condensed',Arial,sans-serif;color:var(--soft-ink);margin:0;padding:0 32px 20px 0;white-space:pre-line;overflow-wrap:anywhere}
 .rates-page:has(.faq-band[hidden]){padding-bottom:48px}
-@media(max-width:950px){.faq-band .faq-split.wrap{width:calc(100% - 62px);gap:clamp(30px,5vw,50px)}}
-@media(max-width:720px){.faq-band{margin-top:34px;padding:29px 0 36px}.faq-band .faq-split.wrap{width:calc(100% - 40px);grid-template-columns:1fr;gap:22px}.faq-rows summary{font-size:16px;padding:15px 0}.faq-rows .faq-answer{font-size:20px;padding-right:15px}}
+@media(max-width:950px){.faq-band::before{width:calc(100% - 62px)}.faq-band .faq-split.wrap{width:calc(100% - 62px);gap:clamp(30px,5vw,50px)}}
+@media(max-width:720px){.faq-band{margin-top:34px;padding:0 0 36px}.faq-band::before{width:calc(100% - 40px);margin-bottom:26px}.faq-band .faq-split.wrap{width:calc(100% - 40px);grid-template-columns:1fr;gap:22px}.faq-rows summary{font-size:16px;padding:15px 0}.faq-rows .faq-answer{font-size:20px;padding-right:15px}}
