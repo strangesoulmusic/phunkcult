@@ -58,7 +58,7 @@
   if(group==='FAQ'){renderFAQ(panel);return}
   if(group==='Settings'){
    const input=field(panel,'Business email',draft.contactEmail,v=>draft.contactEmail=v);input.type='email';input.maxLength=254;input.placeholder='you@example.com';
-   panel.append(node('p','The contact form prepares an email draft to this address. Nothing is sent automatically.'));
+   panel.append(node('p','Optional public email link. The enquiry form sends to the configured private receiving address through the email service; changing this link does not change the delivery address.'));
    return;
   }
   for(const row of window.MIC_SCHEMA.filter(x=>x.group===group)){

@@ -1305,3 +1305,12 @@ footer.mic-footer .footer-copyright{background:#09090b;padding:12px var(--edge);
 .rates-page:has(.faq-band[hidden]){padding-bottom:48px}
 @media(max-width:950px){.faq-band::before{width:calc(100% - 62px)}.faq-band .faq-split.wrap{width:calc(100% - 62px);gap:clamp(30px,5vw,50px)}}
 @media(max-width:720px){.faq-band{margin-top:34px;padding:0 0 36px}.faq-band::before{width:calc(100% - 40px);margin-bottom:26px}.faq-band .faq-split.wrap{width:calc(100% - 40px);grid-template-columns:1fr;gap:22px}.faq-rows summary{font-size:16px;padding:15px 0}.faq-rows .faq-answer{font-size:20px;padding-right:15px}}
+
+/* Send the enquiry without opening another app or disturbing the existing form layout. */
+.contact-security{width:100%;max-width:100%;margin:0 0 8px}
+.contact-security:empty{margin:0}
+.contact-status{font:400 19px/1.35 'Barlow Condensed',Arial,sans-serif;color:var(--soft-ink);margin:10px 0 0;white-space:pre-line}
+.contact-status:empty{display:none}
+.contact-status[data-state=success]{color:var(--teal)}
+.contact-status[data-state=error],.contact-status[data-state=security]{color:var(--orange)}
+.contact-form .submit:disabled{opacity:.65;cursor:wait}

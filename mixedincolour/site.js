@@ -221,27 +221,77 @@ window.addEventListener('keydown',e=>{
 });
 document.querySelectorAll('.year').forEach(el=>el.textContent=String(new Date().getFullYear()));
 
-/* Contact form prepares a draft; nothing is sent to a server. */
+/* Email-only contact form. The dedicated Edge Function validates the anti-spam token
+   and sends to John's fixed address using the existing PHUNK CULT email service. */
 const form=document.getElementById('enquiry');
 const email=(config.contactEmail||'').trim();
 const emailLink=document.getElementById('direct-email');
 if(emailLink){if(email){emailLink.hidden=false;emailLink.textContent=email;emailLink.href='mailto:'+email}else emailLink.hidden=true}
 if(form){
- const help=document.getElementById('form-help'),button=form.querySelector('.submit');
- button.textContent=email?msg('contact_submit_email'):msg('contact_submit_empty');
- help.textContent=email?msg('contact_help_email'):msg('contact_help_empty');
- form.addEventListener('submit',e=>{
-  e.preventDefault();if(!form.reportValidity())return;
+ const help=document.getElementById('form-help'),button=form.querySelector('.submit'),status=document.getElementById('contact-status'),security=document.getElementById('contact-security');
+ const isPreview=new URLSearchParams(location.search).get('preview')==='1';
+ const settings=window.MIC.settings;
+ let loadingScript=null,widget=null,token='',inFlight=false;
+ function show(key,state=''){status.textContent=key?msg(key):'';status.dataset.state=state}
+ function clearToken(){token=''}
+ function resetSecurity(){clearToken();if(widget!==null&&window.turnstile){try{window.turnstile.reset(widget)}catch{}}}
+ function renderSecurity(){
+  if(widget!==null||!window.turnstile||location.hash!=='#contact')return;
+  try{
+   widget=window.turnstile.render(security,{
+    sitekey:"0x4AAAAAAGjg8KGAXzoDBj4l",action:'mixedincolour',theme:'dark',
+    size:form.getBoundingClientRect().width>=300?'flexible':'compact',
+    appearance:'interaction-only',
+    callback:value=>{token=value;if(status.dataset.state==='security')show('')},
+    'expired-callback':()=>{clearToken();resetSecurity()},
+    'timeout-callback':()=>{clearToken();if(status.dataset.state!=='success')show('contact_security_error','security')},
+    'error-callback':()=>{clearToken();if(status.dataset.state!=='success')show('contact_security_error','security')}
+   });
+  }catch{show('contact_security_error','security')}
+ }
+ function startSecurity(){
+  if(isPreview||location.hash!=='#contact')return;
+  if(window.turnstile){renderSecurity();return}
+  if(loadingScript)return;
+  const script=document.createElement('script');
+  script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  script.async=true;loadingScript=script;
+  script.onload=()=>{loadingScript=null;renderSecurity()};
+  script.onerror=()=>{loadingScript=null;script.remove();show('contact_security_error','security')};
+  document.head.append(script);
+ }
+ if(isPreview){button.disabled=true;help.textContent=msg('contact_preview_help')}
+ else{button.disabled=false;window.addEventListener('hashchange',startSecurity);startSecurity()}
+ form.addEventListener('input',()=>{if(status.dataset.state==='success')show('')});
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(isPreview||inFlight||!form.reportValidity())return;
   const d=new FormData(form),clean=k=>String(d.get(k)||'').trim();
-  const subject=msg('contact_subject')+(form.querySelector('input[name=project]:checked')?.nextElementSibling?.textContent||clean('project'));
-  const text=[msg('contact_greeting'),'',msg('contact_email_intro'),'','Name: '+clean('name'),'Email: '+clean('email'),'Project: '+(form.querySelector('input[name=project]:checked')?.nextElementSibling?.textContent||clean('project')),'Number of tracks: '+(clean('tracks')||'Not specified'),'Music / reference link: '+(clean('link')||'To be shared'),'',clean('notes'),'',msg('contact_signoff'),clean('name')].join('\n');
-  const result=document.getElementById('draft-result'),draft=document.getElementById('draft-text'),status=document.getElementById('draft-status'),link=document.getElementById('draft-mailto');
-  draft.value=text;result.hidden=false;
-  status.textContent=email?msg('contact_ready_email'):msg('contact_ready_empty');
-  if(email){link.href='mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);link.hidden=false}else link.hidden=true;
-  document.getElementById('copy-draft').onclick=async()=>{try{await navigator.clipboard.writeText(text);status.textContent=msg('contact_copied')}catch(e){draft.focus();draft.select();status.textContent=msg('contact_copy_error')}};
-  result.scrollIntoView({block:'nearest',behavior:'smooth'});
- })
+  const name=clean('name'),email=clean('email'),notes=clean('notes'),project=clean('project');
+  if(!name||!email||!notes||!project){show('contact_invalid','error');return}
+  if(!settings){show('contact_failed','error');return}
+  if(!token){startSecurity();show('contact_security','security');return}
+  const message=['Project: '+project,'Number of tracks: '+(clean('tracks')||'Not specified'),
+   'Music / reference link: '+(clean('link')||'To be shared'),'','Project notes:',notes].join('\n');
+  const body={name,email,message,token,_honey:clean('_honey')};
+  if(message.length>5000){show('contact_invalid','error');return}
+  inFlight=true;button.disabled=true;button.textContent=msg('contact_sending');show('contact_sending','sending');
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
+  try{
+   const response=await fetch(settings.url+'/functions/v1/send-mixedincolour-contact',{
+    method:'POST',headers:{'Content-Type':'application/json',apikey:settings.key},
+    body:JSON.stringify(body),signal:controller.signal
+   });
+   let result;try{result=await response.json()}catch{result={}}
+   if(response.ok&&result.success===true){form.reset();show('contact_sent','success')}
+   else if(response.status===429)show('contact_rate','error');
+   else if(response.status===400||response.status===413)show('contact_invalid','error');
+   else if(response.status===403)show('contact_security_error','security');
+   else show('contact_failed','error');
+  }catch{show('contact_uncertain','error')}
+  finally{
+   clearTimeout(timer);resetSecurity();inFlight=false;button.disabled=false;button.textContent=msg('contact_send');
+  }
+ });
 }
-
 })();
