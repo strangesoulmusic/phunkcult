@@ -1357,3 +1357,18 @@ footer.mic-footer .footer-copyright{background:#09090b;padding:12px var(--edge);
  .availability-indicator .availability-label{writing-mode:horizontal-tb;transform:none;white-space:normal;max-height:none;overflow:visible;text-overflow:clip}
  .availability-indicator .availability-meter{height:29px;transform:none}
 }
+
+/* Keep the shared footer in the viewport, even when the Rates/FAQ content is longer.
+   The page (including its original header) scrolls independently above the footer. */
+html,body{height:100%;min-height:0;overflow:hidden}
+body{height:100vh;height:100dvh;min-height:0}
+.site-scroll{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#57564e transparent;-webkit-overflow-scrolling:touch}
+.site-scroll>.site-header,.site-scroll>.availability-indicator{flex:0 0 auto}
+.site-scroll>main{flex:1 0 auto;min-width:0}
+footer.mic-footer{flex:0 0 auto;margin-top:0}
+@media(max-height:560px){
+ footer.mic-footer .footer-line{padding:7px var(--edge) 6px}
+ footer.mic-footer .footer-stereo{width:125px}
+ footer.mic-footer .footer-center{gap:4px}
+ footer.mic-footer .footer-copyright{min-height:31px;padding:7px var(--edge)}
+}

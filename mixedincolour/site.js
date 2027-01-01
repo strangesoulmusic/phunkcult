@@ -217,7 +217,9 @@ function route(){
  document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===name?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  document.title=name==='home'?msg('site_title'):(document.querySelector('[data-nav='+name+']')?.textContent||name)+' — '+msg('site_title');
  if(name==='examples')select(selected);
- window.scrollTo({top:0,behavior:'instant'});
+ const scrollArea=document.querySelector('.site-scroll');
+ if(scrollArea)scrollArea.scrollTo({top:0,left:0,behavior:'instant'});
+ else window.scrollTo({top:0,behavior:'instant'});
 }
 window.addEventListener('hashchange',route);route();
 window.addEventListener('keydown',e=>{
